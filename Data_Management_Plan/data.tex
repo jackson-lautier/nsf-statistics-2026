@@ -1,0 +1,116 @@
+\documentclass[../preamble.tex]{subfiles}
+\graphicspath{{\subfix{./Figures/}}}
+\begin{document}
+\section{DATA MANAGEMENT and SHARING PLAN}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 2 page limit
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+This Data Management Plan establishes guidelines for disseminating and sharing 
+research results in support of the NSF Project entitled ``Unifying a statistical framework
+for discrete time-to-event data subject to left-truncation with applications to financial
+econometrics''. 
+\vpn\rule{\textwidth}{0.4pt}
+
+\subsection{Types of Data and Research Outputs}
+
+Our project will make extensive use of publicly available loan-level demographic
+and performance data from publicly issued consumer auto loan and auto lease
+asset-backed securities (ABS).  This data includes detailed loan information (e.g.,
+credit score, vehicle value, annual percentage rate, loan amount, vehicle make
+and model, etc.) and monthly performance data (e.g., scheduled payment,
+actual payment made, component of payment for principal, component of
+payment for interest, etc.).  Colloquially, this information is known as the
+{\it loan tape}, and it is available for the entire period each ABS  is an
+active investment security (typically between 36-60 months). We will utilize this data for
+several ABS bonds over the years 2017-2022.  Henceforth, we will refer to this data as
+``ABS data'' for the purposes of this Data Management Plan.
+
+
+Our proposed statistical methods will be designed to improve the understanding and
+modeling of the ABS data.  Hence, we will produce peer-reviewed publications and
+conference proceedings material with sections dedicated to applying our novel
+methods to this data.  The output will be figures, charts, tables, and narrative content
+that describes and interprets all results.  Additionally, it is the objective of this NSF
+project to produce statistical software for the open-source \texttt{R} language and
+environment for statistical computing, known as a ``package'', that 
+utilizes the ABS data and our statistical methods in a manner that is accessible
+to non-statistical-expert end-users.
+
+
+\subsection{Data Standards and Metadata}
+
+The ABS data is publicly available from the Electronic Data Gathering, Analysis, and
+Retrieval (EDGAR) system, which is maintained and operated by the Securities and
+Exchange Commission (SEC).  The EDGAR system maintains the ABS data in
+\texttt{xml} (eXtensible Markup Language), and we have scraped these systems to
+retrieve and process the ABS data into \texttt{csv} (Comma Separated Value)
+files to facilitate statistical analysis.
+
+
+Each component of the aggregate NSF project will retain a private \texttt{git}
+repository to allow key personal to access the ABS data, while simultaneously
+maintaining version control and history.  Any processing of the ABS data will
+occur in either the statistical software \texttt{R} or \texttt{Python} programming
+language.  These coding text files will also be stored and maintained in the
+\texttt{git} repositories.  Similarly, manuscript text, figures, and model output
+will be stored in associated \texttt{git} repositories.  These \texttt{git}
+repositories provide organized, safe storage of project work that is protected
+by two-factor authentication.  The PI and Co-PI will require all key personnel
+to work using the \texttt{git} repositories.  Manuscript and presentations will
+be generated as \texttt{pdf} (Portable Document Format) files using
+\texttt{LaTeX} typesetting software.
+
+\subsection{Access, Sharing, and Re-Distribution Policies}
+
+All participants in this project will publish obtained results.  The major intended
+source of publications will be in peer-reviewed academic journals with a sizable
+audience in the statistical sciences, such as flagship journals affiliated with the
+American Statistical Association, the Royal Statistical Society, or the Institute of
+Mathematical Statistics.  To this end,
+a component of the budget for this NSF project is dedicated to publication charges,
+which will allow the resulting peer-reviewed publications to be ``open access''
+(i.e., available to download without charge to interested readers).
+A second source of publication will be in the form of conference presentations
+at the annual Joint Statistical Meetings (JSM), which is the largest gathering of
+statisticians in North America.  The budget for this NSF project includes
+conference travel to share our results at JSM for all three project years.
+Furthermore, the PI and co-PI will provide downloadable \texttt{pdf} files of
+resulting manuscripts and conference presentations on personal and university-affiliated web pages.
+
+
+In addition to publishing our results in traditional academic outlets, such
+as peer-reviewed journals or conference proceedings, this NSF project will
+produce a statistical software package in the open-source statistical computing
+environment and language \texttt{R}.  The resulting \texttt{R} package may
+be freely downloaded to facilitate widespread sharing and replication of the
+results we produce.  Furthermore, because the ABS data is obtained from
+the publicly available EDGAR repository, the ABS data may be included in the
+\texttt{R} package.  This will allow both data and replication to be widely
+shared among the academic, industry, and government research communities.
+
+
+\subsection{Archiving and Dissemination}
+
+Research products, such as peer-reviewed academic publications or
+conference presentations,  will be made available immediately after
+publication.  Peer-reviewed journal publications will be available online
+from respective journal websites.  These journal publications will have
+\texttt{DOI} (Digital Object Identifier) to maintain easy retrieval and
+indexing from search platforms.  These articles will also be linked to
+by the PI and Co-PI's personal and university affiliated websites.
+
+
+The resulting \texttt{R} statistical software package will be published
+to the Comprehensive R Archive Network (CRAN), ``a network of \texttt{ftp}
+and web servers around the world that store identical, up-to-date, versions
+of code and documentation for R''.
+
+
+The raw ABS data resides in the EDGAR system, which is maintained and
+operated by the SEC and must be made available to the public per the
+federal laws of the United States of America governing the sale of
+publicly-issued investment securities.
+
+
+\end{document}

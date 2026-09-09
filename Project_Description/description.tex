@@ -1,0 +1,1997 @@
+\documentclass[../preamble.tex]{subfiles}
+\graphicspath{{\subfix{./Figures/}}}
+
+
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\titlespacing*{\subsection}{0pt}{4pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{4pt}{2pt}
+
+\begin{document}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% The Project Description should outline the general plan of work, including 
+% the broad design of activities to be undertaken, and, where appropriate, 
+% provide a clear description of experimental methods and procedures. 
+% Proposers should address what they want to do, why they want to do it, how 
+% they plan to do it, how they will know if they succeed, and what benefits 
+% could accrue if the project is successful.
+% 
+%
+% Page Limit: 15 pages. URL cannot be used.
+%
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%
+\section{INTRODUCTION} % Introduce the background and necessary information. 
+%
+% 
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Project Overview}
+
+Survival analysis is a well-established field with a long history of notable
+results when the lifetime random variable of interest may be assumed to be
+continuous \citep{klein_2003}.  Furthermore, methods to handle continuous
+lifetime data subject to random left-truncation have a similar history
+\citep[e.g.,][]{woodroofe_1985, tsai_1987, wang_1989, huang_1995}.
+If the lifetime of interest is subject to random
+left-truncation but cannot be assumed to be continuous, however, then there
+is an outstanding gap in the statistical literature \citep{lautier_ES}.  This
+project will derive new methodological results in the statistical field of
+survival analysis that begin with the relatively unexplored combination of discrete
+lifetime data subject to random left-truncation.  Specifically, we will (1)
+develop a new regression-based framework that is also capable of handling
+right-censoring, (2) prove the classical nonparametric maximum likelihood
+estimator (MLE) under right-censoring and competing risks is equivalently a
+parametric MLE, (3) generalize estimation methods to also handle recurrent
+events, and (4) derive new hypothesis tests to assess the critical assumption
+of independence between the left-truncation and lifetime random variables.
+
+
+These new statistical methods are necessary to properly analyze consumer loan
+data contained with asset-backed securities (ABS).  Successfully completing this
+work will enhance the ability to understand consumer loan behavior and assess
+financial risk.  Therefore, we also propose two new financial econometric
+studies using our newly developed statistical methods: (1) an applied study to
+better understand how consumers elect to prepay their auto loans to improve
+understanding of borrower prepayment behavior, which is understudied
+\citep{lautier_JRSSA},
+and (2) a more flexible method to allow the estimated lifetime density to
+capture the inflated
+probability observed at the month a loan is scheduled to end, which will improve
+cash flow modeling for ABS investors.
+
+
+Finally, we will produce new,
+open-source statistical software to utilize these novel methods that is
+designed to be used by non-statistical experts.  We have access to all
+necessary data, and it may be freely shared within the planned open-source
+statistical software.  This is an integrated, three-year project that will
+supply new methods in discrete time survival analysis necessary to accurately
+estimate the lifetime distribution of consumer loans.  The broader impact of
+this work will generate economic savings for individual, American auto
+consumers, reduce financial risk for investors, provide new tools for both
+statistical and non-statistical experts, and provide student training through
+research supervision and curriculum enhancement.  
+
+\subsection{Background: Lifetime Data and Securitizaton}
+
+%size of ABS, new data availability, need to analyze
+In the United States, the automobile is an essential economic asset, especially
+for Americans living in rural and non-urban communities with limited options
+for public transportation.  Autos are expensive (i.e., an average new car cost above
+\$50{,}000 \citep{new_car_price}) and so American consumer automobile debt is
+ubiquitous, exceeding \$1,400 billion \citep{fed_stats}.  To facilitate
+these debt markets, securitized assets known as ABS are utilized to allow
+auto lenders to sell long-dated, individual auto loans to investors for cash,
+a type of financing for auto financers.  Auto ABS is also an essential economic
+function in the United States, totaling over \$200 billion in current,
+outstanding issuance \citep{sifma_2022}.
+
+
+Given its enormous economic importance, our project aims to analyze individual
+consumer loan auto ABS lifetime data in hopes of better understanding
+individual borrower behavior.  Such insights could simultaneously reduce the
+cost of borrowing for auto consumers (microeconomics) and improve financial
+risk management for auto ABS investors (macroeconomics).
+The need for such statistical analysis is more urgent than ever, as the
+Securities and Exchange Commission (SEC) now requires ABS issuers to provide
+detailed monthly loan-level data via the Electronic Data Gathering, Analysis,
+and Retrieval (EDGAR) system \citep{reg_ab2, cfr_229}.  This means that
+loan-level auto ABS data is now publicly available to investors for the first
+time, and this new, unprecedented data access has only just recently begun to
+attract the attention of researchers \citep[e.g.,][]{katcher_2024, lautier_ES,
+lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS}.  We thus aim to build
+on this nascent line of statistical research.
+
+
+\subsection{Intellectual Merit}
+
+The loan-level data from ABS is complex to analyze for three reasons.
+First, it is subject to left-truncation \citep{lautier_ES, katcher_2024}.
+Second, it requires discrete-time.  This is because loan payments are due
+monthly, and there is no benefit to a borrower to making a loan payment a few
+days earlier (i.e., it is not panel data).  Third, we have access to loan
+contract data, which means the lifetime of interest has a finite, known
+support.  While lifetime data subject to left-truncation in continuous time
+has been extensively studied
+\citep[e.g.,][]{woodroofe_1985, tsai_1987, wang_1989, huang_1995}, 
+the combination of left-truncation, discrete-time, and a known, finite
+support for the lifetime random variable remains relatively unexplored
+\citep{lautier_ES}.
+
+
+This proposal will answer the following open yet critical questions in the
+statistical literature.  First, all recent analysis assumes the lifetime of
+interest and left-truncation random variables are independent
+\citep[e.g.,][]{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024,
+lautier_AOAS}.  If this assumption is violated, however, estimates for the
+loan lifetime random variable will be biased.  There are no hypothesis tests
+capable of testing this assumption in discrete time, and it is our first
+objective to propose hypothesis tests for this purpose
+(Section~\ref{subsec:quasi-indep}).  Second, there remain three types of
+lifetime data generalizations beyond left-truncation and discrete time that
+cannot yet be fully accommodated when attempting to estimate the lifetime
+distribution of interest:
+(1) right-censoring with covariates (Section~\ref{subsec:regress-cens}),
+(2) right-censoring with competing risks (Section~\ref{subsec:mle-comp-risk}),
+and
+(3) allowing for recurrent events (Section~\ref{subsec:rep-event}).  Our
+second objective will answer these three open questions
+(Section~\ref{sec:estimation}).  Third, there are two open questions within
+the field of financial econometrics that require answers:
+(1) what motivates consumer auto borrowers to prepay
+(Section~\ref{subsec:prepay}) and
+(2) can a parametric lifetime distribution estimate be adjusted to
+appropriately handle the observed high-density of probability at scheduled
+loan amortization (Section~\ref{subsec:dens-inflate})?
+Our third objective, therefore, will utilize the new statistical methods of
+Objectives 1 and 2 to answer these two open questions.
+In total, we propose a three-year project with four objectives expected
+to generate 6+ manuscripts.  In addition, the fourth
+objective is to create open-source statistical software to disseminate these
+results (i.e., three \texttt{R} packages).
+
+\subsection{Research Team}
+
+The research team possesses the combined expertise needed along
+with a demonstrated track
+record of publications to successfully complete the proposed research.
+The two PIs have collective experience in survival analysis, asymptotic
+statistics, probability theory, statistical computing, financial econometrics,
+and actuarial mathematics, all of which are necessary to complete the proposed
+research.
+{\sc PI LAUTIER} is an interdisciplinary mathematical statistician and
+credentialed actuary with research interests in discrete-time survival analysis
+subject to random left-truncation that is the main statistical topic
+comprising this research proposal.  His work, which also considers the
+financial econometric application to securitizations and consumer finance, has
+been published extensively \citep[e.g.,][]{lautier_ES, lautier_IME,
+lautier_JRSSA, lautier_2024, lautier_AOAS}.  He is a Fellow of the Society of
+Actuaries, a Chartered Enterprise Risk Analyst, and a Member of the American
+Academy of Actuaries.
+{\sc CO-PI CHIOU} is an expert in survival analysis and statistical computing,
+with a research focus on statistical methods for complex time-to-event data,
+including recurrent events with informative censoring and terminal events,
+mixture cure models, panel count data, and dynamic prediction.
+He has developed and maintains several open-source R packages,
+including \texttt{reReg} \citep{R:rereg} and \texttt{reda} \citep{R:reda}
+for regression modeling of recurrent events with informative terminal events,
+\texttt{aftgee} \citep{R:aftgee} for accelerated failure time models,
+and \texttt{spef} \citep{R:spef} for semiparametric estimating functions in panel count data.
+Additionally, the PIs will collaborate with Prof.\ Jun Yan, a computational statistician, Prof.\ Vladimir Pozdnyakov, a probabilist,
+and Dr.\ Lucas da Cunha Godoy, an expert in statistical software (letters of collaboration available in the supplementary documents).
+
+
+%old
+%We now argue that from either the micro perspective of the individual consumer
+%or the macro perspective of the ABS investor, it is of vital importance to
+%produce statistical models capable of modeling the lifetime distribution of
+%individual consumer auto loans.  At the individual consumer loan level,
+%any improvements in the statistical modeling of consumer behavior within the
+%context of auto debt will lead to more precise loan pricing
+%\citep[e.g.,][]{lautier_JRSSA}.  This more precise pricing can bring down the
+%cost of borrowing for American consumers looking to finance the purchase of a
+%vehicle.  \citet{lautier_JRSSA} estimate \$1{,}153-\$2{,}327 (i.e., 12-14\%
+%of outstanding loan balances) in savings over the lifetime of a single 72-month
+%consumer auto loan, for example, which can
+%multiply to enormous potential economic gains for American consumers,
+%especially those in rural communities in most need of a personal vehicle.
+%The work we propose intends to build on these promising results.
+%
+%
+%At the other polar extreme, the ABS investor level, it may not be as immediate
+%as to why modeling the lifetime distribution of individual consumer auto loans
+%is of vital importance.  To make this argument, it is instructive to first
+%review how the investor level cash flow is produced.
+%Each auto ABS will contain $n$ consumer auto loans of various
+%ages, $x_i$, $1 \leq i \leq n$. Each loan at age $x_i$, $L_i(x_i)$,
+%$1 \leq i \leq n$, will
+%then produce a monthly cash flow, either a loan payment, a prepayment, a
+%zero in the event of a missed payment or scheduled termination, or
+%repossession proceeds in the event of default.  For any month $j$ the
+%securitization is active, $1 \leq j \leq s$, a sum of
+%these {\it loan-level} cash flows, $\text{CF}_{i(x_i + j)}$, $1 \leq i \leq n$,
+%supports the cash flow that is ultimately returned to
+%investors. This total investor cash flow, $\sum_i \text{CF}_{i (x_i + 1)}$,
+%then moves through a prescribed payment priority structure known colloquially
+%as a {\it waterfall}, denoted by $f_w$, to create its aforementioned tranches
+%\citep[e.g.,][]{aart_2017}.  We depict this process in
+%Table~\ref{tab:abs_primer}. Thus, to model ABS cash flows, it is necessary to
+%start with modeling the random time-to-termination distribution of each
+%individual auto loan \citep[e.g.,][]{lautier_IME, moody_2024}.  Indeed, this is
+%the preferred approach to modeling ABS credit risk
+%\citep[][Chapter 8]{bluhm_2010}.
+%
+%%better explanation of ABS via cash flow presentation
+%%\begin{table}[!t]
+%\begin{table}[htb]
+%  \caption{
+%    {\small
+%      \textbf{Visualizing Auto ABS Investor Cash Flows}.
+%      Monthly ABS investor cash flows (CF) are a function, $f_w$, of the column-wise
+%      sum of the monthly CF of all its individual loans.  Hence, ABS CFs can be
+%      stochastically modeled using an individual loan-level time-to-termination random variable.
+%      %The monthly investor level cash flow, ABS CF, is generated by a sum of the
+%      %loan-level cash flows, denoted $\text{CF}_{i(x_i + j)}$ for consumer auto loan $i$,
+%      %at initial age $x_i$, $L(x_i)$, $1 \leq i \leq n$, for month $j$, $1 \leq j \leq s$.
+%      %The column-wise sum total loan-level cash flow, $\sum_i \text{CF}_{i(x_i + j)}$ at
+%      %month $j$ is then fed into a payment waterfall, denoted $f_w$. Given this,
+%      %auto ABS investors often desire to model the time-to-termination random variable
+%      %of the individual loans.
+%    }
+%  }
+%  \centering
+%      {\small
+%        \begin{tabular}{cccccc}
+%          \toprule
+%          Loan (L) (Age) & & Month 1 & Month 2 & $\ldots$ & Month $s$\\
+%          \cmidrule(lr){1-2} \cmidrule(lr){3-6}
+%          $\text{L}_1(x_1)$ & & $\text{CF}_{1(x_1+1)}$ & $\text{CF}_{1(x_1+2)}$ 
+%          & $\ldots$ &  $\text{CF}_{1(x_1+s)}$\\
+%          $\text{L}_2(x_2)$ & & $\text{CF}_{2(x_2+1)}$ & $\text{CF}_{2(x_2+2)}$ 
+%          & $\ldots$ &  $\text{CF}_{2(x_2+s)}$\\
+%          $\vdots$ &  & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$\\
+%          $\text{L}_n(x_n)$ & & $\text{CF}_{n(x_n+1)}$ & $\text{CF}_{n(x_n+2)}$ 
+%          & $\ldots$ &  $\text{CF}_{n(x_n+s)}$\\
+%          \cmidrule(lr){1-2} \cmidrule(lr){3-6}
+%          ABS $\text{CF}$ & & $f_w \bigg( \displaystyle \sum_{i=1}^{n} \text{CF}_{i(x_i+1)} \bigg)$
+%          & $f_w \bigg( \displaystyle \sum_{i=1}^{n} \text{CF}_{i(x_i+2)} \bigg)$
+%          & $\ldots$ & $f_w \bigg( \displaystyle \sum_{i=1}^{n} \text{CF}_{i(x_i+s)} \bigg)$\\
+%          \cmidrule(lr){1-2} \cmidrule(lr){3-6}
+%          \bottomrule
+%        \end{tabular}
+%      }
+%      \label{tab:abs_primer}
+%\end{table}
+%
+%{\bf Data}.
+%Having established an economic need for the statistical modeling of individual
+%consumer auto loan lifetimes, it remains to identify a viable source of data.
+%One ideal source would be asset level ABS data from publicly issued ABS bonds
+%\citep[e.g.,][]{aart_2017, cmax_2017}.  Historically, such data access
+%has been limited for auto ABS investors (e.g., \citet{aart_2010} provides only
+%pool-level summary statistics). This lack of transparency in auto
+%ABS was deemed unacceptable after investors failed to anticipate higher than
+%expected defaults for residential subprime mortgages packaged into ABS,
+%triggering the 2007-2009 financial crisis \citep{mishkin_2011}. In response,
+%regulators implemented several measures to improve transparency within all
+%ABS. These include the Securities and Exchange Commission's (SEC's)
+%significant revisions to Regulation AB and new rules governing ABS disclosures
+%\citep{reg_ab2}. Notably, ABS issuers must now provide detailed loan-level
+%data, including payment performance, on a monthly basis via the Electronic Data
+%Gathering, Analysis, and Retrieval (EDGAR) system \citep{cfr_229}.
+%This new, unprecedented data access has only just recently begun to attract the
+%attention of researchers
+%\citep[e.g.,][]{katcher_2024, lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS}.
+%We will therefore scrape the EDGAR system to compile a robust
+%data set of individual consumer auto loans to analyze.  As an added benefit,
+%this SEC asset-level ABS data is a public repository, and so the data may be
+%freely shared to benefit further research \citep[e.g.,][]{lautier_IME, lautier_JRSSA, lautier_AOAS}.
+%
+%\subsection{Intellectual Merit}
+%
+%{\bf Intellectual Merit (Statistical Methods)}.
+%%[1] explain incomplete data challenges
+%%[2] overview what has been done
+%%[3] identify open gaps the project intends to fill
+%Using loan-level data from ABS is not without its complexity, however,
+%because of incomplete data, particularly in the form of left-truncation
+%\citep{lautier_ES, katcher_2024}. Beyond left-truncation, the financial nature
+%of such data also present challenges related to its discrete-time structure.
+%In other words, because loan payments are due monthly, and there is no benefit
+%to a borrower to making a loan payment a few days earlier, the loan lifetimes
+%are true discrete time and not panel data.
+%While left-truncation in continuous time has been extensively studied
+%\citep[e.g.,][]{woodroofe_1985, tsai_1987, wang_1989, huang_1995}, 
+%the combination of left-truncation, discrete-time, and a known, finite
+%support for the lifetime random variable remains relatively unexplored
+%\citep{lautier_ES}. Because this combination is necessary to accurately
+%estimate the loan-level time-to-termination random variable within this auto
+%ABS setting, it is important to contribute to this nascent line of work.
+%
+%
+%
+%Recent approaches leverage the finite, known support of the
+%loan lifetime random variable to estimate each recoverable probability
+%point mass in the distribution as a parameter \citep{lautier_ES}.
+%This allows direct proofs that the classical nonparametric estimators of
+%\citet{woodroofe_1985} and \citet{huang_1995} are simultaneously parametric
+%maximum likelihood estimates (MLEs) in this setting \citep{lautier_ES,
+%lautier_2024}. It also yields completely specified
+%asymptotic multivariate normal distributions with a
+%diagonal covariance structure for the vector of hazard rate estimators
+%\citep{lautier_ES, lautier_IME, lautier_JRSSA}.  \citet{lautier_AOAS} recently
+%expanded this novel line of discrete time lifetime estimation to consider
+%the lifetime distribution as a more traditional parametric distribution.
+%Additionally, \citet{lautier_ES, lautier_IME, lautier_2024, lautier_JRSSA,
+%lautier_AOAS} impose no assumptions about the shape of the
+%left-truncation random variable, making it less restrictive than
+%methods that require a uniformity assumption
+%(e.g, {\it length-biased sampling}
+%\citep{asgharian_2002, una_alvarez_2004}).
+%These results have led to successful applications in financial
+%econometrics \citep{lautier_JRSSA} and actuarial science \citep{lautier_IME}.
+%
+%
+%Despite these advances, there remains significant work to be done.  First,
+%it is desirable to allow for the influence of economic variables in modeling
+%the loan lifetimes with a regression analysis
+%(see {\S}\ref{subsec:regress-cens}). The ongoing working paper of
+%\citet{lautier-WP7} has proposed a successful framework under left-truncation,
+%but it cannot yet handle right-censoring.  Incorporating random
+%right-censoring will significantly expand potential applications, as there
+%are typically a large number of loans known to be actively paying but with an
+%unknown termination time.  Next, \citet{lautier-WP6} has generalized the MLE
+%proof of \citet{lautier_ES} to accommodate random right-censoring, but it has
+%not been generalized to handle competing risks \citep[e.g.,][]{lautier_2024,
+%  lautier_JRSSA}.  In an analysis of consumer loans, it is vital to distinguish
+%between a defaulted loan and a prepaid loan, as the profitability of each
+%outcome is substantially different for the lender
+%(see {\S}\ref{subsec:mle-comp-risk}).  Furthermore, it is common for borrowers
+%to enter into a state of delinquency prior to defaulting, which may happen
+%repeatedly over a loan's lifetime.  This suggests incorporating a recurrent
+%events framework, and we propose this project in {\S}\ref{subsec:rep-event}.
+%Finally, much of this analysis requires the common, yet vital assumption of
+%independence between the loan lifetime and left-truncation random variables.
+%This is not straightforward to test generally, and there are as of yet no
+%methods to handle discrete time data.  We thus propose two new hypothesis
+%tests for this {\it quasi-independence} (see {\S}\ref{subsec:quasi-indep}).
+%
+%
+%{\bf Intellectual Merit (Financial Econometrics)}.
+%Furthermore, all statistical methods must connect back to the application of
+%interest: modeling consumer loans and ABS.  For the former, previous studies
+%indicate that there remain gaps in understanding consumer behavior with
+%respect to auto loans \citep{lautier_JRSSA}.  One major gap is into
+%the prepayment behavior of consumers for auto loans \citep{lautier_JRSSA}.
+%Mortgages have attracted ample study
+%\citep[e.g.,][]{deng_2000, calhoun_2002, ambrose_2003, jones_2019}, and the
+%traditional loan-to-value (LTV) can be a predictor in borrower default
+%behavior \citep{deng_1996}.  What makes consumer auto loans of particular
+%interest, however, is that the automobile is widely known to be a rapidly
+%depreciating asset \citep{storchmann_2004}.  Therefore, a potentially new
+%economic model may be necessary to explain borrower prepayment behavior when it
+%is connected to auto loans.  As a starting point, \citet{lautier_JRSSA} present
+%a comparative visual analysis of borrower auto loan prepayment behavior using
+%\eqref{eq:csh_est} projected against the timing of Economic Impact Payments and
+%Childcare Tax Credit expansion \citep{gao_2022} and estimates of current market
+%prices of used automobiles \citep{manheim_2023}.  While a valuable initial
+%starting point, it does not attempt to use explanatory variables in a standard
+%regression analysis.  Thus, using the earlier regression results we propose
+%in Section~\ref{subsec:regress-cens}, we can offer a detailed economic analysis
+%of borrower prepayment behavior for auto loans.  For details, see
+%Section~\ref{subsec:prepay}.
+%
+%
+%For the latter, \citet{lautier_IME} proposes an initial ABS cash flow pricing
+%model for auto lease ABS, and it is capable of outperforming the static cash
+%flow pricing methods available in prospectuses \citep{lautier_IME}.  One
+%challenge with the approach of \citet{lautier_IME} is that the lifetime
+%distribution is assumed to be a parametric distribution where each month of
+%its support is allowed to be a probability point mass parameter.
+%This flexibility offers an attractive fit for an individual ABS
+%but can be subject to instability between samples or zero estimates
+%\citep{lautier_AOAS}.  Thus, from a comparative risk analysis between asset
+%classes (i.e., ABS versus treasury or corporate bonds), it can be more
+%desirable to use a more traditional parametric distribution for the consumer
+%loan lifetimes \citep{lautier_AOAS}.  \citet{lautier_AOAS} successfully propose
+%such an approach.
+%A problem left open by \citet{lautier_AOAS}, however, is that high credit
+%quality borrowers, such as those in \citet{aart_2017}, will closely adhere to
+%the original amortization schedule.  In other words, the estimated probability
+%density of the scheduled loan termination time will be significantly inflated.
+%Because of this inflation, it will be difficult to find a parametric
+%distribution suitable to model this lifetime distribution.  Hence, we propose
+%to solve this open problem with a mixture distribution approach that separately
+%models the inflated probability density point and the remaining lifetime
+%distribution.  For details, see Section~\ref{subsec:dens-inflate}.
+%
+%\subsection{Research Team}
+%
+%The research team possesses the combined expertise with a demonstrated track
+%record of publications to successfully complete the proposed research.
+%The two PIs have collective experience in survival analysis, asymptotic
+%statistics, probability theory, statistical computing, financial econometrics,
+%and actuarial mathematics, all of which are necessary to complete the proposed
+%research.
+%{\sc PI LAUTIER} is an interdisciplinary mathematical statistician and
+%credentialed actuary with research interests in discrete-time survival analysis
+%subject to random left-truncation that is the main statistical topic
+%comprising this research proposal.  His work, which also considers the
+%financial econometric application to securitizations and consumer finance, has
+%been published extensively \citep[e.g.,][]{lautier_ES, lautier_IME,
+%lautier_JRSSA, lautier_2024, lautier_AOAS}.  He is a Fellow of the Society of
+%Actuaries, a Chartered Enterprise Risk Analyst, and a Member of the American
+%Academy of Actuaries.
+%{\sc CO-PI CHIOU} is an expert in survival analysis and statistical computing,
+%with a research focus on statistical methods for complex time-to-event data,
+%including recurrent events with informative censoring and terminal events,
+%mixture cure models, panel count data, and dynamic prediction.  He has
+%developed and currently maintains more than ten open-source R packages that
+%implement modern methods for survival and recurrent event data [CITATION].
+%Additionally, the PIs will collaborate with Prof.\ Jun Yan, a computational statistician, Prof.\ Vladimir Pozdnyakov, a probabilist, and Dr.\ Lucas da
+%Cunha Godoy, an expert in statistical software (letters of collaboration
+%available in the supplementary documents).
+
+%
+%
+%{\sc PI LAUTIER} is an interdisciplinary mathematical statistician and
+%credentialed actuary with interests in discrete time survival analysis subject
+%to incomplete data as applied to securitizations and consumer finance.  He has
+%developed a discrete time survival model adjusted for left-truncation, as it
+%manifests for consumer auto loans contained within asset-backed securities.
+%This line of work has been published extensively; e.g.,
+%\citet[e.g.,][]{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024,
+%lautier_AOAS} and has appeared on the invited program of top conferences in
+%statistics ({\it 2025 Joint Statistical Meetings})
+%economics ({\it Fifth Biennial Auto Lending Conference, Federal Reserve Bank
+%of Philadelphia}),
+%econometrics ({\it 2024 North American Summer Meeting of the Econometric
+%Society}),
+%finance ({\it 2023 Boulder Summer Conference on Consumer Financial Decision
+%Making}), and
+%actuarial science ({\it 27th Insurance: Mathematics and Economics
+%International Congress}).
+%Most of his work is motivated by his nearly 10 years working at
+%Prudential Financial, Inc.\ as an actuary in various roles, including risk
+%management, investment strategy, and quantitative finance. He is a Fellow
+%of the Society of Actuaries, a Chartered Enterprise Risk Analyst, and a Member
+%of the American Academy of Actuaries.  The proposed research builds upon the
+%work completed during his 2020-2023 NSF Graduate Research Fellowship (Grant
+%No.\ DHE 1747453 at the University of Connecticut).
+%PI Lautier was awarded \$14{,}000 in pursuit of this research by Bentley
+%University, which was used to fund [Lucas, AOAS results, preliminary
+%consumer experiments, package development, etc.]
+%
+%
+%{\sc PI CHIOU} is a ...
+%
+%
+%The two PIs have been collaborating for the last 18 months on the first
+%known test for quasi-independence between the left-truncation and lifetime
+%random variable of interest in discrete time \citep{lautier-WP6}.  The
+%fruitful weekly discussions have generated the ideas behind this proposal.
+%Additionally, the PIs will collaborate with Prof.\ Jun Yan, a computational statistician, Prof.\ Vladimir Pozdnyakov, a probabilist, and Dr.\ Lucas da
+%Cunha Godoy, an expert in statistical software (letters of collaboration
+%available in the supplementary documents).
+
+%existing knowledge (previous results)
+
+%open gaps that the project intends to fill
+
+%how these results will generate 'foundational knowledge'
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%
+\section{RESEARCH PLAN} 
+%
+% Include: 1. Objectives
+%          2. Significances (why NSF has to fund the project?)
+%          3. Relation to the present state (what is new?)
+%          4. Outline of the plan (should be brief but informative, provide clear
+%                                  description of method, procedures)
+%          5. How to know if the project succeed.
+%          6. What are the benefits if it succeed.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%preliminaries
+\subsection{Mathematical Preliminaries}
+
+
+
+%To see how left-truncation results from
+%the data-generating process of an ABS, it is beneficial to review how an ABS
+%is formed.  It begins with a lender moving individual consumer auto
+%loans into a special purpose vehicle that creates a legal barrier and services
+%these loans.  Next, the ABS is formed by establishing a trust
+%\citep[e.g.,][]{aart_2017} with a collection of a specific set of auto loans.
+%This trust removes any financial dependence of prospective investors
+%on the lender's financial health, which typically allows a lender to obtain a
+%lower borrowing cost than a traditional corporate bond.  The ABS also creates
+%various payment priorities (i.e., {\it tranches}) to offer prospective
+%investors various risk-return options.  Critically, the ABS now generates
+%a large, long duration monthly cash flow that may be traded freely on the open
+%market as an investment security (hence the name, {\it securitization}).
+%%For a summary, see Figure~\ref{fig:abs-flow-chart}.
+%
+%
+%\begin{figure}[htb]
+%    \includegraphics[width=\textwidth]{abs-flow-chart}
+%\caption{
+%{\small
+%\textbf{Securitization Lifecycle}.
+%An overview of the economic motivation of the securitization process.
+%%Consumers need financing to purchase autos.  For each loan, the lender turns
+%%cash today into a long series of monthly payments.  Eventually, the lender
+%%needs access to funds to write more loans.  To solve this problem, the
+%%lender trades long-dated, written loans to investors by creating an
+%%asset-backed security (ABS).  The individual consumer auto loans support the
+%%cash flows from the ABS (see Table~\ref{tab:abs_primer}).
+%}
+%}
+%\label{fig:abs-flow-chart}
+%\end{figure}
+
+
+We first present core notation that forms the basis of each stated objective.
+The primary statistical problem is to estimate the loan-level
+time-to-termination random variable, denoted $X$, via observational auto ABS
+data.  Because the lifetime of interest is a loan with monthly
+payments, $X$ is a discrete random variable over $\mathbb{N}$. Further, the
+amortization schedule is known at contract signing, so $X$ has a known, finite
+upper bound, denoted by the nonrandom $\omega \in \mathbb{N}$ (e.g., for a
+72-month loan, $\omega = 72$).
+Left-truncation manifests in the data generating process of auto ABS loan
+lifetimes through the lengthy legal machinations of its formation
+\citep{lautier_ES}.  This length of time, which can take several
+months to years, is known colloquially as a {\it warehousing period}.
+It is thus possible loans will terminate during the warehousing period and
+never be observed by investors.
+Hence, loan-level time-to-event data present in an auto ABS is conditional on
+survival beyond a second time-to-event random variable, denoted $Y$.
+The random variable $Y$ represents the random number of months from loan
+origination to the first month an ABS trust begins paying investors.
+In other words, we observe $X$ if and only if $X \geq Y$, and so $Y$ is
+a left-truncation random variable acting upon $X$.
+
+
+%The sampling procedure of consumer loans from an ABS warrants brief comments.
+%An auto ABS bond consists of a fixed size $n$ random sample of consumer auto
+%loans taken from a left-truncated population.  For example, \citet{aart_2017}
+%consists of 67{,}797 loans sampled from an outstanding retail contract
+%population of over 2.2 million. We thus assume the population is already
+%subject to left-truncation to more closely reflect the data generation process
+%of loan-level data within an auto ABS pool.  This differs from classical
+%treatments \citep[e.g.,][]{woodroofe_1985}, which first assume a bivariate
+%sample of size $N$, after which a left-truncated random sample of random
+%size $n \leq N$ is drawn.  This would
+%erroneously imply ABS investors have access to all lender balance sheet loans.
+
+
+Next, we formalize the support of $X$ and $Y$. As with $X$, $Y$ is a discrete
+random variable with a known, finite support. Loans that will eventually be
+included in the auto ABS will be originated for an observable total of
+nonrandom $m \in \mathbb{N}$ months \citep{lautier_ES}. Once the trust closes
+to new loans, there will be a second observable period of nonrandom
+$\Delta \in \mathbb{N} \cup \{0\}$ months that the ABS is marketed to
+investors. Formally, then, the left-truncation random variable, $Y$, is finite, discrete with support
+$v \in \mathcal{V} \equiv \{\Delta + 1, \ldots, \Delta + m\}$.
+Because we observe $X$ if and only if $X \geq Y$, $X$ is a finite, discrete
+random variable with support
+$u \in \mathcal{U} \equiv \{\Delta + 1, \ldots, \omega\}$ (it is assumed
+$\omega \geq \Delta + m$).  As a minor technical point, $X$ may not be
+completely {\it recoverable } \citep{woodroofe_1985, lautier_ES} (i.e., if
+$\Delta \geq 1$). We allow $Y$ to take any shape over its support, which is
+more flexible than the uniformity assumption of {\it length-biased sampling}
+\citep[e.g.,][]{asgharian_2002, una_alvarez_2004}.  This flexibility of $Y$
+better matches the cyclical pattern of auto loan originations
+\citep{lautier_ES} and so better suits this application to auto ABS.
+Finally, we further assume $X$ and $Y$ are independent, which is justifiable
+within an application to auto ABS data \citep{lautier_IME} (though should be
+formally tested, see Section~\ref{subsec:quasi-indep}).  The result is that
+ABS loan data is a sample taken from the conditional bivariate distribution,
+\begin{equation}
+  h_{\ast}(u,v)
+  = \Pr(X = u, Y = v \mid Y \leq X)
+  = \frac{ \Pr(X = u) \Pr(Y = v) }{ \Pr(Y \leq X) },
+  \label{eq:h-star-base}
+\end{equation}
+for $\Delta + 1 \leq u \leq \omega$ and $\Delta + 1 \leq v \leq \Delta + m$.
+Essentially, then, the statistical problem of interest is that, given we
+observe a sample from $h_{\ast}$, say
+$\mathcal{S}_n = \{(X_i, Y_i)\}_{1 \leq i \leq n}$, can we accurately
+estimate the lifetime of interest, $X$?  As we proceed through the research
+plan, we will slowly add complexity to $h_{\ast}$ and propose solutions to
+still accurately recover $X$ and draw statistical inference. We
+begin by considering the critical yet likely overlooked assumption that $X$
+and $Y$ are independent.
+
+\subsection{Objective 1: Testing Critical Assumptions}
+\label{subsec:quasi-indep}
+
+
+A central assumption underpinning the estimation procedures of all previous
+results \citep[e.g.,][]{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024,
+lautier_AOAS} and the proposed work in Sections~\ref{sec:estimation} and
+\ref{sec:econometric} is that the lifetime and left-truncation random variable
+are independent.
+This assumption is essential not only for identifying the joint distribution
+\eqref{eq:h-star-base} but also for ensuring consistent estimation and valid
+inference.
+When the assumption is violated, inference will be biased,
+which in turn distorts pricing and policy conclusions.
+In the presence of left-truncation, a related but weaker assumption
+is {\it quasi-independence}, which requires independence between the lifetime
+and left-truncation time conditional on the subject being observed
+(that is, conditional on the lifetime exceeding the truncation time).
+In practice, even this weaker form of independence may not hold.
+For example, auto sales are often influenced by seasonal factors
+\citep{ramey_2006}, which may create a connection between auto prepayments
+(lifetimes) and new auto purchases (from which the left-truncation time is
+derived \citep{lautier_ES}).  Existing tests for quasi-independence
+\citep[e.g.,][]{tsai_1987, martin2005testing, chiou2018permutation} were
+developed for continuous-time, truncated data and therefore
+do not apply to the discrete time setting of auto ABS data studied in this
+proposal.
+
+
+Existing tests for quasi-independence such as the permutation procedures
+of \citet{tsai_1987} and \citet{chiou2018permutation} rely on being able to
+order event and truncation times so that permutations of the ranks generate
+a valid null distribution. In the discrete setting of auto ABS data, many
+loans share identical event and left-truncation times, however.  Hence,
+permuting labels often leaves the rank structure essentially unchanged,
+which causes the permutation
+distribution to degenerate and invalidates the testing procedure.
+Beyond this, different tests based on conditional Kendall's tau
+\citep{martin2005testing} are also rank-based and similarly depend on
+distinct and orderable event and truncation times.
+While numerical adjustments for conditional Kendall's tau based tests can
+be applied \citep{amerise2015correction}, the heavy ties in our auto ABS data
+may still lead to unstable test statistics and variance estimators.
+Finally, transformation model based approaches
+\citep{chiou2019transformation, qian2022transformation}
+assume a normal working model for the transformed failure time so that
+testing quasi-independence reduces to testing zero correlation.
+This normality-based equivalence does not hold for the discrete,
+non-normal loan lifetimes observed in auto ABS data \citep{lautier_ES}.
+This known gap in the literature underscores the need for a
+discrete time, {\it quasi-independence} test tailored to the structure of
+auto ABS loan data.
+
+
+To fill this methodological gap, we propose two complementary hypothesis tests tailored to discrete time. The first is a likelihood ratio test (LRT) that
+compares a fully unrestricted joint distribution for the lifetime and
+left-truncation random variables with the quasi-independent model implied by the
+conditional joint mass function $h_\ast(u, v)$ in~\eqref{eq:h-star-base}.
+Let $N_{uv} = \sum_{i = 1}^n\mathrm{I}(X_i = u, Y_i = v)$ be the observed
+counts of pairs $(X_i, Y_i)$ over the observable region $\{(u, v): Y \le X\}$.
+(For ease of exposition, assume only left-truncation is present.)
+Under quasi-independence, the restricted likelihood is
+\begin{equation*}
+  \mathcal{L}_1(f, g) = % \prod_{v \le u} \{h_\ast(u, v)\}^{N_{uv}} =
+  \prod_{v \le u} \left(\frac{f_ug_v}{\alpha}\right)^{N_{uv}}, 
+\end{equation*}
+where the marginal probability mass functions, $f_u$ and $g_v$,
+can be consistently estimated using the method of \citet{lautier_ES}.
+We term $\mathcal{L}_1$ a restricted likelihood because, under
+quasi-independence, the joint probabilities are factorized into the product of
+marginals and yields a constrained version of the multinomial model. 
+In the unrestricted model, we no longer impose the quasi-independence
+factorization and instead treat $p_{uv} = h_\ast(u, v)$ as free parameters on
+the observable region, subject to $\sum_{v \le u} p_{uv} = 1$.
+The corresponding unrestricted likelihood is then
+\begin{equation*}
+  \mathcal{L}_2(p) = \prod_{v \le u} p_{uv}^{N_{uv}}.
+\end{equation*}
+We conjecture that, under quasi-independence, the likelihood ratio statistic
+\begin{equation*}
+  2\log\frac{\mathcal{L}_2(\widehat p)}{\mathcal{L}_1(\widehat f, \widehat g)} \longrightarrow_{d} \chi^2_{\nu},
+\end{equation*}
+where the degrees of freedom $\nu$ corresponds to the number of independence constraints, $\widehat p_{uv} = N_{uv} / n$ is the natural estimator for
+$p_{uv}$, and $(\widehat f_u, \widehat g_v)$ are the MLEs of $(f_u, g_v)$ via \cite{lautier_ES}.  This likelihood ratio
+therefore serves as a test statistic for
+quasi-independence, and we expect its value to be large when $h_{\ast}$ departs substantially from the quasi-independence structure.
+
+
+As a second approach, we develop a modified chi-square test that parallels
+classical contingency table methods but is adapted to the left-truncated
+support and discreteness of the event-time grid.
+Under quasi-independence, we can construct expected counts for the number of
+observations with $(X_i, Y_i) = (u, v)$ as $E_{uv} = n\widehat h^\ast(u, v)$,
+where $\widehat h^\ast(u, v)$ is the consistent estimator from
+\citet{lautier_ES}.
+We then define the Pearson-type statistic
+$Q = \sum_{v \le u} \frac{(N_{uv} - E_{uv})^2}{E_{uv}}$
+and conjecture that $Q \longrightarrow_{d} \chi^2_{\nu^\prime}$
+for a suitable degrees of freedom, $\nu^\prime$.
+This statistic serves as a test for quasi-independence and we expect its
+value to be large when the quasi-independent assumption is violated.
+
+
+The proposed chi-square test complements the LRT.
+In particular, it relies only on the factorization implied by quasi-independence
+and not on the full parametric lifetime model.
+We therefore expect it to maintain more stable Type I error
+when the working lifetime model is mildly misspecified.
+Moreover, the chi-square approach decomposes into cellwise residuals that
+indicate which combinations of left-truncation time and lifetime contribute
+the most to a rejection of the null hypothesis.
+The chi-square formulation also links the proposed test to the familiar
+Pearson test for independence in contingency tables, which aids interpretation
+and implementation benefits.  When the sample size is large, however, as is
+often the case in auto ABS data, the LRT often achieves higher power.
+Together, these two tests provide rigorous, computationally efficient tools
+for evaluating quasi-independence in discrete-time, left-truncated survival
+settings for a single event time.
+
+%\begin{wrapfigure}{c}{0.6\textwidth}
+%\includegraphics[width=0.9\linewidth]{abslife-fig-small}
+%\caption{
+%{\small
+%{\bf \texttt{abslife}}.
+%Replicates \citet{lautier_JRSSA}.
+%}
+%}
+%\label{fig:abs-life-example}
+%\end{wrapfigure}
+
+The same framework can be generalized to accommodate competing risks by
+allowing the lifetime distribution to include multiple cause-specific components.
+In discrete-time competing risks, each observed event time is paired with a
+cause indicator, and the joint distribution of the left-truncation time, event
+time, and event type remains finite and fully parameterizable.
+Specifically, extending the LRT involves replacing the single-event
+joint probability table with a set of cause-specific probability mass functions
+and evaluating whether the joint distribution factors into the product of the
+left-truncation distribution and the cause-specific lifetime distributions.
+Similarly, the chi-square–type test statistic can be generalized by
+constructing expected cell counts for each cause using the quasi-independent
+marginals and then comparing them to the observed left-truncated frequency
+table indexed by both time and cause.  This generalization also falls under
+this objective.
+
+\subsubsection*{Preliminary Results (Objective 1)}
+
+We conduct a preliminary simulation study to compare the proposed LRT and
+modified chi-square tests of quasi-independence. Pairs $(X, Y)$ were generated
+from a normal copula model for discrete margins, with the dependence level
+determined by Kendall's tau \citep{barbiero2017r}.
+In this study, $Y$ followed a discrete uniform distribution on $\{0,\dots,5\}$
+and $X$ followed a discrete uniform distribution on $\{0,\dots,15\}$.
+To create a censoring scenario, we additionally imposed a right-censoring time
+$C = Y + 5$ and observed $\tilde X = \min(X, C)$ with the associated censoring indicator.
+To mimic left-truncated survival data, we retained only outcomes with $X \ge Y$
+and adjusted the simulation to preserve post-truncation sample sizes of
+$n = 400$, $800$, and $1{,}600$.
+Empirical rejection probabilities were estimated from 5{,}000 replications for
+each combination of sample size and dependence level, and are summarized in
+Figure~\ref{fig:tests}. Across a range of values of Kendall's tau from
+independence to moderate positive dependence, both test statistics maintained
+empirical Type I error close to the nominal level under quasi-independence and
+exhibited increasing power as the dependence between $X$ and $Y$ strengthened.
+The LRT generally achieved higher power, while the chi-square
+test showed slightly better control of Type I error in smaller samples. These
+results are consistent with the broader simulation evidence reported in
+\cite{lautier-WP6}, and they may be used to validate the critical assumption
+of independence between $X$ and $Y$ that underpins the objectives of this
+project.
+
+\begin{figure}[htb]
+    \includegraphics[width=\textwidth]{tests}
+\caption{
+{\small
+{\bf Empirical Power, Simulation Studies}.
+Empirical power of the likelihood ratio and modified chi-square tests for
+quasi-independence across sample sizes and dependence levels ($\rho$).}
+}
+\label{fig:tests}
+\vspace{-2mm}
+\end{figure}
+
+\subsection{Objective 2: New Estimation Methods}
+\label{sec:estimation}
+
+The next major objective relates to fundamental properties of estimating the
+lifetime distribution, $X$, from more complex forms of $h_{\ast}$
+in \eqref{eq:h-star-base} not yet derived in the existing literature.
+
+
+\subsubsection{Regression Analysis Under Right-Censoring (Task 2a)}
+\label{subsec:regress-cens}
+
+In the modeling of consumer loan lifetimes, it is desirable to include a set of
+economic variables in the form of regression coefficients.  At present, this
+has only been solved for discrete-time ABS data subject to left-truncation
+\citep{lautier-WP7}.  The present objective, therefore, is to generalize
+\citet{lautier-WP7} to also accommodate random right-censoring.  This is a
+vital step because ABS investors interested in modeling cash flows from an
+active ABS bond will need to construct estimates for $X$ from many observations
+known to still be making ongoing monthly payments with yet unknown
+termination times. This complicates the left-truncation setting further
+\citep{lautier_IME}.  Denote
+$\varepsilon \in \mathbb{N}$, $m + \Delta \leq \varepsilon \leq m + \omega$
+to be the present time of the data generation process of an active ABS.
+If $\varepsilon < m + \omega$, then random right-censoring is
+present and $\Delta + 1 \leq X \leq \xi \equiv \min(\omega, \varepsilon - 1)$
+\citep{lautier_IME}.  Specifically, the exact termination
+time is observed if and only if $X \leq Y + \varepsilon - (m + \Delta + 1)$.
+In other words, if we define the random variable 
+$C = Y + \varepsilon - (m + \Delta + 1) \equiv Y + \tau$, then the random
+right-censoring time is a linear shift of $Y$. This is convenient because
+$C$ is a linear function of $Y$ and $C \geq Y$ almost surely
+\citep{lautier_IME}. Thus, $C$ is trivially independent of $X$, and the vital
+assumption of Section~\ref{subsec:quasi-indep} is satisfied.
+
+
+Thus, under the incomplete data setting of left-truncation and
+right-censoring and assuming the presence of regression coefficients,
+$\bm{x}_i$, the sample data takes the form
+$\mathcal{S}_{\tau, n} = \{(Y_i, Z_i, D_i \mid \bm{x}_i) \}_{1 \leq i \leq n}$,
+where $Z_i = \min(X_i, C_i)$ and $D_i = \mathbf{1}(X_i \leq C_i)$.  Further,
+let $f(u \mid \bm{x}_i, \bm{\beta})$ denote the probability density function
+for $\Pr(X = u \mid \bm{x}_i, \bm{\beta})$ in \eqref{eq:h-star-base} and
+define the parameters $g_v = \Pr(Y = v)$.  As is typical in generalized linear
+models, there exists a linking function, $\mu_i$, that connects the density
+function, $f$, with the linear equation,
+$\eta_i = \bm{x}_i^{\tau} \bm{ \beta }$. Then, for a given sample,
+$\mathcal{S}_{\tau, n}$, it is our objective to estimate the parameter vector
+$\bm{\Theta} = (\bm{\beta}, \bm{g})^{\top}$ within
+\begin{equation*}
+  h_*(u, v, \bm{x}_i, \bm{\beta}, \bm{g}) =
+  \frac{ f(u \mid \bm{x}_i, \bm{\beta}) g_v }
+       { \alpha( \bm{x}_i, \bm{\beta}, \bm{g} ) },
+\end{equation*}
+where
+$\alpha( \bm{x}_i, \bm{\beta}, \bm{g} ) =
+\Pr(Y \leq X \mid \bm{x}_i, \bm{\beta}, \bm{g})$.  This is a crucial
+generalization of \citet{lautier-WP7}, which solves the problem when the sample
+data takes the form
+$\mathcal{S}_{n} = \{ (Y_i, X_i \mid \bm{x}_i) \}_{1 \leq i \leq n}$
+(i.e., left-truncation only) because many consumer loans in ABS data are subject
+to right-censoring.
+
+We will start from \citet{lautier-WP7} and utilize the right-censoring
+generalization of \citet{lautier_AOAS} to write the likelihood equation
+\begingroup
+\allowdisplaybreaks
+\begin{align}
+  \mathcal{L}(\bm{g}, \bm{\beta} \mid \mathcal{S}_{\tau, n})
+  &=
+  \prod_{\mathcal{S}_{\tau, n} : D_i = 1}
+  h_*(Z_i, Y_i, \bm{x}_i, \bm{\beta}, \bm{g})
+  \prod_{\mathcal{S}_{\tau, n} : D_i = 0}
+  \bar{h}_*(Z_i, Y_i, \bm{x}_i, \bm{\beta}, \bm{g}) \nonumber\\
+  &=
+  \alpha( \bm{x_i}, \bm{\beta}, \bm{g} )^{-n}
+  \prod_{v = \Delta + 1}^{m + \Delta}
+  g_v^{ \textstyle n \hat{ \gamma }_n(v) }
+  \prod_{i = 1}^{n}
+  f(Z_i \mid \bm{x}_i, \bm{\beta})^{D_i}
+  S(Z_i + 1 \mid \bm{x}_i, \bm{\beta})^{1 - D_i},
+  \label{eq:like-regress-cens}
+\end{align}
+\endgroup
+where $\bar{h}_{\ast} =
+\Pr(Y = v, X \geq u + 1 \mid X \geq Y ; \bm{x}_i, \bm{\beta}, \bm{g})$,
+$S(u) = \Pr(X \geq u \mid \bm{x}_i, \bm{\beta}, \bm{g})$, and
+$\hat{\gamma}_n(v) = \sum_i \mathbf{1}(Y_i = v) / n$.
+In the case of only left-truncated data, the likelihood equation can be
+optimized using an iterative, Newton-Raphson algorithm
+\citep[e.g.,][]{hardin_2007} based approach \citep{lautier-WP7}. In this
+objective, therefore, we will generalize the approach of
+\citet{lautier-WP7} to handle \eqref{eq:like-regress-cens}.
+%That is,
+%\begin{enumerate}
+%\item Use \citet{lautier_IME} to find initial value estimates for
+%  $\bm{g}$, $\bm{\beta}$, say $\bm{g}^0$, $\bm{\beta}^0$.
+%\item Hold $\bm{g}^0$ fixed and use the Newton-Raphson algorithm
+%  \citep[e.g.,][]{hardin_2007} 
+%  to find an updated estimate of $\bm{\beta}$, say $\bm{\beta}^t$.
+%\item Hold $\bm{\beta}^t$ fixed and use the Newton-Raphson algorithm
+%  \citep[e.g.,][]{hardin_2007} to find an updated estimated of $\bm{g}$,
+%  say $\bm{g}^{t+1}$.
+%\item Iterate between steps 2 and 3 until convergence, which is defined
+%  as estimates $\hat{ \bm{g} }$, $\hat{ \bm{ \beta } }$ such that
+%  $\lvert \partial \mathcal{L}(  \hat{ \bm{g} }, \hat{ \bm{ \beta } } )
+%  / \partial (\bm{g}, \bm{ \beta} ) \rvert < \epsilon$, where
+%  $\epsilon > 0$ is a predefined tolerance. 
+%\end{enumerate}
+Once complete, a further advantage of this approach is that it results in
+estimators with known asymptotic properties because of it follows the theory
+of {\it estimating equations} \citep[e.g.,][]{vaart_1998}. That is,
+\begin{equation*}
+  \sqrt{n} \big( \hat{ \bm{ \Theta } }_{\text{MLE}} - \bm{ \Theta } \big)
+  \longrightarrow_d
+  \mathcal{N} \big( \bm{0}, \mathcal{I}( \bm{ \Theta } )^{-1} \big),
+\end{equation*}
+where the Fisher Information Matrix, $\mathcal{I}$, can be estimated by the
+observed Fisher Information Matrix,
+$I( \hat{ \bm{ \Theta } }_{\text{MLE}} )^{-1}$.  This means that hypothesis
+testing and confidence intervals may be constructed for key parameters, which
+is vital for the proposed econometric study in Section~\ref{subsec:prepay}.
+In Table~\ref{tab:sim-study-results}, we can see that our conjecture yields
+promising preliminary results.
+
+\subsubsection*{Preliminary Results (Task 2a)}
+
+
+We present a preliminary simulation study under the
+left-truncation only setting of \citet{lautier-WP7} in
+Table~\ref{tab:sim-study-results}.
+That is, $\omega = 4$, $\Delta = 0$, $m = 3$,
+$\bm{\beta} = (\beta_1 = 0.5, \beta_2 = 2, \beta_3 = 1)^{\top}$, and
+$\bm{g} = (g_1 = 0.3, g_2 = 0.5, g_3 = 0.2)^{\top}$.  The design matrix was
+generated by
+$\mathbf{X} = (\mathbf{1}_n, \mathcal{N}_1(0,1)_n, \mathcal{N}_2(0,1)_n)$,
+where $\mathcal{N}_i(0,1)_n$ represents $n$ draws from a standard normal
+distribution, $i = 1, 2$.  For this example, $n = 1{,}000$.  We further
+assume that $f(X_i) \sim \text{Binomial}(\omega - \Delta - 1, p_i)$, where
+$p_i = \exp( \eta_i ) / (1 + \exp(\eta_i) )$ and
+$\eta_i = \bm{x}_i^{\top} \bm{\beta}$.  From this proof of concept, we may
+derive the updated algorithm steps for \eqref{eq:like-regress-cens}.
+
+\begin{table}[htb]
+  \vspace{-2mm}
+  \caption{
+    {\small
+      \textbf{Regression Analysis Simulation Study}.
+      Demonstrating the approach of \citet{lautier-WP7} is
+      viable.  This proof of concept may then be
+      followed to derive the same results for \eqref{eq:like-regress-cens}.
+    }
+  }
+  \centering
+      {\small
+        \begin{tabular}{ccrrrr}
+          \toprule
+          $\bm{\Theta}^{\ast}$ &
+          $\bm{\Theta}_0^{\ast}$ &
+          $\lvert
+          \hat{ \bm{\Theta} }_{\text{MLE}}^{\ast} - \bm{\Theta}_0^{\ast}
+          \rvert$ &
+          Emp.\ S.E.\ of $\hat{ \bm{\Theta} }_{\text{MLE}}^{\ast}$ &
+          Avg.\ of
+          $\sqrt{ \widehat{ \text{Var} }( \hat{ \bm{\Theta} }_{\text{MLE}}^{\ast} ) }$
+          & Coverage Prob.\ \\
+          \cmidrule(lr){1-1} \cmidrule(lr){2-2} \cmidrule(lr){3-3} \cmidrule(lr){4-4}
+          \cmidrule(lr){5-5} \cmidrule(lr){6-6}
+          $g_1$ & 0.3 & 0.00098 & 0.01517 & 0.01523 & 0.944\\
+          $g_2$ & 0.5 & 0.00065 & 0.01643 & 0.01695 & 0.944\\
+          $\beta_0$ & 0.5 & 0.00128 & 0.05246 & 0.05507 & 0.965\\
+          $\beta_1$ & 2.0 & 0.01252 & 0.07247 & 0.07493 & 0.951\\
+          $\beta_2$ & 1.0 & 0.00407 & 0.05699 & 0.05829 & 0.955\\
+          \bottomrule
+        \end{tabular}
+      }
+      \label{tab:sim-study-results}
+      \vspace{-2mm}
+\end{table}
+
+\subsubsection{MLE: Competing Risks under Right-Censoring (Task 2b)}
+\label{subsec:mle-comp-risk}
+
+
+Some of the strongest methodological results related to the specifics of ABS
+data are proofs that classical nonparametric MLEs of $X$ are parametric MLEs
+in this setting \citep{lautier_ES, lautier_2024}.  Once it is possible to show
+an estimator is an MLE, many desirable statistical properties follow, such as
+consistency and asymptotic normality (under suitable regularity conditions)
+\citep{vaart_1998}.  This allows for improved statistical inference, especially
+as it relates to the financial econometric applications proposed in
+Section~\ref{sec:econometric}.  In this
+task, we endeavor to generalize \cite{lautier_2024} to also accommodate random
+right-censoring (in addition to competing risks).  This is valuable because
+when studying consumer loan lifetimes,
+it is necessary to properly handle competing risks, as a defaulted loan
+(risk one) is a very different profitability outcome for the lender than a
+prepaid loan (risk two).  Specifically, it is our goal to prove that the
+classical nonparametric MLE for the cause-specific hazard rate estimator for
+cause $0i$ \citep{lautier_JRSSA},
+\begin{equation}
+  \hat{\lambda}^{0i}_{\tau,n}(x)
+  %= \frac{ \hat{f}^{0i}_{*, \tau, n}(x) }{ \hat{U}_{\tau,n}(x) }
+  = \frac{
+    \sum_{j=1}^{n} 
+    \mathbf{1}_{X_j \leq C_j} 
+    \mathbf{1}_{ \zeta(X_j) = i } 
+    \mathbf{1}_{\min(X_j,C_j)=x}
+  }
+  {
+    \sum_{j=1}^{n} 
+    \mathbf{1}_{Y_j \leq x \leq \min(X_j, C_j)}
+  },
+  \quad
+  i = 1, 2,
+  \label{eq:csh_est}
+\end{equation}
+where $\zeta(X_j)$ is a conditional random variable on $X_j$ that takes the
+value 1 when a loan defaults and the value 2 when a loan is paid off, is an
+MLE for the updated parameterization of $h_{\ast}$ under competing risks,
+\begin{equation*}
+  h_{\ast}^i(u,v) = \Pr(X = u, \zeta(u) = i, Y = v \mid Y \leq X)
+  = \frac{ f^{i}_u g_v }{ \alpha },
+\end{equation*}
+where
+\begin{equation}
+  \alpha = \sum_{u = \Delta + 1}^{\omega}
+  \sum_{i = 1}^{\kappa} f_u^{i}
+  \bigg( \sum_{v = \Delta + 1}^{\min(u,m+\Delta)} g_v \bigg)
+  = \sum_{v = 1}^{m + \Delta} g_v
+  \bigg( \sum_{u=v}^{\omega} \sum_{i=1}^{\kappa} f_u^{i} \bigg).
+  \label{eq:alpha}
+\end{equation}
+From \eqref{eq:alpha}, it follows that
+$\sum_{u,v \in \mathcal{A}} \sum_{i=1}^{\kappa} h_*^{i}(u,v) = 1$.
+Because the total number of possible outcomes of $h_*^{i}$ is finite,
+the probabilities $f_u^{i}$, $\Delta + 1 \leq u \leq \omega$,
+$1 \leq i \leq \kappa$, and $g_v$, $\Delta + 1 \leq v \leq \Delta + m$,
+are parameters that completely specify the distribution $h_*$. The requirements
+$\sum_{u} \sum_{i} f_u^{i} = \sum_{v} g_v = 1$ imply there are
+$m + \kappa( \omega - \Delta) - 2$ free parameters.  Our objective, therefore,
+is to prove \eqref{eq:csh_est} is a MLE for the parameters,
+$f_u^{i}$, $\Delta + 1 \leq u \leq \omega$,
+$1 \leq i \leq \kappa$, and $g_v$, $\Delta + 1 \leq v \leq \Delta + m$,
+subject to the constraints
+$\sum_{u} \sum_{i} f_u^{i} = \sum_{v} g_v = 1$.  This would generalize
+\cite{lautier_2024} to account for random right-censoring, which would
+significantly expand potential applications to ABS data.
+
+\subsubsection*{Preliminary Results (Task 2b)}
+
+
+Our proof strategy is to combine two related results.  First, under the
+setting without right-censoring, i.e., the sample takes the form,
+$\mathcal{S}^{\kappa}_n = \{ (Y_j, X_j, \zeta(X_j)) \}_{1 \leq j \leq n}$,
+\citet{lautier_2024} prove \eqref{eq:csh_est} is a MLE for the parameters of
+the bivariate competing risks distribution, $h_{\ast}^i$.
+Second, \citet{lautier-WP6} prove that
+the equivalent estimator for \eqref{eq:csh_est} when $\kappa = 1$ (i.e., no
+competing risks \citep{lautier_IME}),
+\begin{equation}
+  \hat{\lambda}_{\tau,n}(x) =
+  %\frac{ \hat{f}_{*, \tau, n}(x) }{ \hat{U}_{\tau,n}(x)} =
+  \frac{ \sum_{i=1}^{n}
+    \mathbf{1}_{X_i \leq C_i} \mathbf{1}_{\min(X_i,C_i) = x} }
+       { \sum_{i=1}^{n} \mathbf{1}_{Y_i \leq x \leq \min(X_i,C_i)}},
+       \label{eq:est_haz}
+\end{equation}
+is indeed a parametric MLE for $h_{\ast}$.  Therefore, we can complete this
+task by generalizing \cite{lautier-WP6} for $\kappa > 1$ using
+\cite{lautier_2024} as a road map.  That is, we may write the likelihood for
+the now updated sample,
+$\mathcal{S}^{\kappa}_{\tau, n} =
+\{ (Y_j, \min(X_j, C_j), D_j, \zeta( \min(X_j, C_j))) \}_{1 \leq j \leq n}$,
+\begin{equation*}
+  \mathcal{L}(\mathcal{S}^{\kappa}_{\tau, n}) =
+  \prod_{j : D_j = 1}
+  \prod_{i = 1}^{\kappa}
+  \bigg(
+  \frac{ f^{i}_{\min(X_i, C_i)} g_{Y_i} }{ \alpha }
+  \bigg)
+  \prod_{j : D_j = 0}
+  \prod_{i = 1}^{\kappa}
+  \bigg(
+  \frac{ (\sum_{k \geq \min(X_i, C_i) + 1} f^i_k ) g_{Y_i} }{ \alpha }
+  \bigg),
+\end{equation*}
+and carefully update \citet{lautier_2024} as appropriate.
+In other words, the proof strategy is to combine the recent proofs of
+\cite{lautier-WP6} (with $\kappa = 1$) and \cite{lautier_2024}
+(without right-censoring) to prove that
+\eqref{eq:csh_est} is a MLE for the parameters, $f_u^i$, $g_v$ for $h_{\ast}^i$
+subject to the constraints $\sum_u \sum_i f_u^i = \sum_v g_v = 1$, for
+$2 \leq i \leq \kappa$.  This would close an outstanding gap in the
+statistical literature and improve estimation, hypothesis testing, and
+inference methods for lifetime ABS data subject to competing risks.
+
+
+\subsubsection{Recurrent Events (Task 2c)}
+\label{subsec:rep-event}
+
+
+To this point, all related work in this ABS setting
+\citep{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS} has
+not considered the possibility of delinquency.
+A delinquency occurs when a borrower misses a scheduled payment.  This is a
+new lifetime status that differs from a default or prepayment, and it contains
+more information than when a loan is actively paying and current.  For example,
+a delinquent loan is more likely to default, just as a hospitalized patient is
+more likely to suffer a mortality event.  Furthermore, this state of
+delinquency can occur multiple times over the life of an auto loan.  This
+occurs if a borrower misses a payment but then later makes a catch-up payment
+to pay off the overdue balance, only to miss another future payment.  It is
+very common for {\it deep subprime} borrowers \citep{lautier_JRSSA}, where the
+default rates can exceed 50\%.  For this perspective, we may treat each
+delinquency episode as a recurrent event.  Because delinquency can only be
+meaningfully defined after a loan is originated, we will address the important
+issue of left-truncation that is fundamental to all components of this
+project proposal.  Additionally, it is our objective to also account
+for right-censoring (the importance of which has been covered extensively in
+this proposal, see {\S}\ref{subsec:regress-cens}).  Completing this objective
+will allow our model to capture important insights into borrower behavior and
+loan performance over time that is currently missing from
+\cite{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS}.
+It is a valuable generalization for financial econometric analysis,
+especially as it relates to the proposed work in
+Section~\ref{sec:econometric}.
+
+\subsubsection*{Preliminary Results (Task 2c)}
+
+
+Suppose each loan may experience a sequence of discrete-time recurrent events
+(i.e., delinquencies) occurring at times
+$0 < T_{i1} < \ldots <T_{iM_i}$, with corresponding gap times $X_{i1} = T_{i1}$
+and $X_{ik} = T_{ik} - T_{i,k-1}$ for $k\ge2$.  In the presence of
+left-truncation, a subject is included if and only if $T_{i1} \ge Y_i$, or
+equivalently $X_{i1}\ge Y_i$.  This suggests adopting the
+Prentice-Williams-Peterson gap-time model \citep{prentice1981regression},
+which stratifies the analysis by event number and allows event probabilities to differ across episodes.  This enables risk to vary over successive events.
+We will model each gap time conditional on a loan having experienced the
+previous sequence of events, which allows the model to account for changes in
+risk associated with event order.  This is an attractive insight from the
+perspective of financial risk management
+(see Section~\ref{subsec:dens-inflate}).
+
+
+To account for left-truncation, we
+will assume the observed event times satisfy
+$Y_i \le T_{i1} < \ldots < T_{iM_i} \le C_i$, and the final gap time is
+$X_{i, M_i + 1} = C_i - T_{iM_i}$.
+For subjects with no events, i.e., $M_i = 0$, the observed gap time is
+$X_{i1} = C_i - Y_i$.
+In the PWP gap-time framework, the likelihood is constructed from episode-specific
+conditional distributions for each gap time \citep{prentice1981regression}.
+For each $X_{ik}$, define the episode-specific event-rate function,
+$\lambda_k(t) = \Pr(X_{ik} = t \mid X_{ik} \geq t, M_i \ge k).$
+The likelihood contribution for a single loan $i$ is then
+\begin{equation*}
+  % L_i =
+  \prod_{k=1}^{M_i} \left[ \prod_{s=1}^{X_{ik} - 1} \{1 - \lambda_k(s)\} \cdot \lambda_k(X_{ik}) \right]
+  \cdot \prod_{s=1}^{C_i - T_{i,M_i}} \{1 - \lambda_{M_i+1}(s)\}.
+\end{equation*}
+The likelihood can be maximized by pooling all gap times and treating all
+$\lambda_k(t)$ as identical, which corresponds to a renewal process.  In other
+words, this unrealistically assumes each delinquency episode fully resets the
+process.  Accordingly, we will estimate each episode-specific event rate
+separately.  Conveniently, the resulting empirical estimator for
+$\lambda_1(t)$ defined in \eqref{eq:est_haz} applies because the
+first gap time is subject to left-truncation.  That is,
+\begin{equation*}
+  \widehat\lambda_1(t) =
+  \frac{ \sum_{i=1}^{n}\mathbf{1}_{X_{i1} \leq C_i} \mathbf{1}_{\min(X_{i1},C_i) = t} }
+       { \sum_{i=1}^{n} \mathbf{1}_{Y_i \leq t \leq \min(X_{i1},C_i)} }.
+\end{equation*}
+The recurrent event process is observable after the left-truncation time. This
+means that later episodes (i.e., $k \ge 2$) are not affected by
+left-truncation.  In the PWP framework, the risk set for the $k$th event
+includes only those who have already experienced the $(k-1)$th event.  In other
+words, the conditional distribution naturally adjusts for prior event history.
+Because later events may still be subject to right-censoring, the corresponding empirical estimator for $\lambda_k(t)$ becomes
+\begin{equation*}
+  \widehat\lambda_k(t) =
+  \frac{ \sum_{i=1}^{n}\mathbf{1}_{X_{i1} \le C_i - T_{i, k - 1}} \mathbf{1}_{X_{i1} = t} }
+       { \sum_{i=1}^{n} \mathbf{1}_{X_{ik} \ge t} \mathbf{1}_t\le C_i - T{i, k - 1} }.
+\end{equation*}
+
+
+While episode-specific modeling allows the risk structure to adapt as
+borrowers progress through the life of a loan and can reveal shifts in
+underlying vulnerability across episodes, small samples or rare higher order
+events can lead to strata with very few individuals.  This may create
+computational challenges for the PWP model because the risk sets become small
+and episode-specific estimates lose stability \citep{shi2025new}.
+This issue does not arise in our setting, however.  To see this, observe that
+for an auto loan delinquency, repeated delinquency leads to interventions,
+such as loan default.  Typically, this restricts each borrower to at most
+$M_i = 3$ delinquency episodes and reduces the possibility that higher order
+events are unevenly distributed across subjects.
+
+
+On the other hand,
+this same restriction also suggests that default is informative about
+delinquency.  That is, it may create a type of informative censoring, as
+borrowers with higher underlying vulnerability tend to exit the process
+earlier.  We will account for this informative censoring (not captured by
+observed covariates) by extending the PWP gap-time model.  That is, we will
+introduce a subject-level frailty variable.
+Specifically, for subject $i$ and episode $k$, we write the event-rate as
+$\lambda_{ik}(t) = \gamma_i \lambda_k(t), $
+where $\lambda_k(t)$ is the baseline episode-specific event-rate and
+$\gamma_i$ is a positive frailty term capturing unobserved subject-level vulnerability.  For identifiability, we assume $\mathrm{E}(\gamma_i) = 1$
+and $\mathrm{Var}(\gamma_i) = \theta$  for some finite $\theta$.
+The likelihood contribution for subject $i$, integrating out $\gamma_i$, is
+\begin{equation}
+  \int_0^\infty 
+\left\{\prod_{k=1}^{M_i} \left[
+  \prod_{s=1}^{X_{ik}-1}\{1-\gamma\,\lambda_k(s)\}
+  \cdot \gamma\,\lambda_k(X_{ik})  \right] \cdot
+\prod_{s=1}^{C_i - T_{i,M_i}} \{1 - \gamma\,\lambda_{M_i+1}(s)\} \right\}
+f_{\Gamma}(\gamma \mid \theta) \,\mathrm{d}\gamma,
+\label{eq:re-like}
+\end{equation}
+where $f_{\Gamma}(\gamma \mid \theta)$ is the gamma density function with mean
+one and variance $\theta$.  The above likelihood does not simplify to a closed
+form under this discrete-time specification, so direct maximization is not
+feasible.  An EM algorithm can be used to estimate $\theta$ together
+with the episode-specific rates. 
+
+
+We will also consider an alternative approach that
+approximates the marginal likelihood using a generalized linear mixed model
+(GLMM) formulation.  Under this approach, \eqref{eq:re-like} can be
+equivalently specified as a proportional hazard rate model in
+the discrete-time setting \citep[e.g.,][]{allison1982discrete}, where
+\begin{equation*}
+  \lambda_{ik}(t) = 1 - \exp\left[ -\exp\left\{ \alpha_k(t) + \bm{x}_i\bm\beta + \log(\gamma_i) \right\} \right],
+\end{equation*}
+with $\alpha_k(t)$ as the episode-specific rate function across time $t$
+and $\bm\beta$ as the regression coefficient vector for $\bm{x}$.
+This specification connects naturally to a generalized linear model with a
+complementary log–log link.  Under this representation, each time point at
+which the subject remains at risk contributes a Bernoulli outcome.  The result
+is a GLMM with a subject-level random effect.
+Model adequacy, including assessment of the proportional hazards assumption,
+the functional form of covariate and time effects, the frailty distribution,
+and overall calibration of predicted event probabilities, can be evaluated
+using standard GLMM goodness-of-fit tools, such as residual diagnostics and
+comparisons of nested models.
+This GLMM formulation can be fit using readily available methods and software.
+For example, the \texttt{lme4} R package \citep{R:lme4} provides a
+convenient implementation by allowing a subject-level random intercept
+to represent the frailty.  These are promising formulations that suggest
+ready development into software packages, such as those proposed
+in Section~\ref{subsec:R-soft}.
+
+
+\subsection{Objective 3: Financial Econometrics}
+\label{sec:econometric}
+
+A major benefit of the statistical methods proposed in
+Section~\ref{sec:estimation} is that they allow for a more precise measurement
+and understanding of consumer behavior ({\S}\ref{subsec:prepay}) and
+financial risk ({\S}\ref{subsec:dens-inflate}).
+
+\subsubsection{Prepayment Behavior (Task 3a)}
+\label{subsec:prepay}
+
+
+Prepayment behavior for consumer auto loans is known to be understudied
+\citep{lautier_JRSSA}, especially in comparison to mortgages 
+\citep[e.g.,][]{deng_2000, calhoun_2002, ambrose_2003, jones_2019}.  This
+suggests an economic question of whether or not the predictive ability of
+loan-to-value (LTV) for borrower default behavior in mortgages
+\citep{deng_1996} also applies to auto loans.  The reason it is of interest
+is that, unlike residential homes, the automobile is widely known to be
+a rapidly depreciating asset \citep{storchmann_2004}.  Hence, using the
+statistical methods developed in Section~\ref{subsec:regress-cens}, we may
+advance the understanding of consumer behavior.
+
+
+\subsubsection*{Preliminary Results (Task 3a)}
+
+
+To demonstrate feasibility, we present a preliminary study of the Ally Auto
+Receivables Trust (AART) 2017-3 consumer auto loan ABS bond \citep{aart_2017}.
+The average credit score is 725 with a median
+credit score of 719.  This corresponds to a {\it super-prime} credit risk pool
+\citep{lautier_JRSSA}.  From the original 67{,}797 consumer auto loans, we
+prepare a preliminary economic study of prepayment behavior for 1{,}553
+37-month auto loans to illustrate the potential of a thorough applied study
+using the robust auto ABS data \citep{reg_ab2}.
+Once the project of Section~\ref{subsec:regress-cens} is complete, we can
+significantly expand the sample size in this preliminary study to include
+loans that are right-censored.
+
+
+We analyze four continuous covariates and six indicator covariates of the many
+available in the auto ABS data \citep{cfr_229}.
+The continuous covariates include
+the borrower's credit score,
+the annual percentage rate,
+the payment-to-income, and
+the estimated vehicle value.
+%The
+%payment-to-income provides {\it the scheduled monthly payment amount as a
+%percentage of the total monthly income of the obligor and any other obligor
+%at the origination date} \citep{cfr_229}.
+These four continuous time variables are scaled
+and centered.  For the indicator variables, we define whether
+a co-obligor or co-signer is present on the contract,
+the vehicle is new or used, with new coded as 1,
+subvention is present with a reduced interest rate
+or cash rebate,
+the vehicle is a pick-up truck, and
+the vehicle is a sport-utility-vehicle. 
+%Subvention is a
+%{\it form of subsidy received on the loan, such as cash
+%incentives or favorable financing for the buyer} \citep{cfr_229}. 
+For the statistical model employed, we identify $\Delta = 3$, $m = 34$,
+and $\omega = 49$.  That is, $\bm{g} \in \{4, \ldots, 37\}$, and the support
+of the lifetime random variable, $X$, is $\{4,\ldots, 49\}$.  The lifetime
+is assumed to follow a binomial distribution, Binomial($45$, $p_i$), where
+$p_i = \exp( \eta_i ) / (1 + \exp(\eta_i))$,
+$\eta_i = \bm{x}_i^{\top} \bm{\beta}$, and
+$\bm{\beta} = (\beta_0, \beta_1, \ldots, \beta_{11})^{\top}$.  Thus, we can
+assess the explanatory power of each economic variable on borrower
+prepayment behavior through the log-odds ratio,
+\begin{equation*}
+  \mbox{logit}(p_i) = \bm{x}_i^{\top} \bm{\beta},
+  % \log \bigg( \frac{ p_i }{1 - p_i} \bigg) =
+  % \bm{x}_i^{\top} \bm{\beta}.
+\end{equation*}
+where $\mbox{logit}(\cdot)$ is the logit function.
+This expression implies that, for $j = 1,\ldots,11$, $\beta_j$
+is the change in the above log-odds ratio associated with a one-unit increase in the covariate $x_{ij}$,
+holding all other covariates $x_{ij^{\ast}}, j^{\ast} \neq j$ fixed.
+%% This expression implies that each $\beta_j$, $1 \leq j \leq 11$, is the additive increase in
+%% the above log-odds ratio from a one unit increase in the covariate $x_{ij}$,
+%% if all other covariates, $x_{ij \ast}$, $j^{\ast} \neq j$, are held fixed.
+In other words, a positive and significant coefficient can be
+associated with a slower prepayment speed and vice versa.
+The fitted model is presented in Table~\ref{tab:aart-results}.
+
+%% \begin{table}[htb]
+%% \caption{
+%% {\small
+%% \textbf{AART 2017-3 Prepayment Behavior Regression Results}.
+%% The fitted model of \cite{lautier-WP7} for the time-to-loan-repayment
+%% response for 37-month loans from \cite{aart_2017} ($n = 1{,}553$)
+%% demonstrates a working proof of concept to assess borrower prepayment
+%% speeds that will only improve once Section~\ref{subsec:regress-cens} is
+%% complete.
+%% }
+%% }
+%% \centering
+%% {\small
+%% \begin{tabular}{lrrrrr}
+%% \toprule
+%% Parameter & Point Est.\ & Std.\ Error & Wald Test & $p$-value & Significance\\
+%% \cmidrule(lr){1-1} \cmidrule(lr){2-2} \cmidrule(lr){3-3} \cmidrule(lr){4-4}
+%% \cmidrule(lr){5-5} \cmidrule(lr){6-6}
+%% $\beta_0$ & 0.4465 & 0.02397 & 18.63 & $<$0.00001 & ***\\
+%% credit score & -0.2629 & 0.01174 & -22.40 & $<$0.00001 & ***\\
+%% annual percentage rate & -0.1363 & 0.01292 & -10.55 & $<$0.00001 & ***\\
+%% payment-to-income & 0.0554 & 0.01039 & 5.33 & $<$0.00001 & ***\\
+%% vehicle value & 0.0093 & 0.01604 & 0.58 & 0.56131 & \\
+%% co-obligor indicator & 0.0606 & 0.01851 & 3.27 & 0.00106 & **\\
+%% new-used indicator & -0.0115 & 0.03143 & -0.37 & 0.71354 & \\
+%% subvention indicator (rate) & 0.4903 & 0.04299 & 11.40 & $<$0.00001 & ***\\
+%% subvention indicator (cash) & 0.0676 & 0.02629 & 2.57 & 0.01014 & *\\
+%% pick-up truck indicator & 0.0675 & 0.02330 & 2.90 & 0.00376 & **\\
+%% SUV indicator & 0.0244 & 0.02288 & 1.07 & 0.28627 & \\
+%% \bottomrule
+%% \multicolumn{6}{l}{ {\footnotesize Significance levels: $\alpha = 0.001$
+%% (***), $\alpha = 0.01$ (**), $\alpha = 0.05$ (*), and $\alpha = 0.1$ (.).} }
+%% \end{tabular}
+%% }
+%% \label{tab:aart-results}
+%% \end{table}
+
+
+\begin{wraptable}{r}{0.55\textwidth}
+  \vspace{-2mm}
+\caption{
+{\small
+\textbf{AART 2017-3 Prepayment Behavior Regression Results}.
+The fitted model of \cite{lautier-WP7} for the time-to-loan-repayment
+response for 37-month loans \citep{aart_2017} % ($n = 1{,}553$)
+demonstrates a % working
+proof of concept to assess borrower prepayment
+speeds that will % only
+improve once Section~\ref{subsec:regress-cens} is
+complete.
+}
+}
+\centering
+{\small
+\begin{tabular}{lrrr}
+\toprule
+Parameter & PE\ & SE & $p$-value \\
+\cmidrule(lr){1-1} \cmidrule(lr){2-2} \cmidrule(lr){3-3} \cmidrule(lr){4-4}
+$\beta_0$ & 0.4465 & 0.0240 & $<$0.0001 \\
+credit score & -0.2629 & 0.0117 & $<$0.0001 \\
+annual percentage rate & -0.1363 & 0.0129 & $<$0.0001 \\
+payment-to-income & 0.0554 & 0.0104 & $<$0.0001 \\
+vehicle value & 0.0093 & 0.0160 & 0.5613 \\
+co-obligor indicator & 0.0606 & 0.0185 & 0.0011 \\
+new-used indicator & -0.0115 & 0.0314 & 0.7135 \\
+subvention indicator (rate) & 0.4903 & 0.0430 & $<$0.0001 \\
+subvention indicator (cash) & 0.0676 & 0.0263 & 0.0101 \\
+pick-up truck indicator & 0.0675 & 0.0233 & 0.0038 \\
+SUV indicator & 0.0244 & 0.0229 & 0.2863 \\
+\bottomrule
+\multicolumn{4}{l}{ {\footnotesize PE: point estimate; SE: standard error; $n = 1{,}553$.}}
+\end{tabular}
+}
+\label{tab:aart-results}
+\end{wraptable}
+
+
+The most valuable aspect of the model in Table~\ref{tab:aart-results} is the
+ability to draw new economic insights that can inform public policy, lending
+practices, and consumer behavior.  As an interesting example, consumer auto
+loan contracts secured by pick-up trucks prepay more slowly that other consumer
+auto loans, ceteris paribus.  Possible interpretations for
+this are that pick-up trucks may be more associated with working vehicles or
+providing some other benefit to a borrower, like hauling, towing, or traversing
+off-road terrain.  If so, such borrowers may make repayment decisions more
+dependent on vehicle utility than borrowing terms.  This may be especially
+true for borrowers in rural communities that need pick-up trucks as utility
+vehicles.  Because these borrowers pay more slowly, all else equal, loans for
+consumers on pick-up trucks are more profitable to lenders.  Socially, then, it
+may benefit borrowers that require a pick-up truck to receive a government
+subsidy to better balance these costs.  Funding this project allows us to
+pursue this economic analysis more thoroughly and provide a deeper econometric
+analysis, helping to close gaps in the literature.  We close by noting that
+the results in Table~\ref{tab:aart-results} are for loans subject to
+left-truncation but not right-censoring.  Thus, once the proposed project in
+Section~\ref{subsec:regress-cens} is complete, it will greatly expand our
+potential applications to consider many more consumer auto loans.  This is
+evidence that the proposed three-year project is a cohesive, long-term plan
+from which the new statistical methods will then enhance economic insights.
+
+
+\subsubsection{Density Probability Inflation (Task 3b)}
+\label{subsec:dens-inflate}
+
+Research has begun to use this ABS data to create cash flow models for ABS
+investors \citep{lautier_IME}.  The most recent proposed modeling approach
+of \cite{lautier_AOAS} offers a traditional parametric lifetime distribution
+model for consumer loan lifetimes.  A noted open problem in
+\cite{lautier_AOAS}, however, is the inflated probability
+density right at scheduled amortization. To elaborate, consider a sample of
+$n = 1{,}553$, 37-month consumer auto ABS loans from \cite{aart_2017}.  We
+use the methods of \cite{lautier_ES} to estimate the lifetime distribution of
+prepayments.  A visual of this distribution may be found in the blue bars of
+Figure~\ref{fig:DPI}.  It is immediate that the estimated
+probability density for month 39 is significantly inflated.
+
+\begin{wrapfigure}{r}{0.4\textwidth} 
+  \centering
+  \includegraphics[width = .9\textwidth, height = 3.5cm, trim = 0.23cm 0.2cm 0.2cm 0.2cm, clip]{inflated-density-small} 
+  \caption{Density Probability Inflation}
+  \vspace{-2mm}
+  \label{fig:DPI}
+\end{wrapfigure}
+Because of this inflation, it will be difficult to find a parametric distribution suitable to
+model this lifetime distribution.  To illustrate, we use \cite{lautier_AOAS}
+to fit a binomial distribution.  As expected, the fitted binomial distribution
+is forced to straddle between the consistent early probabilities in months
+five through 35 and the large probability mass on month 39.  This fitted
+distribution is plotted as the black line in Figure~\ref{fig:DPI}.
+Certainly, the binomial distribution would be unsuitable for this data.
+Critically, this means that financial risk managers may inaccurately assess
+consumer loan lifetimes, thereby generating biased or misleading risk
+estimates.  In this task, therefore, we propose a more flexible parametric
+distribution approach capable of fitting this inflated density.  Once
+complete, it will provide a more accurate risk assessment of ABS cash flows
+for lenders, regulators, researchers, and investors.
+
+
+
+%\begin{figure}[tbh]
+%\includegraphics[width=\textwidth]{inflated-density}
+%\caption{
+%{\small
+%{\bf Caption Title}.
+%Caption text.
+%}
+%}
+%\label{fig:inflated-density}
+%\end{figure}
+
+\subsubsection*{Preliminary Results (Task 3b)}
+
+
+We propose to generalize the zero-modified methods commonly applied to
+discrete distributions
+\cite[e.g.,][pg.\ 479]{klugman_2012} but suitably modified to adjust
+the probability point mass at scheduled amortization rather than at zero.
+In other words, if $u^{\prime}$ is the month with an inflated probability point
+mass, then we can write a two-parameter mixture distribution for the loan
+lifetime distribution, $X$, as follows
+\begin{equation*}
+	f^{\prime}(u \mid p_{u^{\prime}}, p) =
+	\begin{cases}
+	(1 - p_{u^{\prime}})f(u \mid p) + p_{u^{\prime}} & u = u^{\prime}\\
+	(1 - p_{u^{\prime}})f(u \mid p) & u \neq u^{\prime}.
+	\end{cases}
+\end{equation*}
+Hence, starting from \cite{lautier_AOAS}, we may then write
+\begin{equation}
+	h_*(u, v \mid p_{u^{\prime}}, p) =
+	\Pr(X = u, Y = v \mid Y \leq X \mid p_{u^{\prime}}, p )
+	= \frac{ f^{\prime}(u \mid p_{u^{\prime}}, p) g_v }{ \alpha^{\prime} },
+	\label{eq:h-star-inflate}
+\end{equation}
+where $\alpha^{\prime}$ is adjusted accordingly.  From
+\eqref{eq:h-star-inflate}, it is then possible to write the likelihood
+equation.  For example, under the case of left-truncation only, we have
+\begin{equation*}
+    \mathcal{L}(\bm{g}, p, p_{u^{\prime}}) =
+    \prod_{v= \Delta + 1}^{\Delta + m} \prod_{u = v}^{\omega}
+    \bigg[
+    \frac{ f^{\prime}(u \mid p_{u^{\prime}}, p) g_v}{ \alpha^{\prime} }
+    \bigg]^{
+    \textstyle
+    \sum_{i=1}^{n} \mathbf{1}_{(X_i, Y_i) = (u,v)}}.
+    \label{eq:likelihood}
+\end{equation*}
+This is a form of a mixing distribution, of which a common approach to
+optimize similar likelihoods is the EM-algorithm \citep{pawitan_2001}.
+The research team has a deep expertise in statistical computing, and the
+the M-step can utilize \cite{lautier_AOAS} and, subsequently, the proposed
+estimation results in Section~\ref{sec:estimation}. Similarly, we conjecture
+the above can be generalized to accommodate right-censoring, especially
+after the statistical methods we propose in Section~\ref{sec:estimation} are
+derived.
+
+%\subsubsection{Consumer Auto Leases}
+%
+%Also consider an application to auto leases?
+
+%\subsection{Independence Testing (Objective 3)}
+%\label{subsec:quasi-indep}
+%
+%
+%A central assumption underpinning the estimation procedures in
+%Sections~\ref{sec:estimation} and \ref{sec:econometric} is that the lifetime
+%and left-truncation random variable are independent.
+%This assumption is essential not only for identifying the joint distribution
+%but also for ensuring consistent estimation and valid inference.
+%In the presence of left-truncation, a related but weaker assumption is
+%{\it quasi-independence}, which requires independence between the lifetime and
+%left-truncation time conditional on the subject being observed
+%(that is, conditional on the lifetime exceeding the truncation time).
+%In practice, even this weaker form of independence may not hold.
+%For example, auto sales are often influenced by seasonal factors \citep{ramey_2006},
+%which may create a connection between auto prepayments (lifetimes) and
+%new auto purchases (from which the left-truncation time is derived \citep{lautier_ES}).
+%Existing tests for quasi-independence \citep[e.g.,][]{tsai_1987, martin2005testing,
+%chiou2018permutation} were developed for continuous-time, truncated data and
+%do not apply to the discrete time setting of auto ABS data.  This known gap in
+%the literature underscores the need for a discrete time,
+%{\it quasi-independence} test tailored to the structure of auto ABS loan data.
+%
+%% \jpl{Should we explain the term quasi-independence versus independence?}
+%
+%\begin{figure}[htb]
+%    \includegraphics[width=\textwidth]{tests}
+%\caption{
+%{\small
+%{\bf Empirical Power, Simulation Studies}.
+%Empirical power of the likelihood ratio and modified chi-square tests for
+%quasi-independence across sample sizes and dependence levels ($\rho$).}
+%}
+%\label{fig:tests}
+%\end{figure}
+%
+%To fill this methodological gap, we propose two complementary hypothesis tests tailored to discrete time. The first is a likelihood ratio test (LRT) that
+%compares a fully unrestricted joint distribution for the lifetime and
+%truncation variables with the quasi-independent model implied by the
+%conditional joint mass function $h_\ast(u, v)$ in~\eqref{eq:h-star-base}.
+%Let $N_{uv} = \sum_{i = 1}^n\mathrm{I}(X_i = u, Y_i = v)$ be the observed
+%counts of pairs $(X_i, Y_i)$ over the observable region $\{(u, v): Y \le X\}$.
+%(For ease of exposition, assume only left-truncation is present.)
+%Under quasi-independence, the restricted likelihood is
+%\begin{equation*}
+%  \mathcal{L}_1(f, g) = % \prod_{v \le u} \{h_\ast(u, v)\}^{N_{uv}} =
+%  \prod_{v \le u} \left(\frac{f_ug_v}{\alpha}\right)^{N_{uv}}, 
+%\end{equation*}
+%where the marginal probability mass functions, $f_u$ and $g_v$,
+%can be consistently estimated using the method of \cite{lautier_IME}.
+%We term $\mathcal{L}_1$ a restricted likelihood because, under
+%quasi-independence, the joint probabilities are factorized into the product of
+%marginals and yields a constrained version of the multinomial model. 
+%In the unrestricted model, we no longer impose the quasi-independence
+%factorization and instead treat $p_{uv} = h_\ast(u, v)$ as free parameters on
+%the observable region, subject to $\sum_{v \le u} p_{uv} = 1$.
+%The corresponding unrestricted likelihood is then
+%\begin{equation*}
+%  \mathcal{L}_2(p) = \prod_{v \le u} p_{uv}^{N_{uv}}.
+%\end{equation*}
+%We conjecture that, under quasi-independence, the likelihood ratio statistic
+%\begin{equation*}
+%  2\log\frac{\mathcal{L}_2(\widehat p)}{\mathcal{L}_1(\widehat f, \widehat g)} \longrightarrow_{d} \chi^2_{\nu},
+%\end{equation*}
+%where the degree of freedom $\nu$ corresponds to the number of independence constraints, $\widehat p_{uv} = N_{uv} / n$ is the natural estimator for
+%$p_{uv}$, and $(\widehat f_u, \widehat g_v)$ are the plug-in estimates of
+%$(f_u, g_v)$.  This likelihood ratio therefore serves as a test statistic for
+%quasi-independence, and we expect its value to be large when the joint
+%distribution departs substantially from the quasi-independence structure.
+%
+%
+%As a second approach, we develop a modified chi-square test that parallels
+%classical contingency table methods but is adapted to the left-truncated
+%support and discreteness of the event-time grid.
+%Under quasi-independence, we can construct expected counts for the number of
+%observations with $(X_i, Y_i) = (u, v)$ as $E_{uv} = n\widehat h^\ast(u, v)$,
+%where $\widehat h^\ast(u, v)$ is the consistent estimator from
+%\cite{lautier_IME}. We then define the Pearson-type statistic
+%$Q = \sum_{v \le u} \frac{(N_{uv} - E_{uv})^2}{E_{uv}}$
+%and conjecture that $Q \longrightarrow_{d} \chi^2_{\nu^\prime}$ for a suitable degrees of freedom, $\nu^\prime$.
+%This statistic serves as a test for quasi-independence,
+%and we expect its value to be large when the quasi-independent assumption is violated.
+%Together, these two tests provide rigorous, computationally efficient tools
+%for evaluating quasi-independence in discrete-time, left-truncated survival
+%settings involving a single event time.
+%
+%\begin{wrapfigure}{c}{0.6\textwidth}
+%\includegraphics[width=0.9\linewidth]{abslife-fig-small}
+%\caption{
+%{\small
+%{\bf \texttt{abslife}}.
+%Replicates \cite{lautier_JRSSA}.
+%}
+%}
+%\label{fig:abs-life-example}
+%\end{wrapfigure}
+%
+%The same framework can be extended to competing risks by allowing the lifetime
+%distribution to include multiple cause-specific components.
+%In discrete-time competing risks, each observed event time is paired with a
+%cause indicator, and the joint distribution of the left-truncation time, event
+%time, and event type remains finite and fully parameterizable.
+%Specifically, extending the LRT involves replacing the single-event
+%joint probability table with a set of cause-specific probability mass functions
+%and evaluating whether the joint distribution factors into the product of the
+%left-truncation distribution and the cause-specific lifetime distributions.
+%Similarly, the chi-square–type test statistic can be generalized by
+%constructing expected cell counts for each cause using the quasi-independent
+%marginals and then comparing them to the observed left-truncated frequency
+%table indexed by both time and cause.
+%% \SC{Can these cause-specific tests be combined into a valid test of quasi independence between $X$ and $Y$?}
+%
+%
+%{\bf Preliminary Results}.
+%We conducted a preliminary simulation study to compare the proposed LRT and
+%modified chi-square tests of quasi-independence. Pairs $(X, Y)$ were generated
+%from a normal copula model for discrete margins, with the dependence level
+%determined by Kendall's tau \citep{barbiero2017r}.
+%In this study, $Y$ followed a discrete uniform distribution on $\{0,\dots,5\}$
+%and $X$ followed a discrete uniform distribution on $\{0,\dots,15\}$.
+%To create a censoring scenario, we additionally imposed a right-censoring time
+%$C = Y + 5$ and observed $\tilde X = \min(X, C)$ with the associated censoring indicator.
+%To mimic left-truncated survival data, we retained only outcomes with $X \ge Y$
+%and adjusted the simulation to preserve post-truncation sample sizes of
+%$n = 400, 800$ and $1{,}600$.
+%Empirical rejection probabilities were estimated from 5{,}000 replications for
+%each combination of sample size and dependence level, and are summarized in
+%Figure~\ref{fig:tests}. Across a range of values of Kendall's tau from
+%independence to moderate positive dependence, both test statistics maintained
+%empirical Type I error close to the nominal level under quasi-independence and
+%exhibited increasing power as the dependence between $X$ and $Y$ strengthened.
+%The LRT generally achieved higher power, while the chi-square
+%test showed slightly better control of Type I error in smaller samples. These
+%results are consistent with the broader simulation evidence reported in
+%\cite{lautier-WP6}.
+
+%% \begin{figure}
+%% \centering
+%% \begin{subfigure}{0.45\textwidth}
+%% \includegraphics[width=\textwidth]{inflated-density-small}
+%% %\caption{
+%% %{\small
+%% %{\bf Density Prob.\ Inflation}.
+%% %See {\S}\ref{subsec:dens-inflate}.
+%% %}
+%% %}
+%% %\label{fig:inflated-density}
+%% \end{subfigure}
+%% \hfill
+%% \begin{subfigure}{0.45\textwidth}
+%% \includegraphics[width=\textwidth]{abslife-fig-small}
+%% %\caption{
+%% %{\small
+%% %{\bf \texttt{abslife}}.
+%% %Replicates \cite{lautier_JRSSA}.
+%% %}
+%% %}
+%% %\label{fig:abs-life-example}
+%% \end{subfigure}
+%% \caption{
+%% Left: Density Prob.\ Inflation (See {\S}\ref{subsec:dens-inflate}).
+%% Right: \texttt{abslife} successfully replicates \cite{lautier_JRSSA}.
+%% }
+%% \label{fig:inf-dens-abslife}
+%% \end{figure}
+
+
+
+\subsection{Objective 4: Statistical Software Development}
+\label{subsec:R-soft}
+
+To facilitate widespread use of the proposed research in this project, it
+is our objective to create statistical software that is publicly accessible
+through user-friendly open-source R packages \citep{R_cite}.  This software
+will ensure the derived methods in this project are widely disseminated,
+especially to targeted users outside of statistics, such as economists,
+investors, and financial analysts.  As examples of
+this commitment, PI Lautier has published public github repositories of all
+data and replication code needed to reproduce his related results
+\citep{lautier_JRSSA, lautier_AOAS}.  Furthermore, a unique aspect of the
+application to ABS data is that all data is publicly available \citep{reg_ab2}.
+Therefore, our proposed open-source R packages will also include examples of
+ABS data to better illustrate how these estimation techniques may be used by
+investors, scholars, or government researchers.  As such, the software will
+be designed to be used by non-experts in statistics.
+Specifically, there will be two aspects
+of the methodological results developed into open-source R packages. First,
+a tool to estimate the parameters of the lifetime and left-truncation
+distributions with regression coefficients (i.e, Table~\ref{tab:aart-results}),
+which will make the later proposed economic analysis in
+Section~\ref{sec:econometric} much easier to create.
+This is a complex, algorithmic task, and its implementation will be done in a
+way that is both user-friendly and efficient (i.e., using C/C++ interfaced to
+R).  PI Chiou is an expert in the development of R software and will lead
+this project jointly with PI Lautier.
+Second, the proposed quasi-independence hypothesis tests in
+Section~\ref{subsec:quasi-indep} and \cite{lautier-WP6} will be developed
+into an open-source R package. This is especially critical because many
+end-users will be non-statistical experts, and any violation of this
+independence assumption will generate biased results.  Therefore, we will
+design automated software output that warns a user about potential assumption
+violations in a way that is clear and easy to interpret.  This will ensure
+the rigor and integrity of the research we propose remains solid, even as
+our methods are widely disseminated through this software development.
+%}
+%}
+%\label{fig:abs-life-example}
+%\end{wrapfigure}
+
+\subsubsection*{Preliminary Results (Objective 4)}
+
+\begin{wrapfigure}{r}{0.45\textwidth} 
+  \centering
+  \includegraphics[width = .9\textwidth, height = 3.8cm, trim = 0.23cm 0.2cm 0.2cm 0.2cm, clip]{abslife-fig-small} 
+  \caption{\texttt{abslife} successfully replicates \cite{lautier_JRSSA}.}
+  \label{fig:abslife}
+\end{wrapfigure}
+The foundation for the software developments proposed above is the R package
+\texttt{abslife} \citep{abslife}.  \texttt{abslife} incorporates the
+distribution estimates used in \cite{lautier_JRSSA}, which is a generalized
+version of estimation methods from
+\cite{lautier_ES, lautier_IME, lautier_2024}.  In
+Figure~\ref{fig:abslife}, we illustrate
+that \texttt{abslife} is able to replicate the main hazard rate estimation
+plus confidence intervals figure of \cite{lautier_JRSSA}.  Additionally,
+\texttt{abslife} contains example ABS lifetime data from the ABS bonds
+\cite{aart_2017}, \cite{cmax_2017}, \cite{drive_2017}, \cite{sdart_2017},
+and \cite{mbalt_2017}.  As an example of PI Lautier's ability to execute
+on funded research, \texttt{abslife} was developed using a Faculty Seed for
+Success Grant awarded by Bentley University.  Specifically, PI Lautier
+used these funds to hire the research assistant and software development
+expert, Dr.\ da Cunha Godoy.  This is evidence that the research team and
+supporting institutions have the capacity to deliver on these promised
+projects.
+Dr.\ da Cunha Godoy will also continue to collaborate
+on this project (see letters of collaboration in the supplementary
+material).
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%
+\section{Broader Impacts} % Required.
+%
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+{\bf Enhancing Economic Competitiveness}.
+As of this writing, the average price of a new car in the U.S. exceeds
+\$50{,}000 \citep{new_car_price}.  This is prohibitively costly to the
+American consumer, especially when the median personal income in the United
+States is currently \$45{,}140 \citep{med_income}.  It is therefore vital to
+pursue methods to reduce financing costs of purchasing an automobile in the
+U.S.  A direct method to do so is to more accurately model consumer auto loan
+behavior, and it is the major research objective of this proposal to derive
+improved estimation methods ({\S}\ref{subsec:quasi-indep},
+{\S}\ref{sec:estimation}) and targeted financial econometric analysis
+({\S}\ref{sec:econometric}).  These advances make loan pricing more precise,
+promote a more competitive financing market,
+and improve both financing terms and access to auto financing for Americans.
+This is especially true for Americans living in rural communities, of which
+the automobile is an essential economic asset.  With consumer automobile debt
+generally exceeding \$1,400 billion \citep{fed_stats}, the potential savings
+to Americans can be substantial.
+For specific examples, the projects of Objective 2
+develop regression models for loan-level lifetimes so that prepayment
+and default risk are estimated by borrower, vehicle,
+and contract features rather than coarse portfolio averages.
+We also propose quasi-independence tests for the conditional independence
+between discrete loan lifetimes and left-truncation times,
+so that violations of this key assumption can be detected on real data.
+Thus, if violated, future modeling can be recalibrated (Objective 1).
+
+
+On the macro side, ABS are an essential economic asset
+in modern functioning economies.  Total issuance of all forms of ABS in the
+U.S. currently stands just below \$300 billion \citep{lautier_2024}.
+Thus, prudent financial risk management requires improving methods to model
+ABS cash flows.  A better understanding of macro level financial risk protects
+the integrity of the economic system, and this stability trickles down to
+consumers in the form of reduced unemployment, predictable borrowing costs,
+and stable prices.  A direct example is Objective 3, whereby the tail behavior
+of borrowers at scheduled maturity will be stabilized so
+that pricing systems do not overstate late stage risk.
+
+
+
+\noindent{\bf Expanding Scientific Infrastructure}.
+In response to the lack of transparency of consumer auto ABS data prior to
+the 2007-2009 financial crisis, the SEC now requires public issuers of consumer
+auto ABS to report detailed monthly loan-level performance on the EDGAR system
+\citep{reg_ab2}.  Despite this now abundant, freely accessible loan-level data,
+it has only just begun to attract close study \citep[e.g.,][]{katcher_2024,
+lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS}.  Hence,
+by funding this research proposal, the NSF can align shared objectives across
+the federal government by supporting research into the now available auto ABS
+data.  Furthermore, this funding will allow examples of such data to be shared
+within the proposed R packages and manuscripts, encouraging its further use
+and sharing among both academic and industry.  This can help bridge the
+persistent gap between academics and industry professionals.  Concisely,
+the auto ABS data is a rich,
+publicly available data source that is public because of the federal
+initiative of \cite{reg_ab2}.  Thus, funding this proposal will contribute to
+increasing the awareness of this data and our methods, thereby promoting its
+further study.
+
+
+\noindent{\bf Broadening Participation}.
+Both PIs will supervise student research assistants over the proposed grant
+period. These students will gain extensive experience in survival analysis,
+applications to financial econometrics,
+and the development of statistical software in R \citep{R_cite}, all of which
+are critical and transferable skills needed to join the workforce.
+These projects will naturally provide strong dissertation topics rooted
+in modern methodological challenges motivated by real economic data.
+In addition, the PIs will recruit undergraduate students
+for summer research projects that offer early exposure to statistical computing,
+data analysis, and methodological development.
+In carrying out these projects, students will learn to manage code with Git and GitHub,
+organize analyses as reproducible R scripts and Quarto/knitr reports,
+and build R packages with documentation and examples.
+This hands-on training in open-source tools and reproducible workflows provides
+transferable expertise that is directly aligned with data science practice in
+academia, industry, and government.
+Both PIs regularly teach undergraduate and graduate courses in statistics and data science,
+so the proposed work will also enrich the curriculum by supplying real data examples,
+computational demonstrations, and methodological case studies that can be incorporated into classroom instruction.
+In addition to these classroom and research activities,
+the PIs will present and participate in local American Statistical Association chapter meetings and related professional events.
+With each PI's home institution located near a major financial district,
+these local meetings tend to attract statisticians, data scientists, and business professionals from a range of financial institutions.
+These interactions provide two way exchange, expose students to real world analytics problems in the financial sector,
+and broaden the impact of the proposed methods beyond academia.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%
+\section{Results from Prior NSF Support} % Required.
+%
+% Includes:
+%     - an award with an end date in the past *five* years; or
+%     - any current funding, including any no-cost extensions.
+% 
+% Information on the award is required for each PI and co-PI. 
+% Refer to PAPPG d. (iii)
+%
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+PI Lautier received
+(a) 2020-2023 NSF Graduate Research Fellowship in the amount
+of \$138{,}000 (No.\ DHE 1747453),
+(b) ``Essays on Discrete-time Survival Analysis with Applications to
+Securitization and Consumer Finance'',
+(c) {\it Intellectual Merit}: five
+publications, 13 invited talks, eight contributed
+conference presentations, and an Honorable Mention for the
+Arnold Zellner Thesis Award in Econometrics and Statistics, Business and
+Economic Statistics Section, American Statistical Association (2024), a Student Poster Award, Excellence in Statistical Science, UConn Department of Statistics
+60th Anniversary Celebratory Conference (2022), and a Student Paper Award,
+American Statistical Association, Risk Analysis Section (2022).
+{\it Broader Impacts}: \citet{lautier_JRSSA} finds an estimated
+\$1,153–2,327 savings (i.e., 12-14\% of outstanding loan balances)
+is available to American consumers with auto loans
+by providing borrowers with a more accurate, conditional risk-based pricing,
+a paper that appeared on the invited program of top conferences in five
+different fields: e.g.,
+statistics ({\it 2025 Joint Statistical Meetings})
+economics ({\it Fifth Biennial Auto Lending Conference, Federal Reserve Bank
+of Philadelphia}),
+econometrics ({\it 2024 North American Summer Meeting of the Econometric
+Society}),
+finance ({\it 2023 Boulder Summer Conference on Consumer Financial Decision
+Making}), and
+actuarial science ({\it 27th Insurance: Mathematics and Economics
+International Congress}),
+(d) see \citep{lautier_ES, lautier_IME, lautier_JRSSA,
+lautier_2024, lautier_FDA},
+(e) \citet{lautier_JRSSA} provides a public \texttt{git}
+repository with complete data and all replication code.
+Co-PI Chiou: No prior NSF support.
+
+%\begin{enumerate}
+%    \item Award number, amount, period of support, title. 
+%    \begin{itemize}
+%        \item      Project summary
+%        \item      Publications
+%        \item      Evidence of research availability.
+%        \item      If for renewed support, description of the relation of the old work and new work.
+%    \end{itemize}
+%\end{enumerate}
+
+\section{Timeline}
+
+The two PIs will work closely to carry out all of the proposed research.
+Table~\ref{tab:timeline} summarizes an approximate timeline in half-year
+blocks for each specific task, where H1 and H2 denote the
+first and second halves of each project year, respectively.  Solid black
+indicates the most intense work (e.g., methods derivations, simulation study
+design, software coding), whereas gray blocks indicate later stage tasks
+(e.g., manuscript and conference presentation preparation, 
+software deployment).
+
+\begin{table}[htb]
+  \vspace{-2mm}
+  \centering
+    \caption{Timeline of project objectives by half-year period.}
+    \begin{tabular}{l p{0.5cm} p{0.5cm}  p{0.5cm}  p{0.5cm}  p{0.5cm}  p{0.5cm}}
+      %\begin{tabular}{lcccccp{1cm}}
+      \toprule
+      & \multicolumn{2}{c}{2026-27} & \multicolumn{2}{c}{2027-28} & \multicolumn{2}{c}{2028-29} \\
+      \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}  
+      Objective & H1 & H2 & H1 & H2 & H1 & H2 \\
+      \midrule
+      % \multicolumn{2}{l}{Objective 1: Methodological development}\\
+      1: Independence testing &
+      \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} \\[0.5ex]
+      %  1: Independence testing &
+      %  M & M & MS \\[0.5ex]
+      %  Objective 2: Estimation  & \cellcolor{black} & \cellcolor{black} & \cellcolor{black} \\
+      2a: Regression analysis & \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} \\
+      2b: MLE & & \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} \\
+      2c: Recurrent events & & & \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} \\
+      % \multicolumn{2}{l}{Objective 2: Econometric applications}\\
+      3a: Prepayment behavior & & & \cellcolor{black} & \cellcolor{black} & \cellcolor{black} \\
+      3b: Density prob.\ inflation & & & & \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} \\
+      %Objective 3: Independence testing
+      %& & & & \cellcolor{black} & \cellcolor{black} & \cellcolor{black} \\[0.5ex]
+      4: Software development
+      & \cellcolor{black} & \cellcolor{gray} & \cellcolor{gray} & \cellcolor{gray} & \cellcolor{black} & \cellcolor{black} \\
+      \bottomrule
+    \end{tabular}
+    \label{tab:timeline}
+\end{table}
+
+
+\newpage
+
+%%%%%%%%%%%% References Cited %%%%%%%%%%%%%%%%%%%%
+%
+%
+\AtBeginShipout{%
+\AtBeginShipoutDiscard
+}
+\renewcommand\refname{REFERENCES CITED}
+\bibliography{../references}
+% Any referencing style is applicable.
+%\bibliographystyle{../mcap.bst}
+%\bibliographystyle{abbrvnat}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}

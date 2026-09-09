@@ -1,0 +1,411 @@
+\documentclass[11pt]{article}
+% \usepackage[left=1in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage[left=0.8in, right=0.8in, top=0.8in, bottom=0.8in]{geometry}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{fancyheadings}
+\usepackage{epsfig}
+\usepackage{soul}
+\usepackage{color}
+\usepackage{enumitem}
+\usepackage{lipsum}
+\usepackage{graphics}
+\usepackage{amssymb}
+\usepackage{amsbsy}
+\usepackage{amsmath}
+\allowdisplaybreaks
+\usepackage{amsfonts}
+\usepackage[usenames,dvipsnames, svgnames]{xcolor}
+\usepackage{latexsym}
+\usepackage{url}
+\usepackage[square,sort,comma,numbers]{natbib}
+\usepackage{bm}
+\usepackage{tikz}
+\usepackage{caption}
+\captionsetup{font={scriptsize,singlespacing},justification=RaggedRight}
+\usepackage{wrapfig,lipsum,booktabs}
+\usepackage[font=scriptsize, position=top]{caption, subfig}
+\usepackage[ruled,linesnumbered]{algorithm2e}
+
+\newcommand{\SC}[1]{\textcolor{cyan}{( #1)}}
+
+
+\DeclareMathOperator{\dif}{d\!}
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sgn}{sgn\!}
+\DeclareMathOperator{\I}{\mathbf{1}}
+
+\makeatletter
+\g@addto@macro\normalsize{%
+  \setlength\abovedisplayskip{7.0pt}
+  \setlength\belowdisplayskip{7.0pt}
+  \setlength\abovedisplayshortskip{7.0pt}
+  \setlength\belowdisplayshortskip{7.0pt}
+}
+\makeatother
+
+
+\title{Discrete-time recurrent event model}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Just a place to put down thoughts.
+
+\section{Preliminary for recurrent event model}
+
+\SC{Nothing new in this section. 
+Just rewriting everything in counting process notation to help making connections.
+Trying to follow notations in IME paper.}
+
+Let $X_i$ be the (discrete) event time for subject $i$, taking values in $\{1,\dots,\omega\}$.  
+We first consider the single-event case without truncation or censoring, using the standard counting-process notation $(N_i, Y_i)$.
+For subject $i$, define the counting process
+\begin{equation*}
+  N_i(t) = \I\{X_i \le t\}. 
+\end{equation*}
+Thus $N_i(t)$ jumps from $0$ to $1$ at time $X_i$.  
+The corresponding increment is
+\begin{equation*}
+  \dif N_i(t) = N_i(t) - N_i(t-1) = \I\{X_i = t\}.
+\end{equation*}
+Similarly, we can define the at-risk indicator
+\begin{equation*}
+  Y_i(t) = \I\{X_i \ge t\}, 
+\end{equation*}
+so that $Y_i(t)=1$ indicates that subject $i$ has not experienced the event strictly before time $t$ and is therefore ``at risk" at time $t$.
+
+
+Dropping the index $i$ fo ease of discussion, we have 
+\begin{equation*}
+  \Pr(\dif N(t) = 1) = \Pr(X = t), \mbox{ and } \Pr(Y(t)=1) = \Pr(X \ge t).
+\end{equation*}
+The discrete-time hazard function for the event time $X$ can be written as
+\begin{flalign*}
+  \lambda(t) &= \Pr(X = t \mid X \ge t) \\
+  &= \Pr(\dif N(t)=1 \mid Y(t)=1) \\
+%  &= \frac{\Pr(\dif N(t)=1 \cap Y(t)=1)}{\Pr(Y(t)=1)}\\
+  &= \frac{\Pr(\dif N(t)=1)}{\Pr(Y(t)=1)} \\
+  &= \frac{\Pr(X=t)}{\Pr(X \ge t)},
+\end{flalign*}
+since $\dif N(t)=1$ implies $X=t$ and hence $Y(t)=1$ and
+$\Pr(\dif N(t)=1)=\Pr(X=t)$.  
+
+
+Given $n$ independent subjects, define
+\begin{equation*}
+  \widehat f(t)
+  = \frac{1}{n}\sum_{i=1}^n \dif N_i(t)
+  = \frac{1}{n}\sum_{i=1}^n \I\{X_i = t\},
+\qquad
+  \widehat C(t)
+  = \frac{1}{n}\sum_{i=1}^n Y_i(t)
+  = \frac{1}{n}\sum_{i=1}^n \I\{X_i \ge t\}.
+\end{equation*}
+The empirical estimator of the hazard is then
+\begin{equation*}
+  \widehat\lambda_n(t)
+  = \frac{\sum_{i=1}^n \dif N_i(t)}{\sum_{i=1}^n Y_i(t)}
+  = \frac{\widehat f(t)}{\widehat C(t)},
+\end{equation*}
+which is derived in Lautier et. al. (2023), Econometrics and Statistics paper.
+
+
+\section{Recurrent event without truncation and censoring}
+
+\subsection{Nonparametric model}
+
+Suppose subject $i$ may experience recurrent events at calendar times $0 < T_{i1} < T_{i2} < \cdots,$
+and define the gap times $X_{i1} = T_{i1}$, and $X_{ik} = T_{ik} - T_{ik -1}$ for $k > 1$.
+For each gap $k$, we can define the episode-specific counting process
+\begin{equation*}
+  N_{ik}(t) = \I\{X_{ik} \le t\}, \mbox{ and }  \dif N_{ik}(t) = \I\{X_{ik} = t\},
+\end{equation*}
+and the corresponding episode-specific  at-risk indicator
+\begin{equation*}
+  Y_{ik}(t) = \I\{X_{ik} \ge t\}.
+\end{equation*}
+The interpretation of $N_{ik}(t)$ and $Y_{ik}(t)$ is similar to their single-event survival time counterparts.
+The quantity $Y_{ik}(t)=1$ indicates that the $k$th recurrence is still pending at time $t$ (i.e., $X_{ik} \ge t$) and
+the increment $\dif N_{ik}(t)$ indicates the occurrence of the $k$th recurrence at time $t$.  
+
+
+We define the episode-specific \emph{event-rate function}:
+\begin{equation*}
+  \lambda_k(t)  = \Pr(\dif N_{ik}(t) = 1 \mid Y_{ik}(t)=1),
+\end{equation*}
+which represents the conditional probability that the
+$k$th recurrence occurs at time $t$, given that the $k$th event has not yet
+occurred strictly before $t$.
+The term $\Pr(\dif N_{ik}(t)=1 \mid Y_{ik}(t)=1)$ is well-defined, 
+but we should not refer $\lambda_r(t)$ as a ``hazard'' function counting-process 
+structure for recurrent events differs conceptually from that of a single-event survival process.  
+In single-event scenario, once a subject leaves the risk set (i.e., experiences the event), it does not returns,
+whereas in a recurrent-event process the subject leaves the risk set for the
+$k$th event at time $X_{ik}$ and then \emph{re-enters} the risk set for the
+$(k+1)$st event.  
+We can write
+\begin{equation*}
+  \lambda_k(t) = \frac{\Pr(\dif N_{ik}(t)=1 \cap Y_{ik}(t)=1)}{\Pr(Y_{ik}(t)=1)}
+  = \frac{\Pr(X_{ik}=t)}{\Pr(X_{ik}\ge t)}.
+\end{equation*}
+This shows the event-rate function as the natural analogue of the hazard function in the single event setting.
+We then have the following estimators:
+\begin{equation*}
+  \widehat f_k(t)
+  = \frac{1}{n}\sum_{i=1}^n \dif N_{ik}(t)
+  = \frac{1}{n}\sum_{i=1}^n 1\{X_{ik}=t\},
+\mbox{ and }
+  \widehat C_k(t)
+  = \frac{1}{n}\sum_{i=1}^n Y_{ik}(t)
+  = \frac{1}{n}\sum_{i=1}^n 1\{X_{ik}\ge t\}.
+\end{equation*}
+The estimator of the event-rate function is
+\begin{equation*}
+  \widehat\lambda_{k,n}(t) = \frac{\widehat f_k(t)}{\widehat C_k(t)}
+  = \frac{\sum_{i=1}^n \dif N_{ik}(t)}
+         {\sum_{i=1}^n Y_{ik}(t)}.
+\end{equation*}
+This is also a MLE. 
+Let $D_k(t) = \sum_{i=1}^n \dif N_{ik}(t)$ and $R_k(t) = \sum_{i=1}^n Y_{ik}(t)$ be
+the number of observed $k$th events at time $t$ and
+the number of subjects at risk for the $k$th recurrence at time $t$, respectively.
+The conditional likelihood contribution (condition on the risk-set membership) for $\lambda_k(t)$ is then
+\begin{equation*}
+  L\left(\lambda_k\right)
+  = \prod_{i: Y_{ik}(t)=1}
+      \left[\lambda_k(t)\right]^{\dif N_{ik}(t)} \left[1-\lambda_k(t)\right]^{1 - \dif N_{ik}(t)}
+  = \left[\lambda_k(t)\right]^{D_k(t)} \left[1-\lambda_k(t)\right]^{R_k(t)-D_k(t)}.
+\end{equation*}
+The log-likelihood is
+\begin{equation*}
+  \ell\left(\lambda_k\right) = D_k(t)\,\log\{\lambda_k(t)\} + \left[R_k(t)-D_k(t)\right]\log\{1-\lambda_k(t)\}.
+\end{equation*}
+Differentiating and equating to zero yields
+\begin{equation*}
+  \frac{\partial \ell}{\partial \lambda_k}
+  = \frac{D_k(t)}{\lambda_k(t)}- \frac{R_k(t)-D_k(t)}{1-\lambda_k(t)} = 0,
+\end{equation*}
+which simplifies to
+\begin{equation*}
+  \widehat\lambda_k(t)
+  = \frac{D_k(t)}{R_k(t)}
+  = \frac{\sum_{i=1}^n \dif N_{ik}(t)} {\sum_{i=1}^n Y_{ik}(t)}.
+\end{equation*}
+Thus, the intuitive event-count-over-risk-set estimator is the
+nonparametric MLE of $\lambda_k(t)$ at each time $t$.
+
+
+This setup allows the $k$th gap time to have its own distribution, 
+so that the event-rate function $\lambda_k(t)$ may vary with the recurrence number $k$.  
+This formulation is the discrete-time analogue of the 
+Prentice--Williams--Peterson (PWP) model, where only subjects who have already
+experienced $(k-1)$ events are at risk for the $k$th event since we condition on $Y_{ik}(t)=1$.
+
+
+\paragraph{Variance and confidence interval}
+Conditional on $R_k(t)$, we have a binomial model
+\begin{equation*}
+  D_k(t) \,\big|\, R_k(t)
+  \sim \mbox{Binomial}\left(R_k(t), \lambda_k(t)\right),
+\end{equation*}
+so that
+\begin{equation*}
+  \operatorname{Var}\left\{\widehat\lambda_k(t) \,\big|\, R_k(t)\right\}
+  = \frac{\lambda_k(t)\{1-\lambda_k(t)\}}{R_k(t)}.
+\end{equation*}
+A natural plug-in estimator of the variance is therefore
+\begin{equation*}
+  \widehat{\operatorname{Var}}\left\{\widehat\lambda_k(t)\right\}
+  = \frac{\widehat\lambda_k(t)\left\{1-\widehat\lambda_k(t)\right\}}{R_k(t)}.
+\end{equation*}
+
+
+In the discrete time framework, $0\le \lambda_k(t) \le1$, the naive confidence interval 
+$\widehat{\lambda_k}(t)\pm1.96\sqrt{\widehat{\operatorname{Var}}\left\{\widehat\lambda_k(t)\right\}}$
+might not be interpretable. 
+Let $g(u) = \log\{u/(1-u)\}$ be the logit transformation.  By the delta method,
+\begin{flalign*}
+  \operatorname{Var}\left(g(\widehat\lambda_k(t))\right)
+  &\approx \left[g^\prime\left(\lambda_k(t)\right)\right]^2 \Var\left(\widehat\lambda_k(t)\right) \\
+  &= \frac{1}{\lambda_k(t)^2\{1-\lambda_k(t)\}^2} \times \frac{\lambda_k(t)\{1-\lambda_k(t)\}}{R_k(t)} \\
+  &= \frac{1}{\lambda_k(t)\{1-\lambda_k(t)\}R_k(t)}.
+\end{flalign*}
+Replacing $\lambda_k(t)$ by its MLE gives the plug-in estimator
+\begin{equation*}
+  \widehat{\Var}\left(g(\widehat\lambda_k(t))\right)
+  = \frac{1}{\widehat\lambda_k(t)\left\{1-\widehat\lambda_k(t)\right\}R_k(t)}.
+\end{equation*}
+An approximate $(1-\alpha)$ confidence interval for $g\left(\lambda_k(t)\right)$
+is then
+\begin{equation*}
+  g\left(\widehat\lambda_k(t)\right)
+  \pm z_{1-\alpha/2} \sqrt{\widehat{\Var}\left(g(\widehat\lambda_k(t))\right)},
+\end{equation*}
+which can be mapped back to the original scale via the inverse logit
+transformation to obtain a confidence interval for $\lambda_k(t)$ that lies
+entirely in $(0,1)$.
+
+
+\paragraph{Renewal approach}
+A special case is the \emph{renewal approach}, 
+which assumes that successive gap times share a common distribution, 
+yielding a single event-rate function $\lambda(t)$ pooled across all recurrences.
+Under the renewal assumption, the gap times $\{X_{ik}\}_{k\ge 1}$ are
+i.i.d. with a common discrete-time distribution.  
+Consequently, the event-rate function does not depend on the recurrence index $k$, 
+and we write simply $\lambda(t)$ for all recurrences.  
+This approach allows the risk sets and event counts to be pooled across $k$.
+Let
+\begin{equation*}
+  R(t) = \sum_{k\ge 1} R_{k}(t) = \sum_{i=1}^n \sum_{k\ge 1} Y_{ik}(t),\mbox{ and }
+  D(t) = \sum_{k\ge 1} D_{k}(t) = \sum_{i=1}^n \sum_{k\ge 1} \dif N_{ik}(t)
+\end{equation*}
+be the pooled numbers at risk and events at time $t$ across all recurrences and all subjects.  
+Maximizing the pooled likelihood yields the renewal-type estimator
+\begin{equation*}
+  \widehat{\lambda}^{\mathrm{ren}}_n(t)
+  = \frac{D(t)}{R(t)}
+  = \frac{\sum_{i=1}^n\sum_{k\ge 1} \dif N_{ik}(t)}
+         {\sum_{i=1}^n\sum_{k\ge 1} Y_{ik}(t)}.
+\end{equation*}
+This assumption is appropriate when recurrences are believed to be
+generated by the same underlying mechanism, repeated failures of the
+same component are exchangeable.
+
+\subsection{Proportional event-rate model}
+
+Let $Z_i$ be time-independent covariates.
+We could consider a discrete-time analogue of a continuous-time proportional hazards model:
+
+
+\section{Recurrent events under left truncation}
+
+\SC{Last time I started this draft based on the more general assumption that 
+the left truncation time $L_i$ can truncate any recurrent event, 
+i.e., $L_i$ can be greater than any $T_{ik}$. 
+I now think that is only feasible under the renewal assumption.
+It would be more complicated under the PWP framework because we would not know 
+which episode the first observed gap time belong to. 
+This section now assumes the truncation only applies to the first gap time.}
+
+We now extend the gap-time formulation to accommodate left truncation.
+Suppose subject $i$ enters observation at a truncation time $L_i > 0$,
+then a subject becomes observable only after the entry time $L_i$
+and the recurrent events are observed up to the right-censoring time $C_i$.  
+As in Cook and Lawless (2007, Section~4.5), 
+we assume the left truncation only affect the initial gap time $X_{i1}$.
+The observed data consists the following
+\begin{equation*}
+(L_i, X_{i1}, X_{i2},\ldots) \mbox{ such that } L_i \le X_{i1}.
+\end{equation*}
+
+
+Let the population joint pmf of the gap vector be $f(x_1,x_2,\ldots)$ and let $g(\ell)$ be the pmf of $L$.
+Under quasi-independence, we have
+\begin{equation*}
+f^\ast(x_1,x_2,\ldots,\ell)=
+\frac{f(x_1,x_2,\ldots)\; g(\ell)\; \I\{\ell\le x_1\}}{\Pr(L\le X_{1})}.
+\end{equation*}
+The first gap remains identifiable through the methods in Lautier et al. (2023).
+Define the counting process and the risk indicator for the first gap time as
+$\dif N_{i1}(t) = \I(X_{i1} = t, L_i\le t)$ and $Y_{ik}(t) = \I(L_i\le t\le X_{i1})$. 
+The hazard function for the first event is
+\begin{equation*}
+\lambda_{1}(t) = \Pr(\dif N_{i1}(t) = 1 \mid Y_{i1}(t) = 1) =
+\frac{\Pr(X_{i1}=t \mid L_i \le X_{i1})}{\Pr(L_i \le t \le X_{i1} \mid L\le X_{i1})},
+\end{equation*}
+with empirical estimator
+\begin{equation*}
+\widehat{\lambda}_{1}(t)=
+\frac{\sum_i \I\{X_{i1}=t\}}{\sum_i \mathbf{1}\{L_i \le t \le X_{i1}\}}.
+\end{equation*}
+For gap times with $k\ge2$, identification depends on structural assumptions:
+\begin{enumerate}
+\item If $(X_{i2},X_{i3},\ldots)$ are independent of $X_{i1}$ (e.g., renewal structure), 
+then truncation does not affect their marginal distributions, 
+and the event-rate functions $\lambda_k(t)$, $k\ge2$, 
+are estimable from the truncated cohort using the methods in Section~2.
+\item If $X_{1}$ is correlated with later gaps, 
+then truncation induces introduces a biased sampling selection on the whole recurrent process.  
+We need additional assumptions for this. 
+\end{enumerate}
+
+Under 2, one way to correct the induced dependence is to introduce a subject-specific frailty $U_i$ shared across all gaps.  
+\SC{If we include a frailty variable in a regression setting, we might as well include covariates. }
+We also define time-independent baseline covariates $Z_i$.
+Conditional on $(U_i,Z_i)$, we assume the discrete-time
+proportional-rate structure (Allen 1982)
+\begin{equation}
+\log\{-\log[1-\lambda_{ik}(t \mid U_i, Z_i)]\} = a_k(t) + \beta^\top Z_i + \log U_i, 
+\label{eqn:ph}
+\end{equation}
+where $a_k(t)$ is the gap- and time-specific baseline term, 
+$\beta$ is the regression coefficient vector for $Z_i$, 
+and $U_i$ is a positive frailty random variable.
+We can assume $U_i$ as a gamma random variable with mean one and variance~$\theta$.
+
+
+In discrete time model, we have
+\begin{equation*}
+  \lambda_{ik}(t) = \frac{\Pr(X_{ik} = t)}{\Pr(X_{ik} \ge t)} \rightarrow
+  1 - \lambda_{ik}(t) = \frac{\Pr(X_{ik} \ge t + 1)}{\Pr(X_{ik} \ge t)} \rightarrow
+  P(X_{ik} \ge t) = \prod_{s < t} \{1 - \lambda_{ik}(s)\}.
+\end{equation*}
+To connect this to the proportional-rate model~\eqref{eqn:ph},
+we can define
+\begin{equation*}
+  \Delta H_{ik}(t) = -\log\{1 - \lambda_{ik}(s)\} \mbox{ and }
+  H_{ik}(t) = \sum_{s < t}\Delta H_{ik}(s),
+\end{equation*}
+so that $1 - \lambda_{ik}(t) = \exp\{-\Delta H_{ik}(t)\}$
+and $\Pr(X_{ik} \ge t) = \exp\{-H_{ik}(t)\}$.
+Under this parameterization, we can write
+\begin{equation*}
+  \exp\{-\Delta H_{ik}(t)\} = \exp \{U_i \exp\{\beta^\top Z_i\} \Delta H_{0k}(t)\},
+\end{equation*}
+where $\Delta H_{0k}(t)$ is the baseline increment for the $k$th gap time. 
+Applying the \emph{cloglog} transformation gives the model~\eqref{eqn:ph}. 
+
+
+Generally speaking, the conditional likelihood under this setting would be
+\begin{equation*}
+\prod_i\prod_k\prod_t\lambda_{ik}(t | U_i, Z_i)^{\dif N_{ik}(t)} \{1 - \lambda_{ik}(t | U_i, Z_i)\}^{Y_{ik}(t) - \dif N_{ik}(t)}.
+\end{equation*}
+However, since we only allow the truncation time to truncate the first recurrent event time, 
+the risk set indicator differently when $k \ge 2$ is the usual $Y_{ik} = \I(X_{ik} \ge t)$. 
+The counting process remains the same for $k =1$ and $k \ge2$. 
+The full likelihood is 
+\begin{equation*}
+\prod_i\int_0^\infty\left\{\prod_k\prod_t\lambda_{ik}(t | U_i, Z_i)^{\dif N_{ik}(t)} \{1 - \lambda_{ik}(t | U_i, Z_i)\}^{Y_{ik}(t) - \dif N_{ik}(t)} f_u(U_i)\right\}\dif U_i.
+\end{equation*}
+There is no closed form \SC{I didn't check. Just feel like this is true.} even with a gamma frailty, 
+the approximate MLEs can be obtained from GLMM methods, where $U_i$ is a random effect, i.e., 
+with the \texttt{glmer()} function in the \texttt{lme4} package with \texttt{cloglog} link. 
+As an alternative, we could fit~\eqref{eqn:ph} without the frailty term via GEE 
+and specifies a working correction matrix to accommodate association between the gap times. 
+\SC{Maybe we can do the same with logit transfromation?}
+
+\section{Quasi-independence in competing risk setting}
+
+Can we list the quasi-independence testing here?  Is it reasonable to propose
+an extension of the quasi-independence testing to also handling competing
+risks?
+\SC{Think so. Can we do cause-specific quasi-independence tests for each events? }
+
+\section{Discussion points}
+
+
+\subsection{Quasi-independence}
+\begin{itemize}
+\item Can the proposed LRT and chi-square tests detect non-linear associations?
+I think so the joint distribution to deviate from the product of marginals.
+\item Need to compare with tau-b.
+\item If dependence is detected what to do?
+In LTRC case, can we construct an association measure?  Then use IPW or propensity score approach to adjust the dependence? 
+\end{itemize}
+
+\end{document}

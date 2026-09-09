@@ -1,0 +1,206 @@
+\documentclass[../preamble.tex]{subfiles}
+\graphicspath{{\subfix{./Figures/}}}
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Each proposal must contain a summary of the proposed project not more than 
+% one page in length. The Project Summary consists of an overview, a statement 
+% on the intellectual merit of the proposed activity, and a statement on the 
+% broader impacts of the proposed activity.
+%
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% uncomment if a title/subtitle is needed.
+\section{{ PROJECT SUMMARY } } 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Research.gov requires the words "Overview", "Intellectual Merit" and 
+% "Broader Impacts" each occupies a line.
+%
+% To save space, it is OK to remove the headings/titles and only keep the 
+% three sections. 
+%
+% Summary with special characters can ONLY be uploaded as Supplementary Doc. 
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+\noindent{\bf{Overview:}}
+
+\noindent
+A common problem with analyzing time-to-event observational data is
+correcting for incomplete data in the form of left-truncation.  There are
+substantial methods available when the lifetime of interest is continuous,
+but there remains a dearth of study when the lifetime random variable is
+discrete.  There is a critical need to close this gap because newly available
+loan level observational data from auto asset-backed securities (ABS)
+produces consumer loan monthly payment lifetime data that is subject to
+left-truncation and follows discrete time with many tied observations.
+In this project, our objective is
+to derive a new, unified statistical framework to analyze this discrete
+time-to-event data subject to left-truncation for the purposes of generating
+needed advances in the fields of survival analysis and financial econometrics.
+Our approach is a four-step roadmap of objectives: Objective 1, unbiased
+estimation of the lifetime random variable requires assuming independence
+between it and the left-truncation random variable.  While there exist formal
+hypothesis tests to assess the validity of this assumption in continuous time,
+there are no existing approaches in discrete time, and we will derive two of the
+first known hypothesis tests for this problem in discrete time.  Objective 2, we
+generalize current estimation and inference methods to (1) also handle regression under
+random right-censoring, (2) competing risks, and (3) recurrent events.  This
+will help bring the present work in discrete time survival analysis under
+left-truncation closer to its continuous time counterparts.  Objective 3, we will
+use our newly derived methods to study two open problems in financial
+econometrics: (1) analyzing borrower prepayment
+behavior for consumer auto loans and (2) handling overweighted
+observed probabilities in estimated loan lifetimes.  Objective 4, we will
+wrap all of these new results into open-source statistical software
+specifically designed for users that are non-experts in statistics, such
+as economists, financial professionals, and regulators.
+
+%
+%
+%
+%
+%\noindent
+%In the aftermath of the 2007-2009 global financial crisis, the Securities
+%and Exchange Commission (SEC) ruled that a lack of data transparency into
+%investment securities, known as asset-backed securities (ABS), was
+%partially to blame and therefore
+%no longer acceptable.  As such, the SEC now requires all
+%issuers of public consumer auto ABS to make loan level data freely
+%available, which ensures investors have access to the data needed to
+%make informed decisions about risk.  Risk assessment for ABS begins
+%by estimating the lifetime distribution of its individual consumer auto
+%loans.  This task is made complex because the loan level lifetime data
+%from ABS is subject to random left-truncation and requires an
+%assumption of discrete time.  This eliminates the utility of a vast array
+%of continuous time survival analysis methods that assume no ties, as
+%many consumer auto loans will terminate at scheduled amortization.
+%We therefore propose projects centered around both deriving the new
+%statistical methods necessary to achieve accurate statistical inference
+%in this left-truncated, discrete time setting manifested by consumer
+%auto ABS data and applying these new methods to obtain novel
+%financial econometric insights.  In many instances, this will require
+%generalizing the nascent results in this area
+%to handle more complex data settings combined with left-truncation
+%in discrete time, such
+%as right-censoring, competing risks, and recurrent events.
+
+\vspace{0.1cm}
+\noindent{\bf{Intellectual Merit:}}
+
+\noindent
+Successful completion of the four above objectives will advance the
+field of survival analysis in discrete time under left-truncation, unifying
+this area with the many results in continuous time.  This work is
+vital within statistics because many lifetime random variables can be
+discrete, such as those within medicine, insurance, and telecommunications.
+The most immediate need is for the financial econometric lifetime analysis of consumer
+loan data contained within ABS, which falls into this understudied lifetime
+data type and motivates all of our proposed statistical projects.
+This proposal builds upon a solid foundation of published
+work and promising, identifiable preliminary results.  Furthermore, the PIs
+possess the combined expertise in survival analysis, financial econometrics,
+and statistical computing needed to successfully deliver on these objectives.
+
+%\noindent
+%This project proposes four objectives related to the analysis of
+%left-truncated, discrete time lifetime data from ABS.  The first
+%objective, {\it estimation}, will introduce regressors into the modeling
+%of the loan lifetime distribution capable of also handling right-censored
+%observations, prove the classical non-parametric maximum
+%likelihood estimator with competing risks is equivalently a traditional
+%parametric MLE in our ABS setting, and introduce a recurrent events
+%setting necessary to model consumer delinquencies.  The second
+%objective, {\it econometric applications}, will provide a needed
+%econometric
+%analysis of the understudied
+%consumer prepayment behavior for auto loans and
+%propose a method to handle observed density inflation near scheduled
+%amortization.  The third objective, {\it assumption testing}, will
+%propose two new hypothesis tests to test the vital assumption of
+%independence between the lifetime and left-truncation random
+%variables, which may not always be reasonable in the ABS setting.
+%Finally, the fourth objective, {\it statistical software}, will be to
+%create open-source statistical software to facilitate the use of our
+%new methods in widespread applications.
+
+\vspace{0.1cm}
+\noindent{\bf{Broader Impacts:}}
+
+\noindent
+The statistical methods in this proposal will enhance modeling
+capabilities of consumer auto loan data from ABS.  These improvements
+will help lenders, regulators, and investors assess risk, which
+will enhance economic competition (i.e., bring down prices) for
+consumer auto loans.  Because the vast majority of Americans possess
+consumer auto loans to afford a vehicle, especially those in rural
+communities without access to public transport, the potential
+economic impact could be substantial.  Furthermore, a better
+modeling of ABS cash flows will help stabilize financial markets,
+which will in turn stabilize key macroeconomic variables, such as
+unemployment and lending rates.  Additionally, our methods utilize
+public loan level auto ABS data, which aligns our research
+objectives with those of the Securities and Exchange Commission.
+Finally, our new statistical methods will be developed into open-source
+statistical software designed especially for a broad potential of
+end users, which will widely disseminate these results to
+financial professionals, regulators, economists, statisticians,
+and educators for the purposes of research, training, instruction, or
+curriculum development.
+
+
+%Beyond this, both our
+%methods and data may be shared freely, which directly
+%translates to the sharing of these results.  The open source
+%statistical packages we will develop will include this data, and
+%they will be designed for use by statistical non-experts, such
+%as those in finance, economics, or industry.
+%Finally, this project will support the supervision of a PhD student,
+%who will receive mentorship in survival analysis, financial
+%econometrics, and statistical software development.  The
+%materials created may be composed into coursework and
+%research projects suitable for undergraduate and graduate
+%students in a variety of fields, such as statistics, data science,
+%finance, economics, and actuarial science.
+%
+%
+%\noindent
+%The automobile is an essential economic asset for nearly all
+%Americans, especially those living in rural communities without
+%access to public transportation options.  Unfortunately, the cost
+%of an automobile is prohibitive, and most consumers will require
+%financing.  Hence, any methods to improve the model of
+%consumer auto loans will lead to a more precise and competitive
+%risk pricing.  This increased precision will reduce financing costs
+%for the millions of Americans requiring an auto loan.
+%Furthermore, improved modeling of the loan level lifetime
+%distribution will improve modeling of ABS, thereby improving
+%investor level risk analysis.  Additionally, our methods utilize
+%public loan level auto ABS data, which aligns our research
+%objectives with those of the SEC.  Beyond this, both our
+%methods and data may be shared freely, which directly
+%translates to the sharing of these results.  The open source
+%statistical packages we will develop will include this data, and
+%they will be designed for use by statistical non-experts, such
+%as those in finance, economics, or industry.
+%Finally, this project will support the supervision of a PhD student,
+%who will receive mentorship in survival analysis, financial
+%econometrics, and statistical software development.  The
+%materials created may be composed into coursework and
+%research projects suitable for undergraduate and graduate
+%students in a variety of fields, such as statistics, data science,
+%finance, economics, and actuarial science.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}
