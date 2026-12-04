@@ -1,0 +1,282 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\setlength{\topskip}{12pt}
+\usepackage{amsmath,amssymb,booktabs}
+
+\setlength{\emergencystretch}{2em}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{caption,needspace}
+\usepackage[round,authoryear]{natbib}
+\usepackage{bibentry}
+
+
+\setlength{\bibsep}{1.5pt}
+\renewcommand{\bibfont}{\normalsize}
+\renewcommand{\bibsection}{\par\medskip\noindent\textbf{References}\par\nobreak}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,
+  singlelinecheck=false,labelsep=period,skip=4pt,hypcap=false}
+\DeclareMathOperator{\E}{E\,}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.2pt}
+\pagestyle{empty}
+\AtBeginDocument{\normalsize\setlength{\abovedisplayskip}{5pt}%
+  \setlength{\belowdisplayskip}{5pt}}
+\raggedbottom
+
+\clubpenalty=10000 \widowpenalty=10000
+
+\begin{document}
+
+\setcounter{section}{2}
+\setcounter{subsection}{3}
+\setcounter{subsubsection}{2}
+\subsubsection{Regression for discrete recurrent events (Task 2c)}
+\label{subsec:rep-event}
+When an event can recur,
+time can be measured from the preceding event or from a common study origin.
+The Prentice--Williams--Peterson (PWP) gap-time model describes the hazard of the next event according to its order and the time elapsed since the preceding event
+\citep{prentice1981regression}.
+A running-time model describes how many events accumulate by a given day from a common origin,
+a quantity that can be compared across groups regardless of how many events each subject has already experienced
+\citep{lin2000semiparametric,wen2023discrete}.
+The main challenge is delayed entry,
+which makes the events before the first recorded day unobservable and leaves the order of the recorded events unknown.
+We develop the running-time analysis from the nonparametric mean cumulative function (MCF) to regression with baseline covariates,
+initially with observation from day~0 and subsequently with left truncation and right censoring (LTRC).
+
+\textbf{Nonparametric estimation of the MCF}\enspace
+Suppose $n$ independent subjects are observed from day~0 through the planned end $\omega$,
+with at most one event per subject per day.
+Let $D_{it}$ be the recurrent event indicator for subject $i$ on day $t$,
+so $N_i(d)=\sum_{t=1}^dD_{it}$ is the discrete-time counting process and $K_i=N_i(\omega)$ is the total count.
+Figure~\ref{fig:aim2c-days} illustrates how the recorded counts for three hypothetical subjects change when only part of the 30-day period is observed.
+
+\begin{minipage}{\linewidth}
+\vspace{4pt}
+\begin{tikzpicture}[x=10.5pt,y=1pt,
+  every node/.style={font=\footnotesize,inner sep=1pt},
+  daygrid/.style={draw=black,line width=.3pt}]
+  % The same day coordinates and time origin apply to both panels.
+  \newcommand{\historyrow}[2]{%
+    \node[anchor=west] at (-4.4,#2) {Subject #1};
+    \draw[daygrid] (0,{#2-4.7}) rectangle (30,{#2+4.7});
+    \foreach \t in {1,...,29}
+      \draw[daygrid] (\t,{#2-4.7}) -- (\t,{#2+4.7});}
+  \newcommand{\eventdays}[2]{%
+    \foreach \t in {#2}
+      \fill[black] ({\t-.5},#1) circle[radius=1.9pt];}
+  \newcommand{\missedwindow}[3]{%
+    \foreach \t in {#2,...,#3}
+      \draw[black,line width=.35pt] ({\t-.86},{#1-3.4}) -- ({\t-.14},{#1+3.4});}
+
+  \node[anchor=west,font=\footnotesize\bfseries] at (-4.4,102) {A. Observation from day 0 through day 30};
+  \node[anchor=west] at (-4.4,90) {Day};
+  \foreach \t in {1,5,10,15,20,25,30}
+    \node[font=\scriptsize] at ({\t-.5},90) {\t};
+  \node at (36.5,90) {$K_i$};
+  \historyrow{1}{79} \eventdays{79}{2,7,16,25}
+  \historyrow{2}{67} \eventdays{67}{1,9,21,25}
+  \historyrow{3}{55}
+  \foreach \y/\countvalue in {79/4,67/4,55/0}
+    \node at (36.5,\y) {\countvalue};
+
+  \node[anchor=west,font=\footnotesize\bfseries] at (-4.4,40) {B. Delayed entry and right censoring};
+  \node at (31.6,40) {$Y_i$};
+  \node at (33.9,40) {$C_i$};
+  \node at (36.5,40) {$K_i^{\mathrm{obs}}$};
+  \historyrow{1}{27} \eventdays{27}{2,7,16,25}
+  \historyrow{2}{15} \missedwindow{15}{1}{10} \missedwindow{15}{23}{30} \eventdays{15}{21}
+  \historyrow{3}{3}  \missedwindow{3}{1}{15}
+  \foreach \y/\first/\last/\countvalue in {27/1/30/4,15/11/22/1,3/16/30/0}{
+    \node at (31.6,\y) {\first};
+    \node at (33.9,\y) {\last};
+    \node at (36.5,\y) {\countvalue};}
+\end{tikzpicture}
+\captionof{figure}{Running time for three hypothetical subjects. Each square is a day, dots mark recurrent events, and slashes mark unobserved days.}
+\label{fig:aim2c-days}
+\end{minipage}
+
+Write $p_t=\E(D_{it})=\Pr(D_{it}=1)$.
+The MCF through day $d$ is $M(d)=\E\{N_i(d)\}=\sum_{t=1}^d p_t$.
+To distinguish when events occur from how many accumulate,
+let $\mu=M(\omega)>0$ be the expected total count and $a_t=p_t/\mu$ the fraction of that total attributable to day $t$.
+Then $\sum_{t=1}^\omega a_t=1$ and $M(d)=\mu F(d)$,
+where $F(d)=\sum_{t=1}^d a_t$.
+The same decomposition applies under delayed entry.
+
+\textbf{Estimating procedure}\enspace
+The identity $\E(D_{it})=a_t\E(K_i)$ gives a separate estimating equation $\sum_i(D_{it}-a_tK_i)=0$ for each day.
+When at least one event is observed in the cohort,
+solving these equations and matching the mean subject total to $\mu$ gives
+\begin{equation*}
+  \widehat a_t=\frac{\sum_i D_{it}}{\sum_i K_i},\qquad
+  \widehat F(d)=\sum_{t=1}^d\widehat a_t,\qquad
+  \widehat\mu=\frac{1}{n}\sum_i K_i,
+\end{equation*}
+where the product $\widehat\mu\widehat F(d)=n^{-1}\sum_i N_i(d)$ is the empirical MCF.
+Subjects with zero events contribute to the average.
+A nonnegative subject frailty $\gamma_i$ can represent persistent differences in event frequency across subjects.
+For example,
+if $\E(D_{it}\mid\gamma_i)=\gamma_i p_t$ and $\E(\gamma_i)=1$,
+the marginal daily probability is still $p_t$.
+The empirical MCF accommodates such heterogeneity without estimating individual frailties or assuming independent daily indicators.
+
+\textbf{Proportional mean model}\enspace
+Let $z_i$ be a vector of baseline covariates and $x_i=(1,z_i^\top)^\top$.
+Replacing the overall mean $\mu$ in $p_t=\mu a_t$ by $\mu_i=\exp(x_i^\top\beta)$ gives a proportional mean model \citep{lin2000semiparametric},
+in which covariates change the expected count while preserving its distribution across days.
+With subject frailty $\gamma_i$,
+the model for the daily indicators is
+\begin{equation}
+ \E(D_{it}\mid\gamma_i,x_i)=\Pr(D_{it}=1\mid\gamma_i,x_i)
+       =\gamma_i\mu_i a_t, \label{eq:aim2c-mean}
+\end{equation}
+where the constraint $\sum_t a_t=1$ fixes the scale of the daily weights.
+We assume $\E(\gamma_i\mid x_i)=1$ so that $\mu_i$ is the marginal expected total given $x_i$.
+Binary recording requires $\gamma_i\mu_i a_t\leq 1$ almost surely,
+which cannot be checked because frailties are unobserved.
+Estimating $\beta$ and the MCF uses only the marginal probabilities $\mu_i a_t$,
+whose fitted values can be checked at observed covariate values.
+
+Under Equation~\eqref{eq:aim2c-mean},
+the marginal daily mean is $\E(D_{it}\mid x_i)=\mu_i a_t$.
+Summing over days gives $\E(K_i\mid x_i)=\mu_i$ and $M(d\mid x_i)=\mu_i F(d)$.
+A one-unit increase in $z_{ij}$ multiplies the expected cumulative count by $\exp(\beta_j)$ at any day with $F(d)>0$,
+holding other covariates fixed.
+
+\textbf{Estimating procedure and inference for the proportional mean model}\enspace
+The same pooled $\widehat a_t$ estimates the daily weights,
+since $\E(D_{it}-a_tK_i\mid x_i)=0$.
+For the regression step,
+$K_i-\mu_i$ has mean zero at each $x_i$.
+Multiplying by each component of $x_i$ supplies one equation per coefficient,
+including the intercept.
+The resulting score and MCF estimate are
+\begin{equation*}
+   \sum_{i=1}^n x_i\{K_i-\exp(x_i^\top\beta)\}=0,\qquad
+   \widehat{M}(d\mid x)=\exp(x^\top\widehat\beta)\widehat F(d),
+\end{equation*}
+where a zero-event subject adds $-x_i\mu_i$ to the score and the variance of $K_i$ may differ from $\mu_i$.
+
+For inference,
+let $U_i$ contain the $\omega-1$ nonredundant daily residuals and the regression equations for subject $i$.
+Let $J$ be the negative sample mean derivative of $U_i$ with respect to the daily weights and $\beta$,
+and let $B=n^{-1}\sum_i U_iU_i^\top$,
+both evaluated at the estimates.
+The joint sandwich covariance $J^{-1}BJ^{-\top}/n$ retains the dependence among all observations on a subject.
+Applying the delta method to $\exp(x^\top\widehat\beta)\widehat F(d)$ includes uncertainty in both factors and their covariance.
+For fixed $\omega$,
+the estimators are consistent and jointly asymptotically normal under independent sampling,
+identifiable parameters,
+finite score variances and a nonsingular expected derivative.
+
+\textbf{Accelerated mean model}\enspace
+Covariates may shift the times at which events accumulate.
+We will extend the analysis to the accelerated mean model $M_i(d)=M(d\mid z_i)=M_0\{d\exp(z_i^\top\alpha)\}$ \citep{chiou2018accelerated},
+where $M_0(\cdot)$ is a nondecreasing reference MCF on $[0,\omega\max_i\exp(z_i^\top\alpha)]$.
+A unit increase in $z_{ij}$ multiplies elapsed time on the reference curve by $\exp(\alpha_j)$,
+holding other covariates fixed.
+For $M_i(\omega)>0$,
+write $q_{it}=\{M_i(t)-M_i(t-1)\}/M_i(\omega)$ for the fraction of the expected total on day $t$.
+The identity $\E(D_{it}-K_iq_{it}\mid z_i)=0$ motivates fitting the relative increments by maximizing $\sum_{i,t}D_{it}\log q_{it}$,
+a criterion that does not depend on the overall count scale.
+We will use the equations $\sum_i x_i\{K_i-M_i(\omega)\}=0$ to estimate the count scale and further constrain $\alpha$.
+Daily records determine $M_i(\cdot)$ only at the recording times,
+so the reference MCF between those times is unspecified.
+We will characterize the acceleration factors compatible with the daily records.
+For a binary covariate and a strictly increasing $M_0(\cdot)$,
+the compatible factors form the open interval between the nearest ratios $t/t'$ of recording days below and above the true factor,
+which is $(28/19,\,29/19)$ for a factor of 1.5 with $\omega=30$.
+A continuous covariate can identify the factor.
+
+\textbf{Left truncation and right censoring}\enspace
+Let $Y_i$ and $C_i$ be the first and last recorded days,
+$W_i=\{Y_i,\ldots,C_i\}$,
+and $K_i^{\rm obs}=\sum_{t\in W_i}D_{it}$.
+Assume $W_i$ is independent of the event process given $(\gamma_i,x_i)$,
+so entry and censoring may be associated with $\gamma_i$.
+Summing the daily means over $W_i$ yields
+\begin{equation*}
+  \E(K_i^{\rm obs}\mid x_i,W_i)=\mu_i h_i A_i,\qquad
+  A_i=\sum_{t\in W_i}a_t=F(C_i)-F(Y_i-1),
+\end{equation*}
+where $h_i=\E(\gamma_i\mid x_i,W_i)$ is the mean frailty given the covariates and the window,
+and $F(0)=0$.
+For subject~2 in Figure~\ref{fig:aim2c-days}B,
+$K_2^{\rm obs}=1$ and $A_2=F(22)-F(10)$.
+The calculation uses the event on day~21 even when its order in the full history is unknown.
+
+\textbf{Estimation from the observed days}\enspace
+On a recorded day,
+$\E(D_{it}\mid x_i,W_i)=\mu_i h_i a_t$.
+Dividing by the expected window count gives the relative weight $a_t/A_i$ \citep{wang2001analyzing},
+from which $h_i$ cancels.
+With $A_i>0$,
+the timing and regression equations become,
+respectively,
+\begin{equation*}
+ \sum_{i:\,t\in W_i}\!\left(D_{it}-K_i^{\rm obs}\frac{a_t}{A_i}\right)=0,\qquad
+ \sum_i x_i\!\left\{\frac{K_i^{\rm obs}}{\widehat A_i}-\exp(x_i^\top\beta)\right\}=0,
+\end{equation*}
+where $\widehat A_i=\sum_{t\in W_i}\widehat a_t$.
+The adjusted total $K_i^{\rm obs}/A_i$ has mean $\mu_i h_i$ given $(x_i,W_i)$ and mean $\mu_i$ given $x_i$,
+since $\E(h_i\mid x_i)=1$.
+A fit to the recorded subject-days with at-risk indicators would require $h_i=1$.
+To identify the daily weights,
+windows must cover the target days and connect them by overlap on days of positive event probability.
+With window fractions bounded away from zero,
+we will establish the joint asymptotic normality that supports the sandwich standard errors (SEs) in Table~\ref{tab:aim2c-sim},
+which include the uncertainty in $\widehat A_i$.
+Under acceleration,
+$q_{it}$ replaces $a_t$ and the window fraction becomes $\{M_i(C_i)-M_i(Y_i-1)\}/M_i(\omega)$ in both equations.
+
+\textbf{Preliminary study of the proportional mean model}\enspace
+We simulated 500 cohorts at each $n=200,400,800$ with $\omega=30$,
+independent $z_{i1}\sim\mathrm{Bernoulli}(0.5)$ and $z_{i2}\sim\mathrm{Uniform}(0,1)$,
+and $\mu_i=\exp(\beta_0+z_{i1}\beta_1+z_{i2}\beta_2)$ with $\beta=(\log 2.6,\log 1.25,\log 0.80)^\top$.
+We chose $a_t=(30+t)/1365$ to let expected event frequency increase gradually over follow-up.
+Independently of $x_i$,
+frailty was 0.75 or 1.25 with equal probability.
+Conditional on $(x_i,\gamma_i)$,
+daily indicators were independent Bernoulli draws from Equation~\eqref{eq:aim2c-mean}.
+The largest daily event probability in this design was below 0.18.
+
+We extended the day-0 study by applying independent left truncation and right censoring to the same event histories.
+Two independent fair coin tosses selected day 1 or 11 as the first recorded day and day 20 or 30 as the last recorded day for each subject.
+Subjects with zero recorded events were retained.
+The true count ratio for a change from $z_{i1}=0$ to $z_{i1}=1$ was 1.25 in both designs,
+so the comparison isolates the effect of observing fewer days.
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Bias, empirical SE (ESE), mean sandwich SE (ASE) and coverage percentage (CP) of nominal 95\% intervals for $\widehat\beta$ under the proportional mean model. RMSE is the root mean squared error of $\widehat a_t$.}\label{tab:aim2c-sim}
+\small\setlength{\tabcolsep}{1.25pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr *{3}{rrrr} r@{}}
+\toprule
+ & & \multicolumn{4}{c}{$\beta_0$} & \multicolumn{4}{c}{$\beta_1$} & \multicolumn{4}{c}{$\beta_2$} & \multicolumn{1}{c}{$\widehat a_t$}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}\cmidrule(l){15-15}
+Design & $n$ & Bias & ESE & ASE & CP & Bias & ESE & ASE & CP & Bias & ESE & ASE & CP & RMSE\\
+\midrule
+Day 0 & 200 & $-0.005$ & 0.100 & 0.101 & 95.0 & 0.010 & 0.095 & 0.091 & 92.8 & $-0.006$ & 0.153 & 0.157 & 95.6 & 0.0075\\
+ & 400 & $-0.002$ & 0.073 & 0.071 & 93.8 & 0.002 & 0.064 & 0.064 & 95.2 & $-0.001$ & 0.114 & 0.111 & 94.4 & 0.0053\\
+ & 800 & 0.002 & 0.052 & 0.051 & 94.4 & $-0.004$ & 0.045 & 0.045 & 93.2 & $-0.001$ & 0.078 & 0.078 & 96.2 & 0.0038\\
+\addlinespace[2pt]
+LTRC & 200 & $-0.004$ & 0.134 & 0.133 & 95.2 & 0.009 & 0.118 & 0.116 & 95.2 & $-0.005$ & 0.213 & 0.202 & 93.4 & 0.0099\\
+ & 400 & $-0.003$ & 0.092 & 0.094 & 95.4 & 0.004 & 0.082 & 0.083 & 95.2 & $-0.002$ & 0.139 & 0.142 & 96.4 & 0.0069\\
+ & 800 & 0.001 & 0.070 & 0.067 & 92.8 & $-0.004$ & 0.059 & 0.058 & 94.4 & $-0.001$ & 0.099 & 0.101 & 94.4 & 0.0049\\
+\bottomrule\end{tabular*}\end{minipage}
+
+The absolute bias of $\widehat\beta_1$ and $\widehat\beta_2$ is below 0.011 under both designs in Table~\ref{tab:aim2c-sim}.
+LTRC raises the empirical SEs because fewer days are recorded,
+and the sandwich SEs track them.
+Coverage for $\beta_1$ and $\beta_2$ stays close to the nominal level,
+which gives preliminary support for the sandwich approximation.
+The root mean squared error (RMSE) of the estimated daily weights,
+computed from the squared errors $(\widehat a_t-a_t)^2$ across the $\omega$ days and the 500 cohorts,
+is larger under LTRC and approximately halves when $n$ quadruples,
+which is consistent with root-$n$ convergence.
+
+\bibliographystyle{plainnat}
+\nobibliography{\jobname}
+\end{document}
