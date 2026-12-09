@@ -7,6 +7,13 @@
 \titlespacing*{\subsection}{0pt}{4pt}{2pt}
 \titlespacing*{\subsubsection}{0pt}{4pt}{2pt}
 
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{eventcolor}{RGB}{190,72,0}
+\definecolor{gapcolor}{RGB}{0,84,158}
+
+
 \begin{document}
 
 
@@ -1098,12 +1105,11 @@ inference methods for lifetime ABS data subject to competing risks.
 \subsubsection{Recurrent Events (Task 2c)}
 \label{subsec:rep-event}
 
-
 To this point, all related work in this ABS setting
 \citep{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS} has
 not considered the possibility of delinquency.
-A delinquency occurs when a borrower misses a scheduled payment.  This is a
-new lifetime status that differs from a default or prepayment, and it contains
+A delinquency occurs when a borrower misses a scheduled payment.
+This is a new lifetime status that differs from a default or prepayment, and it contains
 more information than when a loan is actively paying and current.  For example,
 a delinquent loan is more likely to default, just as a hospitalized patient is
 more likely to suffer a mortality event.  Furthermore, this state of
@@ -1125,132 +1131,401 @@ It is a valuable generalization for financial econometric analysis,
 especially as it relates to the proposed work in
 Section~\ref{sec:econometric}.
 
+When events recur,
+a covariate may be associated with how soon the next event occurs or with how many events accumulate by a given month.
+The Prentice--Williams--Peterson (PWP) gap-time model addresses the first association through the probability of the next event given its order and the time since the preceding event \citep{prentice1981regression}.
+For the second association,
+a running-time model compares the mean cumulative function (MCF) from a common origin across covariate values,
+regardless of how many events each subject has experienced \citep{lin2000semiparametric,wen2023discrete}.
+The main challenge is delayed entry.
+Sampling only subjects without an event before entry favors low event rates,
+and admitting earlier events makes them unobservable and leaves the order of the recorded events unknown.
+The running-time model is primary because it uses every recorded event without its order or a frailty distribution.
+For each time scale,
+we will develop nonparametric and regression estimators,
+with and without left-truncation and right-censoring (LTRC).
+
+\noindent\textbf{Event histories}\enspace
+Suppose $n$ independent subjects are observed from month~0 through month~$\omega$,
+with at most one event per subject per month.
+Let $T_{ik}$ be the month of the $k$th event of subject $i$,
+with $T_{i0}=0$,
+and let $X_{ik}=T_{ik}-T_{i,k-1}$ be the $k$th gap time.
+The same history is described by the monthly event indicators $D_{it}$,
+the counting process ${N_i(d)=\sum_{t=1}^d D_{it}}$ and the total count $K_i=N_i(\omega)$.
+Under LTRC,
+subject $i$ is recorded only in months $W_i=\{Y_i,\ldots,C_i\}$,
+with recorded count $K_i^{\rm obs}=\sum_{t\in W_i}D_{it}$.
+Figure~\ref{fig:aim2c-histories} illustrates both time scales for three hypothetical subjects.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=10.5pt,y=1pt,
+  every node/.style={font=\footnotesize,inner sep=1pt},
+  monthgrid/.style={draw=black!40,line width=.4pt},
+  gap/.style={draw=gapcolor,line width=.8pt,
+    -{Stealth[length=1.7mm]},shorten <=1.2pt,shorten >=1.2pt},
+  firstgap/.style={gap,dash pattern=on 2.4pt off 1.5pt},
+  censored/.style={-{Bar[width=5.5pt]},shorten >=0pt},
+  gaplabel/.style={text=gapcolor,font=\scriptsize,fill=white,inner xsep=1pt,inner ysep=.4pt},
+  unknown/.style={draw=black!60,line width=.8pt,dash pattern=on .8pt off 1.8pt},
+  unknownlabel/.style={text=black!75,font=\scriptsize,fill=white,inner xsep=1.5pt,inner ysep=0pt},
+  paneltitle/.style={font=\footnotesize\bfseries,anchor=base west,inner sep=0pt},
+  keytext/.style={font=\scriptsize,anchor=base west,inner sep=0pt}]
+  \newcommand{\historyrow}[2]{
+    \node[anchor=west] at (-4.4,#2) {Subject #1};
+    \draw[monthgrid] (0,{#2-4.7}) rectangle (30,{#2+4.7});
+    \foreach \t in {1,...,29}
+      \draw[monthgrid] (\t,{#2-4.7}) -- (\t,{#2+4.7});}
+  \newcommand{\eventrow}[3]{
+    \foreach \t in {#3}
+      \fill[eventcolor!14] ({\t-1},{#2-4.7}) rectangle (\t,{#2+4.7});
+    \historyrow{#1}{#2}
+    \foreach \t in {#3}
+      \fill[eventcolor] ({\t-.5},#2) circle[radius=1.9pt];}
+  \newcommand{\gaptime}[5][gap]{
+    \draw[#1] ({#3-.5},{#2-8.8}) -- ({#4-.5},{#2-8.8});
+    \node[gaplabel] at ({(#3+#4)/2-.5},{#2-8.8}) {#5};}
+  \newcommand{\unknowngap}[4][]{
+    \draw[unknown,#1] (#3,{#2-8.8}) -- (#4,{#2-8.8});
+    \node[unknownlabel] at ({(#3+#4)/2},{#2-8.8}) {gap time unknown};}
+  \newcommand{\unrecorded}[3]{
+    \foreach \t in {#2,...,#3}
+      \draw[black!70,line width=.35pt] ({\t-.86},{#1-3.4}) -- ({\t-.14},{#1+3.4});}
+
+  \node[paneltitle] at (-4.3,97.4) {a. Observation from month 0};
+  \node[keytext] (k1) at (10.2,97.4) {Event};
+  \fill[eventcolor] ([xshift=6pt,yshift=2.3pt]k1.base east) circle[radius=1.9pt];
+  \node[keytext] (k2) at ([xshift=20pt]k1.base east) {First gap};
+  \draw[firstgap] ([xshift=3pt,yshift=2.3pt]k2.base east) -- ([xshift=31pt,yshift=2.3pt]k2.base east);
+  \node[keytext] (k3) at ([xshift=43pt]k2.base east) {Later gap};
+  \draw[gap] ([xshift=3pt,yshift=2.3pt]k3.base east) -- ([xshift=31pt,yshift=2.3pt]k3.base east);
+  \node[keytext] (k4) at ([xshift=43pt]k3.base east) {Censored gap};
+  \draw[gap,censored] ([xshift=3pt,yshift=2.3pt]k4.base east) -- ([xshift=31pt,yshift=2.3pt]k4.base east);
+  \node[anchor=west] at (-4.4,89.5) {Month};
+  \foreach \t in {0,1,5,10,15,20,25,30}
+    \node[font=\scriptsize] at ({\t-.5},89.5) {\t};
+  \node at (36.5,89.5) {$K_i$};
+  \eventrow{1}{79}{3,7,16,25}
+  \gaptime[firstgap]{79}{0}{3}{3} \gaptime{79}{3}{7}{4} \gaptime{79}{7}{16}{9}
+  \gaptime{79}{16}{25}{9} \gaptime[gap,censored]{79}{25}{30}{5+}
+  \eventrow{2}{61}{4,9,21,25}
+  \gaptime[firstgap]{61}{0}{4}{4} \gaptime{61}{4}{9}{5} \gaptime{61}{9}{21}{12}
+  \gaptime{61}{21}{25}{4} \gaptime[gap,censored]{61}{25}{30}{5+}
+  \historyrow{3}{43}
+  \gaptime[firstgap,censored]{43}{0}{30}{30+}
+  \foreach \y/\countvalue in {79/4,61/4,43/0}
+    \node at (36.5,\y) {\countvalue};
+
+  \node[paneltitle] (b) at (-4.3,19.4) {b. Left-truncation and right-censoring};
+  \node[keytext] (k5) at ([xshift=14pt]b.base east) {Unrecorded month};
+  \draw[monthgrid] ([xshift=4pt,yshift=-2.4pt]k5.base east) rectangle ([xshift=14.5pt,yshift=7pt]k5.base east);
+  \draw[black!70,line width=.35pt] ([xshift=5.5pt,yshift=-1.1pt]k5.base east) -- ([xshift=13pt,yshift=5.7pt]k5.base east);
+  \node at (31.6,22) {$Y_i$};
+  \node at (33.9,22) {$C_i$};
+  \node at (36.5,22) {$K_i^{\mathrm{obs}}$};
+  \eventrow{1}{10}{3,7,16,25}
+  \gaptime[firstgap]{10}{0}{3}{3} \gaptime{10}{3}{7}{4} \gaptime{10}{7}{16}{9}
+  \gaptime{10}{16}{25}{9} \gaptime[gap,censored]{10}{25}{30}{5+}
+  \eventrow{2}{-8}{21} \unrecorded{-8}{1}{10} \unrecorded{-8}{23}{30}
+  \unknowngap[-{Stealth[length=1.7mm]},shorten >=1.2pt]{-8}{10}{20.5}
+  \draw[gap,censored] (20.5,-16.8) -- (21.5,-16.8);
+  \node[gaplabel,anchor=west] at (21.8,-16.8) {1+};
+  \historyrow{3}{-26} \unrecorded{-26}{1}{15}
+  \draw[firstgap,-,draw=gapcolor!40,shorten >=0pt] (-.5,-34.8) -- (15,-34.8);
+  \draw[firstgap,censored,shorten <=0pt] (15,-34.8) -- (29.5,-34.8);
+  \node[gaplabel] at (22.25,-34.8) {30+};
+  \foreach \y/\first/\last/\countvalue in {10/1/30/4,-8/11/22/1,-26/16/30/0}{
+    \node at (31.6,\y) {\first};
+    \node at (33.9,\y) {\last};
+    \node at (36.5,\y) {\countvalue};}
+\end{tikzpicture}
+\caption{
+{\small
+\textbf{Event Histories}.
+Running time and gap time, in months, for subjects with $\omega=30$.}
+}
+\label{fig:aim2c-histories}
+\end{figure}
+
+\subsubsection*{Gap-Time Model for the Next Event}
+
+\noindent\textbf{Nonparametric estimation of the gap-time intensities}\enspace
+With observation from month~0,
+the PWP intensity for event order $k$ is $\lambda_k(u)=\Pr(X_{ik}=u\mid X_{ik}\geq u)$.
+The identity $\Pr(X_{ik}=u)=\lambda_k(u)\Pr(X_{ik}\geq u)$ gives a separate estimating equation for each event order and gap time.
+With independent gaps,
+the solution is
+\begin{equation*}
+  \widehat\lambda_k(u)=\frac{\sum_i \mathbf{1}(X_{ik}=u,\,T_{i,k-1}+u\leq\omega)}{\sum_i \mathbf{1}(X_{ik}\geq u,\,T_{i,k-1}+u\leq\omega)},
+\end{equation*}
+where $\mathbf{1}(\cdot)$ is the indicator function and $T_{i,k-1}+u$ is the month in which the $k$th gap reaches gap time $u$.
+Each estimator is a ratio of sample means,
+which gives consistency and asymptotic normality for fixed $\omega$,
+and $\prod_{s=1}^u\{1-\widehat\lambda_k(s)\}$ estimates $\Pr(X_{ik}>u)$.
+The $k$th gap is censored at $\omega-T_{i,k-1}$,
+so censoring is associated with gap length when successive gaps are associated \citep{lin1999gap}.
+Persistent differences among subjects create this association and bias $\widehat\lambda_k(u)$ for $k\geq 2$.
+
+\noindent\textbf{Proportional intensity model}\enspace
+Let $\bm{z}_i$ be a vector of baseline covariates,
+and let a gamma frailty $\gamma_i$ with mean one and variance $\theta$,
+independent of $\bm{z}_i$,
+represent persistent differences among subjects.
+Let $\lambda_{ik}(u)$ be the probability of the $k$th event at gap time $u$ given $(\gamma_i,\bm{z}_i)$,
+the preceding events and no event on the first $u-1$ months of the gap.
+The PWP model with frailty is
+\begin{equation*}
+  \lambda_{ik}(u)=1-\{1-\lambda_k(u)\}^{\gamma_i\exp(\bm{z}_i^\top\bm\phi)},
+\end{equation*}
+where $\lambda_k(\cdot)$ is now the baseline intensity for event order $k$ \citep{prentice1981regression,prentice1978grouped}.
+With $\Lambda_k(u)=-\sum_{s=1}^u\log\{1-\lambda_k(s)\}$,
+the cumulative intensity of the $k$th gap is $\gamma_i\exp(\bm{z}_i^\top\bm\phi)\Lambda_k(u)$,
+so a one-unit increase in $z_{ij}$ multiplies it by $\exp(\phi_j)$ at a given frailty.
+Each month at risk contributes a Bernoulli outcome with a complementary log-log link \citep{allison1982discrete},
+and integration over the frailty gives a closed-form likelihood,
+which we will maximize.
+For fixed $\omega$ and finitely many event orders,
+we will establish consistency and asymptotic normality by verifying identifiability and nonsingular information,
+with standard errors (SEs) from the observed information.
+%% We will derive the nonstandard limit of the likelihood ratio test of $\theta=0$,
+%% a boundary value,
+%% and pool the baseline intensities of high event orders,
+%% whose risk sets are small.
+
+\noindent\textbf{Left-truncation and right-censoring}\enspace
+Under LTRC,
+the order of a recorded event is known only when the number of events before month $Y_i$ is known,
+which we assume.
+When sampling requires $X_{i1}\geq Y_i$,
+that number is zero and the first gap is left-truncated at $Y_i$,
+so the condition $T_{i,k-1}+u\leq\omega$ in $\widehat\lambda_k(u)$ becomes $T_{i,k-1}+u\in W_i$.
+For $k=1$,
+the resulting $\widehat\lambda_1(u)$ is the estimator in Equation~\eqref{eq:est_haz} with $X_{i1}$ in place of $X_i$.
+The sampling favors small frailties \citep{vandenberg2016inference},
+and the frailty among sampled subjects is again gamma with the same shape and with mean $\{1+\theta\exp(\bm{z}_i^\top\bm\phi)\Lambda_1(Y_i-1)\}^{-1}$,
+so the likelihood given sampling keeps its closed form.
+The intensities before the earliest entry month $\Delta+1$ enter only through $\Lambda_1(\Delta)$,
+which the data cannot separate from the baseline scale without covariates or from $\bm\phi$ with a binary covariate.
+We will define the gamma frailty among subjects event-free through month $\Delta$ and establish when the association between successive gaps identifies $\theta$.
+A subject with earlier events,
+such as subject~2 in Figure~\ref{fig:aim2c-histories}b,
+also requires the month of the last one,
+without which the gap time at entry is unknown.
+
+\subsubsection*{Running-Time Model for the Cumulative Event Count}
+
+\noindent\textbf{Nonparametric estimation of the MCF}\enspace
+Write $r_t=\mathrm{E}(D_{it})=\Pr(D_{it}=1)$,
+which does not condition on the earlier events.
+The MCF through month $d$ is $M(d)=\mathrm{E}\{N_i(d)\}=\sum_{t=1}^d r_t$.
+To distinguish when events occur from how many accumulate,
+let $\mu=M(\omega)>0$ be the expected total count and $a_t=r_t/\mu$ the fraction of that total attributable to month $t$.
+Then $\sum_{t=1}^\omega a_t=1$ and $M(d)=\mu F(d)$,
+where $F(d)=\sum_{t=1}^d a_t$.
+The same decomposition applies under delayed entry.
+
+The identity $\mathrm{E}(D_{it})=a_t\mathrm{E}(K_i)$ gives a separate estimating equation $\sum_i(D_{it}-a_tK_i)=0$ for each month.
+When at least one event is observed in the cohort,
+solving these equations and matching the mean subject total to $\mu$ gives
+\begin{equation*}
+  \widehat a_t=\frac{\sum_i D_{it}}{\sum_i K_i},\qquad
+  \widehat F(d)=\sum_{t=1}^d\widehat a_t,\qquad
+  \widehat\mu=\frac{1}{n}\sum_i K_i,
+\end{equation*}
+where the product $\widehat\mu\widehat F(d)=n^{-1}\sum_i N_i(d)$ is the empirical MCF.
+Subjects with zero events contribute to the average.
+For a frailty $\gamma_i$ of any distribution with $\mathrm{E}(\gamma_i)=1$ and $\mathrm{E}(D_{it}\mid\gamma_i)=\gamma_i r_t$,
+the marginal monthly probability is still $r_t$.
+The empirical MCF accommodates such heterogeneity without estimating individual frailties or assuming independent monthly indicators.
+
+
+\noindent\textbf{Proportional mean model}\enspace
+Let $\bm{x}_i=(1,\bm{z}_i^\top)^\top$.
+Replacing the overall mean $\mu$ in $r_t=\mu a_t$ by $\mu_i=\exp(\bm{x}_i^\top\bm\beta)$ gives a proportional mean model \citep{lin2000semiparametric},
+in which covariates change the expected count while preserving its distribution across months.
+With subject frailty $\gamma_i$,
+the model is
+\begin{equation}
+ \mathrm{E}(D_{it}\mid\gamma_i,\bm{x}_i)=\Pr(D_{it}=1\mid\gamma_i,\bm{x}_i)
+       =\gamma_i\mu_i a_t, \label{eq:aim2c-mean}
+\end{equation}
+where the constraint $\sum_t a_t=1$ fixes the scale of the monthly weights.
+We assume $\mathrm{E}(\gamma_i\mid \bm{x}_i)=1$ so that $\mu_i$ is the marginal expected total given $\bm{x}_i$.
+Binary recording requires $\gamma_i\mu_i a_t\leq 1$ almost surely,
+which cannot be checked because frailties are unobserved.
+Estimating $\bm\beta$ and the MCF uses only the marginal probabilities $\mu_i a_t$,
+whose fitted values can be checked at observed covariate values.
+
+Under Equation~\eqref{eq:aim2c-mean},
+the marginal monthly mean is $\mathrm{E}(D_{it}\mid \bm{x}_i)=\mu_i a_t$.
+Summing over months gives $\mathrm{E}(K_i\mid \bm{x}_i)=\mu_i$ and $M(d\mid \bm{x}_i)=\mu_i F(d)$.
+A one-unit increase in $z_{ij}$ multiplies the expected cumulative count by $\exp(\beta_j)$ in any month with $F(d)>0$,
+holding other covariates fixed.
+
+\noindent\textbf{Estimating procedure and inference for the proportional mean model}\enspace
+The same pooled $\widehat a_t$ estimates the monthly weights,
+since $\mathrm{E}(D_{it}-a_tK_i\mid \bm{x}_i)=0$.
+For the regression step,
+$K_i-\mu_i$ has mean zero at each $\bm{x}_i$.
+Multiplying by each component of $\bm{x}_i$ supplies one equation per coefficient,
+including the intercept.
+The resulting score and MCF estimate are
+\begin{equation*}
+   \sum_{i=1}^n \bm{x}_i\{K_i-\exp(\bm{x}_i^\top\bm\beta)\}=0,\qquad
+   \widehat{M}(d\mid\bm{x})=\exp(\bm{x}^\top\widehat{\bm\beta})\widehat F(d),
+\end{equation*}
+where a zero-event subject adds $-\bm{x}_i\mu_i$ to the score and the variance of $K_i$ may differ from $\mu_i$.
+
+For inference,
+let $\bm{U}_i$ contain the $\omega-1$ nonredundant monthly residuals and the regression equations for subject $i$.
+Let $J$ be the negative sample mean derivative of $\bm{U}_i$ with respect to the monthly weights and $\bm\beta$,
+and let $B=n^{-1}\sum_i \bm{U}_i\bm{U}_i^\top$,
+both evaluated at the estimates.
+The joint sandwich covariance $J^{-1}BJ^{-\top}/n$ retains the dependence among all observations on a subject.
+Applying the delta method to $\exp(\bm{x}^\top\widehat{\bm\beta})\widehat F(d)$ includes uncertainty in both factors and their covariance.
+For fixed $\omega$,
+the estimators are consistent and jointly asymptotically normal under independent sampling,
+identifiable parameters,
+finite score variances and a nonsingular expected derivative.
+
+\noindent\textbf{Accelerated mean model}\enspace
+Covariates may shift the times at which events accumulate.
+We will extend the analysis to the accelerated mean model $M_i(d)=M(d\mid \bm{z}_i)=M_0\{d\exp(\bm{z}_i^\top\bm\psi)\}$ \citep{chiou2018accelerated},
+where $M_0(\cdot)$ is a nondecreasing reference MCF on $[0,\omega\max_i\exp(\bm{z}_i^\top\bm\psi)]$.
+A unit increase in $z_{ij}$ multiplies elapsed time on the reference curve by $\exp(\psi_j)$,
+holding other covariates fixed.
+For $M_i(\omega)>0$,
+write $q_{it}=\{M_i(t)-M_i(t-1)\}/M_i(\omega)$ for the fraction of the expected total in month $t$.
+The identity $\mathrm{E}(D_{it}-K_iq_{it}\mid \bm{z}_i)=0$ motivates fitting the relative increments by maximizing $\sum_{i,t}D_{it}\log q_{it}$,
+a criterion that does not depend on the overall count scale.
+We will use the equations $\sum_i \bm{x}_i\{K_i-M_i(\omega)\}=0$ to estimate the count scale and further constrain $\bm\psi$.
+Monthly records determine $M_i(\cdot)$ only at the recording times,
+so the reference MCF between those times is unspecified.
+We will establish conditions on the covariates under which $\bm\psi$ is identified.
+
+\noindent\textbf{Left-truncation and right-censoring}\enspace
+With earlier events admitted,
+assume $W_i$ is independent of $N_i(\cdot)$ given $(\gamma_i,\bm{x}_i)$,
+so entry and censoring may be associated with $\gamma_i$.
+Summing over $W_i$ yields
+\begin{equation*}
+  \mathrm{E}(K_i^{\rm obs}\mid \bm{x}_i,W_i)=\mu_i\bar\gamma_i A_i,\qquad
+  A_i=\sum_{t\in W_i}a_t=F(C_i)-F(Y_i-1),
+\end{equation*}
+where $\bar\gamma_i=\mathrm{E}(\gamma_i\mid \bm{x}_i,W_i)$ is a mean frailty and $F(0)=0$.
+
+In a recorded month,
+$\mathrm{E}(D_{it}\mid \bm{x}_i,W_i)=\mu_i\bar\gamma_i a_t$.
+Dividing by the expected window count gives the relative weight $a_t/A_i$ \citep{wang2001analyzing},
+from which $\bar\gamma_i$ cancels.
+With $A_i>0$,
+the timing and regression equations become,
+respectively,
+\begin{equation*}
+ \sum_{i:\,t\in W_i}\!\left(D_{it}-K_i^{\rm obs}\frac{a_t}{A_i}\right)=0,\qquad
+ \sum_i \bm{x}_i\!\left\{\frac{K_i^{\rm obs}}{\widehat A_i}-\exp(\bm{x}_i^\top\bm\beta)\right\}=0,
+\end{equation*}
+where $\widehat A_i=\sum_{t\in W_i}\widehat a_t$.
+The adjusted total $K_i^{\rm obs}/A_i$ has mean $\mu_i\bar\gamma_i$ given $(\bm{x}_i,W_i)$ and mean $\mu_i$ given $\bm{x}_i$,
+since $\mathrm{E}(\bar\gamma_i\mid \bm{x}_i)=1$.
+A fit to the recorded subject-months with at-risk indicators would require $\bar\gamma_i=1$.
+To identify the monthly weights,
+windows must cover the target months and connect them by overlap in months of positive event probability.
+With window fractions bounded away from zero,
+we will establish the joint asymptotic normality that supports sandwich SEs,
+which include the uncertainty in $\widehat A_i$.
+Under acceleration,
+$q_{it}$ replaces $a_t$ and the window fraction becomes $\{M_i(C_i)-M_i(Y_i-1)\}/M_i(\omega)$ in both equations.
+
 \subsubsection*{Preliminary Results (Task 2c)}
 
+\noindent\textbf{Gap-time study}\enspace
+We simulated 500 cohorts at each $n=200,400,800$,
+observed from month~0 with $\omega=30$,
+independent $z_{i1}\sim\mathrm{Bernoulli}(0.5)$ and $z_{i2}\sim\mathrm{Uniform}(0,1)$
+with coefficients $\phi_1=\log 1.25$ and $\phi_2=\log 0.80$,
+and $\theta=0.5$.
+The baseline intensity for event order $k$
+is ${-\log\{1-\lambda_k(u)\}}=0.075\times 1.5^{\mathbf{1}(k\geq 2)}\exp\{0.025(u-1)\}$.
+We applied the proposed procedure to each cohort.
 
-Suppose each loan may experience a sequence of discrete-time recurrent events
-(i.e., delinquencies) occurring at times
-$0 < T_{i1} < \ldots <T_{iM_i}$, with corresponding gap times $X_{i1} = T_{i1}$
-and $X_{ik} = T_{ik} - T_{i,k-1}$ for $k\ge2$.  In the presence of
-left-truncation, a subject is included if and only if $T_{i1} \ge Y_i$, or
-equivalently $X_{i1}\ge Y_i$.  This suggests adopting the
-Prentice-Williams-Peterson gap-time model \citep{prentice1981regression},
-which stratifies the analysis by event number and allows event probabilities to differ across episodes.  This enables risk to vary over successive events.
-We will model each gap time conditional on a loan having experienced the
-previous sequence of events, which allows the model to account for changes in
-risk associated with event order.  This is an attractive insight from the
-perspective of financial risk management
-(see Section~\ref{subsec:dens-inflate}).
+\begin{table}[htb]
+\caption{
+{\small
+\textbf{Proportional Intensity Simulation Study}.
+Summaries of $\widehat{\bm\phi}$.}
+}
+\label{tab:aim2c-gap}
+\centering
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l *{3}{rrrr}@{}}
+\toprule
+ & \multicolumn{4}{c}{$n=200$} & \multicolumn{4}{c}{$n=400$} & \multicolumn{4}{c}{$n=800$}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+ & Bias & ESE & ASE & CP & Bias & ESE & ASE & CP & Bias & ESE & ASE & CP\\
+\midrule
+$\phi_1$ & 0.001 & 0.132 & 0.129 & 95.4 & 0.002 & 0.096 & 0.091 & 93.0 & 0.002 & 0.062 & 0.065 & 95.6\\
+$\phi_2$ & 0.002 & 0.227 & 0.225 & 95.4 & 0.003 & 0.166 & 0.158 & 93.4 & 0.004 & 0.105 & 0.112 & 96.6\\
+\bottomrule
+\end{tabular*}
+\end{table}
 
+Table~\ref{tab:aim2c-gap} summarizes the bias,
+empirical SE (ESE),
+mean SE (ASE) and coverage percentage (CP) of nominal 95\% confidence intervals for $\widehat{\bm\phi}$.
+The biases of $\widehat{\bm\phi}$ and $\widehat\theta$ are small relative to the ESEs,
+the ASEs are close to the ESEs,
+and the CPs are near 95\%.
+Without the frailty,
+selection of the later risk sets \citep{shi2025new} attenuates both coefficients by about 0.05 at every $n$.
 
-To account for left-truncation, we
-will assume the observed event times satisfy
-$Y_i \le T_{i1} < \ldots < T_{iM_i} \le C_i$, and the final gap time is
-$X_{i, M_i + 1} = C_i - T_{iM_i}$.
-For subjects with no events, i.e., $M_i = 0$, the observed gap time is
-$X_{i1} = C_i - Y_i$.
-In the PWP gap-time framework, the likelihood is constructed from episode-specific
-conditional distributions for each gap time \citep{prentice1981regression}.
-For each $X_{ik}$, define the episode-specific event-rate function,
-$\lambda_k(t) = \Pr(X_{ik} = t \mid X_{ik} \geq t, M_i \ge k).$
-The likelihood contribution for a single loan $i$ is then
-\begin{equation*}
-  % L_i =
-  \prod_{k=1}^{M_i} \left[ \prod_{s=1}^{X_{ik} - 1} \{1 - \lambda_k(s)\} \cdot \lambda_k(X_{ik}) \right]
-  \cdot \prod_{s=1}^{C_i - T_{i,M_i}} \{1 - \lambda_{M_i+1}(s)\}.
-\end{equation*}
-The likelihood can be maximized by pooling all gap times and treating all
-$\lambda_k(t)$ as identical, which corresponds to a renewal process.  In other
-words, this unrealistically assumes each delinquency episode fully resets the
-process.  Accordingly, we will estimate each episode-specific event rate
-separately.  Conveniently, the resulting empirical estimator for
-$\lambda_1(t)$ defined in \eqref{eq:est_haz} applies because the
-first gap time is subject to left-truncation.  That is,
-\begin{equation*}
-  \widehat\lambda_1(t) =
-  \frac{ \sum_{i=1}^{n}\mathbf{1}_{X_{i1} \leq C_i} \mathbf{1}_{\min(X_{i1},C_i) = t} }
-       { \sum_{i=1}^{n} \mathbf{1}_{Y_i \leq t \leq \min(X_{i1},C_i)} }.
-\end{equation*}
-The recurrent event process is observable after the left-truncation time. This
-means that later episodes (i.e., $k \ge 2$) are not affected by
-left-truncation.  In the PWP framework, the risk set for the $k$th event
-includes only those who have already experienced the $(k-1)$th event.  In other
-words, the conditional distribution naturally adjusts for prior event history.
-Because later events may still be subject to right-censoring, the corresponding empirical estimator for $\lambda_k(t)$ becomes
-\begin{equation*}
-  \widehat\lambda_k(t) =
-  \frac{ \sum_{i=1}^{n}\mathbf{1}_{X_{i1} \le C_i - T_{i, k - 1}} \mathbf{1}_{X_{i1} = t} }
-       { \sum_{i=1}^{n} \mathbf{1}_{X_{ik} \ge t} \mathbf{1}_t\le C_i - T{i, k - 1} }.
-\end{equation*}
+\noindent\textbf{Running-time study}\enspace
+As in the gap-time study,
+cohorts were observed from month~0 with the same sample sizes and covariates,
+and we set $\mu_i=\exp(\beta_0+z_{i1}\beta_1+z_{i2}\beta_2)$ with $\beta_0=\log 2.6$,
+$\beta_1=\log 1.25$ and $\beta_2=\log 0.80$.
+We chose $a_t=(30+t)/1365$ so the event counts increase gradually over follow-up.
+Independently of $\bm{x}_i$,
+the frailty was uniform on $(0,2)$ with mean one,
+which kept every monthly event probability $\gamma_i\mu_i a_t$ below 0.29.
+Conditional on $(\bm{x}_i,\gamma_i)$,
+monthly indicators were independent Bernoulli draws from Equation~\eqref{eq:aim2c-mean}.
+We fitted each cohort by the proposed estimating procedure with sandwich SEs.
 
+\begin{table}[htb]
+\caption{
+{\small
+\textbf{Proportional Mean Simulation Study}.
+Summaries of $\widehat{\bm\beta}$.}
+}
+\label{tab:aim2c-sim}
+\centering
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l *{3}{rrrr}@{}}
+\toprule
+ & \multicolumn{4}{c}{$n=200$} & \multicolumn{4}{c}{$n=400$} & \multicolumn{4}{c}{$n=800$}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+ & Bias & ESE & ASE & CP & Bias & ESE & ASE & CP & Bias & ESE & ASE & CP\\
+\midrule
+$\beta_0$ & 0.001 & 0.135 & 0.129 & 93.4 & $-0.002$ & 0.097 & 0.091 & 94.0 & $-0.002$ & 0.063 & 0.065 & 96.0\\
+$\beta_1$ & 0.006 & 0.120 & 0.116 & 93.6 & $-0.001$ & 0.088 & 0.082 & 92.2 & 0.002 & 0.059 & 0.058 & 95.6\\
+$\beta_2$ & $-0.018$ & 0.204 & 0.201 & 94.2 & $-0.005$ & 0.155 & 0.142 & 93.8 & $-0.001$ & 0.097 & 0.101 & 95.2\\
+\bottomrule
+\end{tabular*}
+\end{table}
 
-While episode-specific modeling allows the risk structure to adapt as
-borrowers progress through the life of a loan and can reveal shifts in
-underlying vulnerability across episodes, small samples or rare higher order
-events can lead to strata with very few individuals.  This may create
-computational challenges for the PWP model because the risk sets become small
-and episode-specific estimates lose stability \citep{shi2025new}.
-This issue does not arise in our setting, however.  To see this, observe that
-for an auto loan delinquency, repeated delinquency leads to interventions,
-such as loan default.  Typically, this restricts each borrower to at most
-$M_i = 3$ delinquency episodes and reduces the possibility that higher order
-events are unevenly distributed across subjects.
-
-
-On the other hand,
-this same restriction also suggests that default is informative about
-delinquency.  That is, it may create a type of informative censoring, as
-borrowers with higher underlying vulnerability tend to exit the process
-earlier.  We will account for this informative censoring (not captured by
-observed covariates) by extending the PWP gap-time model.  That is, we will
-introduce a subject-level frailty variable.
-Specifically, for subject $i$ and episode $k$, we write the event-rate as
-$\lambda_{ik}(t) = \gamma_i \lambda_k(t), $
-where $\lambda_k(t)$ is the baseline episode-specific event-rate and
-$\gamma_i$ is a positive frailty term capturing unobserved subject-level vulnerability.  For identifiability, we assume $\mathrm{E}(\gamma_i) = 1$
-and $\mathrm{Var}(\gamma_i) = \theta$  for some finite $\theta$.
-The likelihood contribution for subject $i$, integrating out $\gamma_i$, is
-\begin{equation}
-  \int_0^\infty 
-\left\{\prod_{k=1}^{M_i} \left[
-  \prod_{s=1}^{X_{ik}-1}\{1-\gamma\,\lambda_k(s)\}
-  \cdot \gamma\,\lambda_k(X_{ik})  \right] \cdot
-\prod_{s=1}^{C_i - T_{i,M_i}} \{1 - \gamma\,\lambda_{M_i+1}(s)\} \right\}
-f_{\Gamma}(\gamma \mid \theta) \,\mathrm{d}\gamma,
-\label{eq:re-like}
-\end{equation}
-where $f_{\Gamma}(\gamma \mid \theta)$ is the gamma density function with mean
-one and variance $\theta$.  The above likelihood does not simplify to a closed
-form under this discrete-time specification, so direct maximization is not
-feasible.  An EM algorithm can be used to estimate $\theta$ together
-with the episode-specific rates. 
-
-
-We will also consider an alternative approach that
-approximates the marginal likelihood using a generalized linear mixed model
-(GLMM) formulation.  Under this approach, \eqref{eq:re-like} can be
-equivalently specified as a proportional hazard rate model in
-the discrete-time setting \citep[e.g.,][]{allison1982discrete}, where
-\begin{equation*}
-  \lambda_{ik}(t) = 1 - \exp\left[ -\exp\left\{ \alpha_k(t) + \bm{x}_i\bm\beta + \log(\gamma_i) \right\} \right],
-\end{equation*}
-with $\alpha_k(t)$ as the episode-specific rate function across time $t$
-and $\bm\beta$ as the regression coefficient vector for $\bm{x}$.
-This specification connects naturally to a generalized linear model with a
-complementary log–log link.  Under this representation, each time point at
-which the subject remains at risk contributes a Bernoulli outcome.  The result
-is a GLMM with a subject-level random effect.
-Model adequacy, including assessment of the proportional hazards assumption,
-the functional form of covariate and time effects, the frailty distribution,
-and overall calibration of predicted event probabilities, can be evaluated
-using standard GLMM goodness-of-fit tools, such as residual diagnostics and
-comparisons of nested models.
-This GLMM formulation can be fit using readily available methods and software.
-For example, the \texttt{lme4} R package \citep{R:lme4} provides a
-convenient implementation by allowing a subject-level random intercept
-to represent the frailty.  These are promising formulations that suggest
-ready development into software packages, such as those proposed
-in Section~\ref{subsec:R-soft}.
+In Table~\ref{tab:aim2c-sim},
+the estimation $\widehat{\bm\beta}$ yeilds small biases
+and the sandwich ASEs are close to the ESEs.
+Coverage for $\beta_1$ and $\beta_2$ stays close to the nominal level,
+which gives preliminary support for the sandwich approximation.
+The root mean squared error (RMSE) of the estimated monthly weights,
+computed from the squared errors $(\widehat a_t-a_t)^2$ across the $\omega$ months and the 500 cohorts,
+approximately halves when $n$ quadruples,
+which is consistent with root-$n$ convergence.
+We will repeat both studies under LTRC,
+with windows that start after month~0 or end before month~$\omega$.
 
 
 \subsection{Objective 3: Financial Econometrics}
