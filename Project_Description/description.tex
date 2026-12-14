@@ -622,190 +622,7 @@ still accurately recover $X$ and draw statistical inference. We
 begin by considering the critical yet likely overlooked assumption that $X$
 and $Y$ are independent.
 
-\subsection{Objective 1: Testing Critical Assumptions}
-\label{subsec:quasi-indep}
-
-
-A central assumption underpinning the estimation procedures of all previous
-results \citep[e.g.,][]{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024,
-lautier_AOAS} and the proposed work in Sections~\ref{sec:estimation} and
-\ref{sec:econometric} is that the lifetime and left-truncation random variable
-are independent.
-This assumption is essential not only for identifying the joint distribution
-\eqref{eq:h-star-base} but also for ensuring consistent estimation and valid
-inference.
-When the assumption is violated, inference will be biased,
-which in turn distorts pricing and policy conclusions.
-In the presence of left-truncation, a related but weaker assumption
-is {\it quasi-independence}, which requires independence between the lifetime
-and left-truncation time conditional on the subject being observed
-(that is, conditional on the lifetime exceeding the truncation time).
-In practice, even this weaker form of independence may not hold.
-For example, auto sales are often influenced by seasonal factors
-\citep{ramey_2006}, which may create a connection between auto prepayments
-(lifetimes) and new auto purchases (from which the left-truncation time is
-derived \citep{lautier_ES}).  Existing tests for quasi-independence
-\citep[e.g.,][]{tsai_1987, martin2005testing, chiou2018permutation} were
-developed for continuous-time, truncated data and therefore
-do not apply to the discrete time setting of auto ABS data studied in this
-proposal.
-
-
-Existing tests for quasi-independence such as the permutation procedures
-of \citet{tsai_1987} and \citet{chiou2018permutation} rely on being able to
-order event and truncation times so that permutations of the ranks generate
-a valid null distribution. In the discrete setting of auto ABS data, many
-loans share identical event and left-truncation times, however.  Hence,
-permuting labels often leaves the rank structure essentially unchanged,
-which causes the permutation
-distribution to degenerate and invalidates the testing procedure.
-Beyond this, different tests based on conditional Kendall's tau
-\citep{martin2005testing} are also rank-based and similarly depend on
-distinct and orderable event and truncation times.
-While numerical adjustments for conditional Kendall's tau based tests can
-be applied \citep{amerise2015correction}, the heavy ties in our auto ABS data
-may still lead to unstable test statistics and variance estimators.
-Finally, transformation model based approaches
-\citep{chiou2019transformation, qian2022transformation}
-assume a normal working model for the transformed failure time so that
-testing quasi-independence reduces to testing zero correlation.
-This normality-based equivalence does not hold for the discrete,
-non-normal loan lifetimes observed in auto ABS data \citep{lautier_ES}.
-This known gap in the literature underscores the need for a
-discrete time, {\it quasi-independence} test tailored to the structure of
-auto ABS loan data.
-
-
-To fill this methodological gap, we propose two complementary hypothesis tests tailored to discrete time. The first is a likelihood ratio test (LRT) that
-compares a fully unrestricted joint distribution for the lifetime and
-left-truncation random variables with the quasi-independent model implied by the
-conditional joint mass function $h_\ast(u, v)$ in~\eqref{eq:h-star-base}.
-Let $N_{uv} = \sum_{i = 1}^n\mathrm{I}(X_i = u, Y_i = v)$ be the observed
-counts of pairs $(X_i, Y_i)$ over the observable region $\{(u, v): Y \le X\}$.
-(For ease of exposition, assume only left-truncation is present.)
-Under quasi-independence, the restricted likelihood is
-\begin{equation*}
-  \mathcal{L}_1(f, g) = % \prod_{v \le u} \{h_\ast(u, v)\}^{N_{uv}} =
-  \prod_{v \le u} \left(\frac{f_ug_v}{\alpha}\right)^{N_{uv}}, 
-\end{equation*}
-where the marginal probability mass functions, $f_u$ and $g_v$,
-can be consistently estimated using the method of \citet{lautier_ES}.
-We term $\mathcal{L}_1$ a restricted likelihood because, under
-quasi-independence, the joint probabilities are factorized into the product of
-marginals and yields a constrained version of the multinomial model. 
-In the unrestricted model, we no longer impose the quasi-independence
-factorization and instead treat $p_{uv} = h_\ast(u, v)$ as free parameters on
-the observable region, subject to $\sum_{v \le u} p_{uv} = 1$.
-The corresponding unrestricted likelihood is then
-\begin{equation*}
-  \mathcal{L}_2(p) = \prod_{v \le u} p_{uv}^{N_{uv}}.
-\end{equation*}
-We conjecture that, under quasi-independence, the likelihood ratio statistic
-\begin{equation*}
-  2\log\frac{\mathcal{L}_2(\widehat p)}{\mathcal{L}_1(\widehat f, \widehat g)} \longrightarrow_{d} \chi^2_{\nu},
-\end{equation*}
-where the degrees of freedom $\nu$ corresponds to the number of independence constraints, $\widehat p_{uv} = N_{uv} / n$ is the natural estimator for
-$p_{uv}$, and $(\widehat f_u, \widehat g_v)$ are the MLEs of $(f_u, g_v)$ via \cite{lautier_ES}.  This likelihood ratio
-therefore serves as a test statistic for
-quasi-independence, and we expect its value to be large when $h_{\ast}$ departs substantially from the quasi-independence structure.
-
-
-As a second approach, we develop a modified chi-square test that parallels
-classical contingency table methods but is adapted to the left-truncated
-support and discreteness of the event-time grid.
-Under quasi-independence, we can construct expected counts for the number of
-observations with $(X_i, Y_i) = (u, v)$ as $E_{uv} = n\widehat h^\ast(u, v)$,
-where $\widehat h^\ast(u, v)$ is the consistent estimator from
-\citet{lautier_ES}.
-We then define the Pearson-type statistic
-$Q = \sum_{v \le u} \frac{(N_{uv} - E_{uv})^2}{E_{uv}}$
-and conjecture that $Q \longrightarrow_{d} \chi^2_{\nu^\prime}$
-for a suitable degrees of freedom, $\nu^\prime$.
-This statistic serves as a test for quasi-independence and we expect its
-value to be large when the quasi-independent assumption is violated.
-
-
-The proposed chi-square test complements the LRT.
-In particular, it relies only on the factorization implied by quasi-independence
-and not on the full parametric lifetime model.
-We therefore expect it to maintain more stable Type I error
-when the working lifetime model is mildly misspecified.
-Moreover, the chi-square approach decomposes into cellwise residuals that
-indicate which combinations of left-truncation time and lifetime contribute
-the most to a rejection of the null hypothesis.
-The chi-square formulation also links the proposed test to the familiar
-Pearson test for independence in contingency tables, which aids interpretation
-and implementation benefits.  When the sample size is large, however, as is
-often the case in auto ABS data, the LRT often achieves higher power.
-Together, these two tests provide rigorous, computationally efficient tools
-for evaluating quasi-independence in discrete-time, left-truncated survival
-settings for a single event time.
-
-%\begin{wrapfigure}{c}{0.6\textwidth}
-%\includegraphics[width=0.9\linewidth]{abslife-fig-small}
-%\caption{
-%{\small
-%{\bf \texttt{abslife}}.
-%Replicates \citet{lautier_JRSSA}.
-%}
-%}
-%\label{fig:abs-life-example}
-%\end{wrapfigure}
-
-The same framework can be generalized to accommodate competing risks by
-allowing the lifetime distribution to include multiple cause-specific components.
-In discrete-time competing risks, each observed event time is paired with a
-cause indicator, and the joint distribution of the left-truncation time, event
-time, and event type remains finite and fully parameterizable.
-Specifically, extending the LRT involves replacing the single-event
-joint probability table with a set of cause-specific probability mass functions
-and evaluating whether the joint distribution factors into the product of the
-left-truncation distribution and the cause-specific lifetime distributions.
-Similarly, the chi-square–type test statistic can be generalized by
-constructing expected cell counts for each cause using the quasi-independent
-marginals and then comparing them to the observed left-truncated frequency
-table indexed by both time and cause.  This generalization also falls under
-this objective.
-
-\subsubsection*{Preliminary Results (Objective 1)}
-
-We conduct a preliminary simulation study to compare the proposed LRT and
-modified chi-square tests of quasi-independence. Pairs $(X, Y)$ were generated
-from a normal copula model for discrete margins, with the dependence level
-determined by Kendall's tau \citep{barbiero2017r}.
-In this study, $Y$ followed a discrete uniform distribution on $\{0,\dots,5\}$
-and $X$ followed a discrete uniform distribution on $\{0,\dots,15\}$.
-To create a censoring scenario, we additionally imposed a right-censoring time
-$C = Y + 5$ and observed $\tilde X = \min(X, C)$ with the associated censoring indicator.
-To mimic left-truncated survival data, we retained only outcomes with $X \ge Y$
-and adjusted the simulation to preserve post-truncation sample sizes of
-$n = 400$, $800$, and $1{,}600$.
-Empirical rejection probabilities were estimated from 5{,}000 replications for
-each combination of sample size and dependence level, and are summarized in
-Figure~\ref{fig:tests}. Across a range of values of Kendall's tau from
-independence to moderate positive dependence, both test statistics maintained
-empirical Type I error close to the nominal level under quasi-independence and
-exhibited increasing power as the dependence between $X$ and $Y$ strengthened.
-The LRT generally achieved higher power, while the chi-square
-test showed slightly better control of Type I error in smaller samples. These
-results are consistent with the broader simulation evidence reported in
-\cite{lautier-WP6}, and they may be used to validate the critical assumption
-of independence between $X$ and $Y$ that underpins the objectives of this
-project.
-
-\begin{figure}[htb]
-    \includegraphics[width=\textwidth]{tests}
-\caption{
-{\small
-{\bf Empirical Power, Simulation Studies}.
-Empirical power of the likelihood ratio and modified chi-square tests for
-quasi-independence across sample sizes and dependence levels ($\rho$).}
-}
-\label{fig:tests}
-\vspace{-2mm}
-\end{figure}
-
-\subsection{Objective 2: New Estimation Methods}
+\subsection{Objective 1: New Estimation Methods}
 \label{sec:estimation}
 
 The next major objective relates to fundamental properties of estimating the
@@ -813,8 +630,58 @@ lifetime distribution, $X$, from more complex forms of $h_{\ast}$
 in \eqref{eq:h-star-base} not yet derived in the existing literature.
 
 
-\subsubsection{Regression Analysis Under Right-Censoring (Task 2a)}
-\label{subsec:regress-cens}
+\subsubsection{Regression Analysis Under Competing Risks (Task 1a)}
+\label{subsec:regress-comp-risk}
+
+
+In the modeling of discrete lifetime data, it is desirable to account for
+regression coefficients.  A major milestone for such data also subject to
+left-truncation is \citet{lautier-WP7}, which has produced a parameter
+estimation algorithm that utilizes a block-coordinate descent approach to
+iterate between the left-truncation and lifetime parameters.  Notably, this
+approach locates zeros of an {\it estimating equation}, which simultaneously
+allows for large-sample inference.  Finally, \citet{lautier-WP7} conclude
+by performing a thorough applied study of borrower prepayment behavior.  In
+many situations, it desirable to allow multiple possible lifetime termination
+causes, such as accounting for both prepayments and defaults in loan lifetime
+data or multiple forms of mortality in medical studies.
+
+
+In Task 1a, therefore, we will generalize \citet{lautier-WP7} to allow for
+two competing events.  To do so, define $Y_i$ as the observed left-truncation
+time, $T_i = \min(X_i, C_i)$, where $X_i$ is the observed lifetime and
+$C_i$ is the right-censoring time, $D_i = \mathbf{1}(X_i \leq C_i)$ as the
+usual complete lifetime indicator, and $R_i$ as the conditional cause random
+variable given $D_i = 1$.  Then, if we define $\bm{z}_i$ as a set of regression
+coefficients, the observed sample takes the form
+$\mathcal{S}_n = \{(Y_i, T_i, D_i, R_i; \bm{z}_i \}_{1 \leq i \leq n}$.  Hence,
+if we define the sets $\mathcal{D} = \{ S_n : D_i = 0 \}$ and
+$\mathcal{R}_j = \{ \mathcal{S}_n : D_i = 1, R_i = j \}$, $j = 1, 2$, then
+$\mathcal{D} \cap \mathcal{R}_1 \cap \mathcal{R}_2 = \emptyset$.  Further,
+the likelihood may be written as
+\begin{equation*}
+	\mathcal{L} \left( \mathcal{S}_n \mid \bm{\Theta} \right)
+	=
+	\prod_{ \mathcal{D} }
+	\bar{h}(T_i, Y_i; \bm{z}_i, \bm{\Theta})
+	\prod_{ \mathcal{R}_1 }
+	h_1(T_i, Y_i; \bm{z}_i, \bm{\Theta})
+	\prod_{ \mathcal{R}_2 }
+	h_2(T_i, Y_i; \bm{z}_i, \bm{\Theta}),
+\end{equation*}
+where
+$\bm{\Theta} = \big( \bm{\beta}_1, \bm{\beta}_2, \bm{\beta}_{\pi},
+\bm{g} \big)^{\top}$ is the vector of parameters to be estimated,
+$h_1(u,v ; \cdot) = \pi(\bm{z}_i, \bm{\beta}_{\pi})
+f_1(u; \bm{z}_i, \bm{\beta}_1) g_v / \alpha(\bm{z}_i; \bm{\Theta})$,
+ 
+
+
+
+
+
+
+\jpl{The below may be useful to introduce censoring, keep for now.}
 
 In the modeling of consumer loan lifetimes, it is desirable to include a set of
 economic variables in the form of regression coefficients.  At present, this
@@ -929,7 +796,7 @@ is vital for the proposed econometric study in Section~\ref{subsec:prepay}.
 In Table~\ref{tab:sim-study-results}, we can see that our conjecture yields
 promising preliminary results.
 
-\subsubsection*{Preliminary Results (Task 2a)}
+\subsubsection*{Preliminary Results (Task 1a)}
 
 
 We present a preliminary simulation study under the
@@ -984,7 +851,7 @@ derive the updated algorithm steps for \eqref{eq:like-regress-cens}.
       \vspace{-2mm}
 \end{table}
 
-\subsubsection{MLE: Competing Risks under Right-Censoring (Task 2b)}
+\subsubsection{MLE: Competing Risks under Right-Censoring (Task 1b)}
 \label{subsec:mle-comp-risk}
 
 
@@ -1053,7 +920,7 @@ $\sum_{u} \sum_{i} f_u^{i} = \sum_{v} g_v = 1$.  This would generalize
 \cite{lautier_2024} to account for random right-censoring, which would
 significantly expand potential applications to ABS data.
 
-\subsubsection*{Preliminary Results (Task 2b)}
+\subsubsection*{Preliminary Results (Task 1b)}
 
 
 Our proof strategy is to combine two related results.  First, under the
@@ -1102,7 +969,7 @@ statistical literature and improve estimation, hypothesis testing, and
 inference methods for lifetime ABS data subject to competing risks.
 
 
-\subsubsection{Recurrent Events (Task 2c)}
+\subsubsection{Recurrent Events (Task 1c)}
 \label{subsec:rep-event}
 
 To this point, all related work in this ABS setting
@@ -1438,7 +1305,7 @@ which include the uncertainty in $\widehat A_i$.
 Under acceleration,
 $q_{it}$ replaces $a_t$ and the window fraction becomes $\{M_i(C_i)-M_i(Y_i-1)\}/M_i(\omega)$ in both equations.
 
-\subsubsection*{Preliminary Results (Task 2c)}
+\subsubsection*{Preliminary Results (Task 1c)}
 
 \noindent\textbf{Gap-time study}\enspace
 We simulated 500 cohorts at each $n=200,400,800$,
@@ -1527,9 +1394,297 @@ which is consistent with root-$n$ convergence.
 We will repeat both studies under LTRC,
 with windows that start after month~0 or end before month~$\omega$.
 
+\subsubsection{Density Probability Inflation (Task 1d)}
+\label{subsec:dens-inflate}
+
+Research has begun to use this ABS data to create cash flow models for ABS
+investors \citep{lautier_IME}.  The most recent proposed modeling approach
+of \cite{lautier_AOAS} offers a traditional parametric lifetime distribution
+model for consumer loan lifetimes.  A noted open problem in
+\cite{lautier_AOAS}, however, is the inflated probability
+density right at scheduled amortization. To elaborate, consider a sample of
+$n = 1{,}553$, 37-month consumer auto ABS loans from \cite{aart_2017}.  We
+use the methods of \cite{lautier_ES} to estimate the lifetime distribution of
+prepayments.  A visual of this distribution may be found in the blue bars of
+Figure~\ref{fig:DPI}.  It is immediate that the estimated
+probability density for month 39 is significantly inflated.
+
+\begin{wrapfigure}{r}{0.4\textwidth} 
+  \centering
+  \includegraphics[width = .9\textwidth, height = 3.5cm, trim = 0.23cm 0.2cm 0.2cm 0.2cm, clip]{inflated-density-small} 
+  \caption{Density Probability Inflation}
+  \vspace{-2mm}
+  \label{fig:DPI}
+\end{wrapfigure}
+Because of this inflation, it will be difficult to find a parametric distribution suitable to
+model this lifetime distribution.  To illustrate, we use \cite{lautier_AOAS}
+to fit a binomial distribution.  As expected, the fitted binomial distribution
+is forced to straddle between the consistent early probabilities in months
+five through 35 and the large probability mass on month 39.  This fitted
+distribution is plotted as the black line in Figure~\ref{fig:DPI}.
+Certainly, the binomial distribution would be unsuitable for this data.
+Critically, this means that financial risk managers may inaccurately assess
+consumer loan lifetimes, thereby generating biased or misleading risk
+estimates.  In this task, therefore, we propose a more flexible parametric
+distribution approach capable of fitting this inflated density.  Once
+complete, it will provide a more accurate risk assessment of ABS cash flows
+for lenders, regulators, researchers, and investors.
+
+
+
+%\begin{figure}[tbh]
+%\includegraphics[width=\textwidth]{inflated-density}
+%\caption{
+%{\small
+%{\bf Caption Title}.
+%Caption text.
+%}
+%}
+%\label{fig:inflated-density}
+%\end{figure}
+
+\subsubsection*{Preliminary Results (Task 1d)}
+
+
+We propose to generalize the zero-modified methods commonly applied to
+discrete distributions
+\cite[e.g.,][pg.\ 479]{klugman_2012} but suitably modified to adjust
+the probability point mass at scheduled amortization rather than at zero.
+In other words, if $u^{\prime}$ is the month with an inflated probability point
+mass, then we can write a two-parameter mixture distribution for the loan
+lifetime distribution, $X$, as follows
+\begin{equation*}
+	f^{\prime}(u \mid p_{u^{\prime}}, p) =
+	\begin{cases}
+	(1 - p_{u^{\prime}})f(u \mid p) + p_{u^{\prime}} & u = u^{\prime}\\
+	(1 - p_{u^{\prime}})f(u \mid p) & u \neq u^{\prime}.
+	\end{cases}
+\end{equation*}
+Hence, starting from \cite{lautier_AOAS}, we may then write
+\begin{equation}
+	h_*(u, v \mid p_{u^{\prime}}, p) =
+	\Pr(X = u, Y = v \mid Y \leq X \mid p_{u^{\prime}}, p )
+	= \frac{ f^{\prime}(u \mid p_{u^{\prime}}, p) g_v }{ \alpha^{\prime} },
+	\label{eq:h-star-inflate}
+\end{equation}
+where $\alpha^{\prime}$ is adjusted accordingly.  From
+\eqref{eq:h-star-inflate}, it is then possible to write the likelihood
+equation.  For example, under the case of left-truncation only, we have
+\begin{equation*}
+    \mathcal{L}(\bm{g}, p, p_{u^{\prime}}) =
+    \prod_{v= \Delta + 1}^{\Delta + m} \prod_{u = v}^{\omega}
+    \bigg[
+    \frac{ f^{\prime}(u \mid p_{u^{\prime}}, p) g_v}{ \alpha^{\prime} }
+    \bigg]^{
+    \textstyle
+    \sum_{i=1}^{n} \mathbf{1}_{(X_i, Y_i) = (u,v)}}.
+    \label{eq:likelihood}
+\end{equation*}
+This is a form of a mixing distribution, of which a common approach to
+optimize similar likelihoods is the EM-algorithm \citep{pawitan_2001}.
+The research team has a deep expertise in statistical computing, and the
+the M-step can utilize \cite{lautier_AOAS} and, subsequently, the proposed
+estimation results in Section~\ref{sec:estimation}. Similarly, we conjecture
+the above can be generalized to accommodate right-censoring, especially
+after the statistical methods we propose in Section~\ref{sec:estimation} are
+derived.
+
+\subsection{Objective 2: Testing Critical Assumptions}
+\label{subsec:quasi-indep}
+
+\jpl{Rename this {\it Quasi-independence} or {\it Robustness}?
+Don't use the word ``critical''.}
+
+\subsubsection{Quasi-Independence Testing (Task 2a)}
+
+A central assumption underpinning the estimation procedures of all previous
+results \citep[e.g.,][]{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024,
+lautier_AOAS} and the proposed work in Sections~\ref{sec:estimation} and
+\ref{sec:econometric} is that the lifetime and left-truncation random variable
+are independent.
+This assumption is essential not only for identifying the joint distribution
+\eqref{eq:h-star-base} but also for ensuring consistent estimation and valid
+inference.
+When the assumption is violated, inference will be biased,
+which in turn distorts pricing and policy conclusions.
+In the presence of left-truncation, a related but weaker assumption
+is {\it quasi-independence}, which requires independence between the lifetime
+and left-truncation time conditional on the subject being observed
+(that is, conditional on the lifetime exceeding the truncation time).
+In practice, even this weaker form of independence may not hold.
+For example, auto sales are often influenced by seasonal factors
+\citep{ramey_2006}, which may create a connection between auto prepayments
+(lifetimes) and new auto purchases (from which the left-truncation time is
+derived \citep{lautier_ES}).  Existing tests for quasi-independence
+\citep[e.g.,][]{tsai_1987, martin2005testing, chiou2018permutation} were
+developed for continuous-time, truncated data and therefore
+do not apply to the discrete time setting of auto ABS data studied in this
+proposal.
+
+
+Existing tests for quasi-independence such as the permutation procedures
+of \citet{tsai_1987} and \citet{chiou2018permutation} rely on being able to
+order event and truncation times so that permutations of the ranks generate
+a valid null distribution. In the discrete setting of auto ABS data, many
+loans share identical event and left-truncation times, however.  Hence,
+permuting labels often leaves the rank structure essentially unchanged,
+which causes the permutation
+distribution to degenerate and invalidates the testing procedure.
+Beyond this, different tests based on conditional Kendall's tau
+\citep{martin2005testing} are also rank-based and similarly depend on
+distinct and orderable event and truncation times.
+While numerical adjustments for conditional Kendall's tau based tests can
+be applied \citep{amerise2015correction}, the heavy ties in our auto ABS data
+may still lead to unstable test statistics and variance estimators.
+Finally, transformation model based approaches
+\citep{chiou2019transformation, qian2022transformation}
+assume a normal working model for the transformed failure time so that
+testing quasi-independence reduces to testing zero correlation.
+This normality-based equivalence does not hold for the discrete,
+non-normal loan lifetimes observed in auto ABS data \citep{lautier_ES}.
+This known gap in the literature underscores the need for a
+discrete time, {\it quasi-independence} test tailored to the structure of
+auto ABS loan data.
+
+
+To fill this methodological gap, we propose two complementary hypothesis tests tailored to discrete time. The first is a likelihood ratio test (LRT) that
+compares a fully unrestricted joint distribution for the lifetime and
+left-truncation random variables with the quasi-independent model implied by the
+conditional joint mass function $h_\ast(u, v)$ in~\eqref{eq:h-star-base}.
+Let $N_{uv} = \sum_{i = 1}^n\mathrm{I}(X_i = u, Y_i = v)$ be the observed
+counts of pairs $(X_i, Y_i)$ over the observable region $\{(u, v): Y \le X\}$.
+(For ease of exposition, assume only left-truncation is present.)
+Under quasi-independence, the restricted likelihood is
+\begin{equation*}
+  \mathcal{L}_1(f, g) = % \prod_{v \le u} \{h_\ast(u, v)\}^{N_{uv}} =
+  \prod_{v \le u} \left(\frac{f_ug_v}{\alpha}\right)^{N_{uv}}, 
+\end{equation*}
+where the marginal probability mass functions, $f_u$ and $g_v$,
+can be consistently estimated using the method of \citet{lautier_ES}.
+We term $\mathcal{L}_1$ a restricted likelihood because, under
+quasi-independence, the joint probabilities are factorized into the product of
+marginals and yields a constrained version of the multinomial model. 
+In the unrestricted model, we no longer impose the quasi-independence
+factorization and instead treat $p_{uv} = h_\ast(u, v)$ as free parameters on
+the observable region, subject to $\sum_{v \le u} p_{uv} = 1$.
+The corresponding unrestricted likelihood is then
+\begin{equation*}
+  \mathcal{L}_2(p) = \prod_{v \le u} p_{uv}^{N_{uv}}.
+\end{equation*}
+We conjecture that, under quasi-independence, the likelihood ratio statistic
+\begin{equation*}
+  2\log\frac{\mathcal{L}_2(\widehat p)}{\mathcal{L}_1(\widehat f, \widehat g)} \longrightarrow_{d} \chi^2_{\nu},
+\end{equation*}
+where the degrees of freedom $\nu$ corresponds to the number of independence constraints, $\widehat p_{uv} = N_{uv} / n$ is the natural estimator for
+$p_{uv}$, and $(\widehat f_u, \widehat g_v)$ are the MLEs of $(f_u, g_v)$ via \cite{lautier_ES}.  This likelihood ratio
+therefore serves as a test statistic for
+quasi-independence, and we expect its value to be large when $h_{\ast}$ departs substantially from the quasi-independence structure.
+
+
+As a second approach, we develop a modified chi-square test that parallels
+classical contingency table methods but is adapted to the left-truncated
+support and discreteness of the event-time grid.
+Under quasi-independence, we can construct expected counts for the number of
+observations with $(X_i, Y_i) = (u, v)$ as $E_{uv} = n\widehat h^\ast(u, v)$,
+where $\widehat h^\ast(u, v)$ is the consistent estimator from
+\citet{lautier_ES}.
+We then define the Pearson-type statistic
+$Q = \sum_{v \le u} \frac{(N_{uv} - E_{uv})^2}{E_{uv}}$
+and conjecture that $Q \longrightarrow_{d} \chi^2_{\nu^\prime}$
+for a suitable degrees of freedom, $\nu^\prime$.
+This statistic serves as a test for quasi-independence and we expect its
+value to be large when the quasi-independent assumption is violated.
+
+
+The proposed chi-square test complements the LRT.
+In particular, it relies only on the factorization implied by quasi-independence
+and not on the full parametric lifetime model.
+We therefore expect it to maintain more stable Type I error
+when the working lifetime model is mildly misspecified.
+Moreover, the chi-square approach decomposes into cellwise residuals that
+indicate which combinations of left-truncation time and lifetime contribute
+the most to a rejection of the null hypothesis.
+The chi-square formulation also links the proposed test to the familiar
+Pearson test for independence in contingency tables, which aids interpretation
+and implementation benefits.  When the sample size is large, however, as is
+often the case in auto ABS data, the LRT often achieves higher power.
+Together, these two tests provide rigorous, computationally efficient tools
+for evaluating quasi-independence in discrete-time, left-truncated survival
+settings for a single event time.
+
+%\begin{wrapfigure}{c}{0.6\textwidth}
+%\includegraphics[width=0.9\linewidth]{abslife-fig-small}
+%\caption{
+%{\small
+%{\bf \texttt{abslife}}.
+%Replicates \citet{lautier_JRSSA}.
+%}
+%}
+%\label{fig:abs-life-example}
+%\end{wrapfigure}
+
+The same framework can be generalized to accommodate competing risks by
+allowing the lifetime distribution to include multiple cause-specific components.
+In discrete-time competing risks, each observed event time is paired with a
+cause indicator, and the joint distribution of the left-truncation time, event
+time, and event type remains finite and fully parameterizable.
+Specifically, extending the LRT involves replacing the single-event
+joint probability table with a set of cause-specific probability mass functions
+and evaluating whether the joint distribution factors into the product of the
+left-truncation distribution and the cause-specific lifetime distributions.
+Similarly, the chi-square–type test statistic can be generalized by
+constructing expected cell counts for each cause using the quasi-independent
+marginals and then comparing them to the observed left-truncated frequency
+table indexed by both time and cause.  This generalization also falls under
+this objective.
+
+\subsubsection*{Preliminary Results (Task 2a)}
+
+We conduct a preliminary simulation study to compare the proposed LRT and
+modified chi-square tests of quasi-independence. Pairs $(X, Y)$ were generated
+from a normal copula model for discrete margins, with the dependence level
+determined by Kendall's tau \citep{barbiero2017r}.
+In this study, $Y$ followed a discrete uniform distribution on $\{0,\dots,5\}$
+and $X$ followed a discrete uniform distribution on $\{0,\dots,15\}$.
+To create a censoring scenario, we additionally imposed a right-censoring time
+$C = Y + 5$ and observed $\tilde X = \min(X, C)$ with the associated censoring indicator.
+To mimic left-truncated survival data, we retained only outcomes with $X \ge Y$
+and adjusted the simulation to preserve post-truncation sample sizes of
+$n = 400$, $800$, and $1{,}600$.
+Empirical rejection probabilities were estimated from 5{,}000 replications for
+each combination of sample size and dependence level, and are summarized in
+Figure~\ref{fig:tests}. Across a range of values of Kendall's tau from
+independence to moderate positive dependence, both test statistics maintained
+empirical Type I error close to the nominal level under quasi-independence and
+exhibited increasing power as the dependence between $X$ and $Y$ strengthened.
+The LRT generally achieved higher power, while the chi-square
+test showed slightly better control of Type I error in smaller samples. These
+results are consistent with the broader simulation evidence reported in
+\cite{lautier-WP6}, and they may be used to validate the critical assumption
+of independence between $X$ and $Y$ that underpins the objectives of this
+project.
+
+\begin{figure}[htb]
+    \includegraphics[width=\textwidth]{tests}
+\caption{
+{\small
+{\bf Empirical Power, Simulation Studies}.
+Empirical power of the likelihood ratio and modified chi-square tests for
+quasi-independence across sample sizes and dependence levels ($\rho$).}
+}
+\label{fig:tests}
+\vspace{-2mm}
+\end{figure}
+
+\subsubsection{Correlated Lifetimes (Task 2b)}
+
+\jpl{Introduce project with Yael.}
+
 
 \subsection{Objective 3: Financial Econometrics}
 \label{sec:econometric}
+
+[To become a general {\it applied} section]
 
 A major benefit of the statistical methods proposed in
 Section~\ref{sec:estimation} is that they allow for a more precise measurement
@@ -1716,270 +1871,7 @@ evidence that the proposed three-year project is a cohesive, long-term plan
 from which the new statistical methods will then enhance economic insights.
 
 
-\subsubsection{Density Probability Inflation (Task 3b)}
-\label{subsec:dens-inflate}
 
-Research has begun to use this ABS data to create cash flow models for ABS
-investors \citep{lautier_IME}.  The most recent proposed modeling approach
-of \cite{lautier_AOAS} offers a traditional parametric lifetime distribution
-model for consumer loan lifetimes.  A noted open problem in
-\cite{lautier_AOAS}, however, is the inflated probability
-density right at scheduled amortization. To elaborate, consider a sample of
-$n = 1{,}553$, 37-month consumer auto ABS loans from \cite{aart_2017}.  We
-use the methods of \cite{lautier_ES} to estimate the lifetime distribution of
-prepayments.  A visual of this distribution may be found in the blue bars of
-Figure~\ref{fig:DPI}.  It is immediate that the estimated
-probability density for month 39 is significantly inflated.
-
-\begin{wrapfigure}{r}{0.4\textwidth} 
-  \centering
-  \includegraphics[width = .9\textwidth, height = 3.5cm, trim = 0.23cm 0.2cm 0.2cm 0.2cm, clip]{inflated-density-small} 
-  \caption{Density Probability Inflation}
-  \vspace{-2mm}
-  \label{fig:DPI}
-\end{wrapfigure}
-Because of this inflation, it will be difficult to find a parametric distribution suitable to
-model this lifetime distribution.  To illustrate, we use \cite{lautier_AOAS}
-to fit a binomial distribution.  As expected, the fitted binomial distribution
-is forced to straddle between the consistent early probabilities in months
-five through 35 and the large probability mass on month 39.  This fitted
-distribution is plotted as the black line in Figure~\ref{fig:DPI}.
-Certainly, the binomial distribution would be unsuitable for this data.
-Critically, this means that financial risk managers may inaccurately assess
-consumer loan lifetimes, thereby generating biased or misleading risk
-estimates.  In this task, therefore, we propose a more flexible parametric
-distribution approach capable of fitting this inflated density.  Once
-complete, it will provide a more accurate risk assessment of ABS cash flows
-for lenders, regulators, researchers, and investors.
-
-
-
-%\begin{figure}[tbh]
-%\includegraphics[width=\textwidth]{inflated-density}
-%\caption{
-%{\small
-%{\bf Caption Title}.
-%Caption text.
-%}
-%}
-%\label{fig:inflated-density}
-%\end{figure}
-
-\subsubsection*{Preliminary Results (Task 3b)}
-
-
-We propose to generalize the zero-modified methods commonly applied to
-discrete distributions
-\cite[e.g.,][pg.\ 479]{klugman_2012} but suitably modified to adjust
-the probability point mass at scheduled amortization rather than at zero.
-In other words, if $u^{\prime}$ is the month with an inflated probability point
-mass, then we can write a two-parameter mixture distribution for the loan
-lifetime distribution, $X$, as follows
-\begin{equation*}
-	f^{\prime}(u \mid p_{u^{\prime}}, p) =
-	\begin{cases}
-	(1 - p_{u^{\prime}})f(u \mid p) + p_{u^{\prime}} & u = u^{\prime}\\
-	(1 - p_{u^{\prime}})f(u \mid p) & u \neq u^{\prime}.
-	\end{cases}
-\end{equation*}
-Hence, starting from \cite{lautier_AOAS}, we may then write
-\begin{equation}
-	h_*(u, v \mid p_{u^{\prime}}, p) =
-	\Pr(X = u, Y = v \mid Y \leq X \mid p_{u^{\prime}}, p )
-	= \frac{ f^{\prime}(u \mid p_{u^{\prime}}, p) g_v }{ \alpha^{\prime} },
-	\label{eq:h-star-inflate}
-\end{equation}
-where $\alpha^{\prime}$ is adjusted accordingly.  From
-\eqref{eq:h-star-inflate}, it is then possible to write the likelihood
-equation.  For example, under the case of left-truncation only, we have
-\begin{equation*}
-    \mathcal{L}(\bm{g}, p, p_{u^{\prime}}) =
-    \prod_{v= \Delta + 1}^{\Delta + m} \prod_{u = v}^{\omega}
-    \bigg[
-    \frac{ f^{\prime}(u \mid p_{u^{\prime}}, p) g_v}{ \alpha^{\prime} }
-    \bigg]^{
-    \textstyle
-    \sum_{i=1}^{n} \mathbf{1}_{(X_i, Y_i) = (u,v)}}.
-    \label{eq:likelihood}
-\end{equation*}
-This is a form of a mixing distribution, of which a common approach to
-optimize similar likelihoods is the EM-algorithm \citep{pawitan_2001}.
-The research team has a deep expertise in statistical computing, and the
-the M-step can utilize \cite{lautier_AOAS} and, subsequently, the proposed
-estimation results in Section~\ref{sec:estimation}. Similarly, we conjecture
-the above can be generalized to accommodate right-censoring, especially
-after the statistical methods we propose in Section~\ref{sec:estimation} are
-derived.
-
-%\subsubsection{Consumer Auto Leases}
-%
-%Also consider an application to auto leases?
-
-%\subsection{Independence Testing (Objective 3)}
-%\label{subsec:quasi-indep}
-%
-%
-%A central assumption underpinning the estimation procedures in
-%Sections~\ref{sec:estimation} and \ref{sec:econometric} is that the lifetime
-%and left-truncation random variable are independent.
-%This assumption is essential not only for identifying the joint distribution
-%but also for ensuring consistent estimation and valid inference.
-%In the presence of left-truncation, a related but weaker assumption is
-%{\it quasi-independence}, which requires independence between the lifetime and
-%left-truncation time conditional on the subject being observed
-%(that is, conditional on the lifetime exceeding the truncation time).
-%In practice, even this weaker form of independence may not hold.
-%For example, auto sales are often influenced by seasonal factors \citep{ramey_2006},
-%which may create a connection between auto prepayments (lifetimes) and
-%new auto purchases (from which the left-truncation time is derived \citep{lautier_ES}).
-%Existing tests for quasi-independence \citep[e.g.,][]{tsai_1987, martin2005testing,
-%chiou2018permutation} were developed for continuous-time, truncated data and
-%do not apply to the discrete time setting of auto ABS data.  This known gap in
-%the literature underscores the need for a discrete time,
-%{\it quasi-independence} test tailored to the structure of auto ABS loan data.
-%
-%% \jpl{Should we explain the term quasi-independence versus independence?}
-%
-%\begin{figure}[htb]
-%    \includegraphics[width=\textwidth]{tests}
-%\caption{
-%{\small
-%{\bf Empirical Power, Simulation Studies}.
-%Empirical power of the likelihood ratio and modified chi-square tests for
-%quasi-independence across sample sizes and dependence levels ($\rho$).}
-%}
-%\label{fig:tests}
-%\end{figure}
-%
-%To fill this methodological gap, we propose two complementary hypothesis tests tailored to discrete time. The first is a likelihood ratio test (LRT) that
-%compares a fully unrestricted joint distribution for the lifetime and
-%truncation variables with the quasi-independent model implied by the
-%conditional joint mass function $h_\ast(u, v)$ in~\eqref{eq:h-star-base}.
-%Let $N_{uv} = \sum_{i = 1}^n\mathrm{I}(X_i = u, Y_i = v)$ be the observed
-%counts of pairs $(X_i, Y_i)$ over the observable region $\{(u, v): Y \le X\}$.
-%(For ease of exposition, assume only left-truncation is present.)
-%Under quasi-independence, the restricted likelihood is
-%\begin{equation*}
-%  \mathcal{L}_1(f, g) = % \prod_{v \le u} \{h_\ast(u, v)\}^{N_{uv}} =
-%  \prod_{v \le u} \left(\frac{f_ug_v}{\alpha}\right)^{N_{uv}}, 
-%\end{equation*}
-%where the marginal probability mass functions, $f_u$ and $g_v$,
-%can be consistently estimated using the method of \cite{lautier_IME}.
-%We term $\mathcal{L}_1$ a restricted likelihood because, under
-%quasi-independence, the joint probabilities are factorized into the product of
-%marginals and yields a constrained version of the multinomial model. 
-%In the unrestricted model, we no longer impose the quasi-independence
-%factorization and instead treat $p_{uv} = h_\ast(u, v)$ as free parameters on
-%the observable region, subject to $\sum_{v \le u} p_{uv} = 1$.
-%The corresponding unrestricted likelihood is then
-%\begin{equation*}
-%  \mathcal{L}_2(p) = \prod_{v \le u} p_{uv}^{N_{uv}}.
-%\end{equation*}
-%We conjecture that, under quasi-independence, the likelihood ratio statistic
-%\begin{equation*}
-%  2\log\frac{\mathcal{L}_2(\widehat p)}{\mathcal{L}_1(\widehat f, \widehat g)} \longrightarrow_{d} \chi^2_{\nu},
-%\end{equation*}
-%where the degree of freedom $\nu$ corresponds to the number of independence constraints, $\widehat p_{uv} = N_{uv} / n$ is the natural estimator for
-%$p_{uv}$, and $(\widehat f_u, \widehat g_v)$ are the plug-in estimates of
-%$(f_u, g_v)$.  This likelihood ratio therefore serves as a test statistic for
-%quasi-independence, and we expect its value to be large when the joint
-%distribution departs substantially from the quasi-independence structure.
-%
-%
-%As a second approach, we develop a modified chi-square test that parallels
-%classical contingency table methods but is adapted to the left-truncated
-%support and discreteness of the event-time grid.
-%Under quasi-independence, we can construct expected counts for the number of
-%observations with $(X_i, Y_i) = (u, v)$ as $E_{uv} = n\widehat h^\ast(u, v)$,
-%where $\widehat h^\ast(u, v)$ is the consistent estimator from
-%\cite{lautier_IME}. We then define the Pearson-type statistic
-%$Q = \sum_{v \le u} \frac{(N_{uv} - E_{uv})^2}{E_{uv}}$
-%and conjecture that $Q \longrightarrow_{d} \chi^2_{\nu^\prime}$ for a suitable degrees of freedom, $\nu^\prime$.
-%This statistic serves as a test for quasi-independence,
-%and we expect its value to be large when the quasi-independent assumption is violated.
-%Together, these two tests provide rigorous, computationally efficient tools
-%for evaluating quasi-independence in discrete-time, left-truncated survival
-%settings involving a single event time.
-%
-%\begin{wrapfigure}{c}{0.6\textwidth}
-%\includegraphics[width=0.9\linewidth]{abslife-fig-small}
-%\caption{
-%{\small
-%{\bf \texttt{abslife}}.
-%Replicates \cite{lautier_JRSSA}.
-%}
-%}
-%\label{fig:abs-life-example}
-%\end{wrapfigure}
-%
-%The same framework can be extended to competing risks by allowing the lifetime
-%distribution to include multiple cause-specific components.
-%In discrete-time competing risks, each observed event time is paired with a
-%cause indicator, and the joint distribution of the left-truncation time, event
-%time, and event type remains finite and fully parameterizable.
-%Specifically, extending the LRT involves replacing the single-event
-%joint probability table with a set of cause-specific probability mass functions
-%and evaluating whether the joint distribution factors into the product of the
-%left-truncation distribution and the cause-specific lifetime distributions.
-%Similarly, the chi-square–type test statistic can be generalized by
-%constructing expected cell counts for each cause using the quasi-independent
-%marginals and then comparing them to the observed left-truncated frequency
-%table indexed by both time and cause.
-%% \SC{Can these cause-specific tests be combined into a valid test of quasi independence between $X$ and $Y$?}
-%
-%
-%{\bf Preliminary Results}.
-%We conducted a preliminary simulation study to compare the proposed LRT and
-%modified chi-square tests of quasi-independence. Pairs $(X, Y)$ were generated
-%from a normal copula model for discrete margins, with the dependence level
-%determined by Kendall's tau \citep{barbiero2017r}.
-%In this study, $Y$ followed a discrete uniform distribution on $\{0,\dots,5\}$
-%and $X$ followed a discrete uniform distribution on $\{0,\dots,15\}$.
-%To create a censoring scenario, we additionally imposed a right-censoring time
-%$C = Y + 5$ and observed $\tilde X = \min(X, C)$ with the associated censoring indicator.
-%To mimic left-truncated survival data, we retained only outcomes with $X \ge Y$
-%and adjusted the simulation to preserve post-truncation sample sizes of
-%$n = 400, 800$ and $1{,}600$.
-%Empirical rejection probabilities were estimated from 5{,}000 replications for
-%each combination of sample size and dependence level, and are summarized in
-%Figure~\ref{fig:tests}. Across a range of values of Kendall's tau from
-%independence to moderate positive dependence, both test statistics maintained
-%empirical Type I error close to the nominal level under quasi-independence and
-%exhibited increasing power as the dependence between $X$ and $Y$ strengthened.
-%The LRT generally achieved higher power, while the chi-square
-%test showed slightly better control of Type I error in smaller samples. These
-%results are consistent with the broader simulation evidence reported in
-%\cite{lautier-WP6}.
-
-%% \begin{figure}
-%% \centering
-%% \begin{subfigure}{0.45\textwidth}
-%% \includegraphics[width=\textwidth]{inflated-density-small}
-%% %\caption{
-%% %{\small
-%% %{\bf Density Prob.\ Inflation}.
-%% %See {\S}\ref{subsec:dens-inflate}.
-%% %}
-%% %}
-%% %\label{fig:inflated-density}
-%% \end{subfigure}
-%% \hfill
-%% \begin{subfigure}{0.45\textwidth}
-%% \includegraphics[width=\textwidth]{abslife-fig-small}
-%% %\caption{
-%% %{\small
-%% %{\bf \texttt{abslife}}.
-%% %Replicates \cite{lautier_JRSSA}.
-%% %}
-%% %}
-%% %\label{fig:abs-life-example}
-%% \end{subfigure}
-%% \caption{
-%% Left: Density Prob.\ Inflation (See {\S}\ref{subsec:dens-inflate}).
-%% Right: \texttt{abslife} successfully replicates \cite{lautier_JRSSA}.
-%% }
-%% \label{fig:inf-dens-abslife}
-%% \end{figure}
 
 
 
