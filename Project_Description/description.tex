@@ -655,12 +655,15 @@ regression coefficients.  A major milestone for such data also subject to
 left-truncation is \citet{lautier_JBES}, which has produced a parameter
 estimation algorithm that utilizes a block-coordinate descent approach to
 iterate between the left-truncation and lifetime parameters.  Notably, this
-approach locates zeros of an {\it estimating equation}, which simultaneously
-allows for large-sample inference.  Finally, \citet{lautier_JBES} conclude
-by performing a thorough applied study of borrower prepayment behavior.  In
-many situations, it desirable to allow multiple possible lifetime termination
-causes, such as accounting for both prepayments and defaults in loan lifetime
-data or multiple forms of mortality in medical studies.
+approach locates zeros of an {\it estimating equation}
+\citep[e.g.,][]{vaart_1998}, which simultaneously allows for large-sample
+inference.  Finally, \citet{lautier_JBES} conclude
+by performing a thorough applied study of borrower prepayment behavior.  A
+problem left open by \citet{lautier_JBES}, however, is accounting for
+multiple possible lifetime termination causes or {\it competing risks}.
+For consumer auto loans, this is desirable because prepayments and defaults
+have very different profitability outcomes.  Further, this flexibility would
+be valuable for medical studies with multiple event types [citations?].
 
 
 In Task 1a, therefore, we will generalize \citet{lautier_JBES} to allow for
@@ -690,15 +693,17 @@ where
 $\bm{\Theta} = \big( \bm{\beta}_1, \bm{\beta}_2, \bm{\beta}_{\pi},
 \bm{g} \big)^{\top}$ is the vector of parameters to be estimated, and
 $\bar{h}(\cdot; \bm{\Theta})$, $h_1(\cdot; \bm{\Theta})$, and
-$h_2(\cdot; \bm{\Theta})$ represent the probability of a censored, cause 1,
-and cause 2 event, respectively.  To incorporate regression coefficients,
+$h_2(\cdot; \bm{\Theta})$ represent the conditional probability of a
+censored, cause 1, and cause 2 event, respectively.
+To incorporate regression coefficients,
 we assume the cause $j$ lifetime random variable with density $f_j$, $j = 1,2$,
 follows a parametric density function with a parameter linked to a linear
 equation, $\bm{z}_i^{\top} \bm{\beta}_j$, $j = 1, 2$, via a linking function
 under the usual {\it generalized linear model} framework.  Similarly, we also
 allow the mixing probability, $\pi$, to link a linear equation,
-$\bm{z}_i^{\top} \bm{\beta}_{\pi}$.  Finally, denote $g_v = \Pr(Y = v)$, and
-use the standard quasi-independence assumption $X \perp_q Y$ to write
+$\bm{z}_i^{\top} \bm{\beta}_{\pi}$.  Finally, denote the parameter
+$g_v = \Pr(Y = v)$, and use the standard quasi-independence assumption
+$X \perp_q Y$ to write
 \begin{equation*}
 	h_1(u,v ; \cdot) =
 	\frac{
@@ -719,11 +724,16 @@ the {\it all-cause} survival function and
 $\alpha(\bm{z}_i; \bm{\Theta}) = \Pr(Y \leq X; \bm{z}_i, \bm{\Theta})$. To
 estimate the parameters in \eqref{eq:like-comp-risk}, we have devised an
 iterative, Newton-Raphson algorithm that generalizes \cite{lautier_JBES} to
-account for the additional parameter vectors.  Attractively, our algorithm
+account for the additional parameter vectors.  Specifically, we split
+$\bm{\Theta}$ into two blocks, $(\bm{\beta}, \bm{g})^{\top}$, where
+$\bm{\beta} = (\bm{\beta}_1, \bm{\beta}_2, \bm{\beta}_{\pi})^{\top}$ is then
+further split into three blocks.  We thus propose a {\it block-within-block}
+coordinate descent iterative algorithm.  Attractively, it
 locates zeros of an {\it estimating equation} \citep[e.g.,][]{vaart_1998},
-from which large sample inference via the observed Fisher information matrix.
-In Table~X, we can see that our conjecture yields promising preliminary
-results.
+from which large sample inference follows via the observed Fisher
+information matrix. In Table~\ref{tab:sim-study-results}, we can see that
+our conjecture yields promising preliminary results (both unbiasedness and
+asymptotic covariance).
 
 \subsubsection*{Preliminary Results (Task 1a)}
 
@@ -735,11 +745,11 @@ $\mathbf{Z} = (\mathbf{1}_n, \mathcal{N}_k(0, 0.1)_n)$, where $\mathcal{N}_k$
 represent $n$ draws from a normal distribution, $1 \leq k \leq 4$.  We next
 set $f_j$ to be a binomial random variable with parameter $p_{ij}$, where
 $p_{ij}$ is linked to $\bm{z}_i$ through a logit link, $j = 1, 2$, and
-$\pi_{i}$ to link to $\bm{z}_i$ through a logit link.  Finally, we set
+$\pi_{i}$ to link to $\bm{z}_i$ through a third logit link.  Finally, we set
 $n = 1{,}000$ and run 1{,}000 replicates.  The results for
 $(\bm{\beta}_1, \bm{\beta}_2, \bm{\beta}_{\pi})^{\top}$ are in
-Table~\ref{tab:sim-study-results} ($\bm{g}$ consistent but omitted to save
-space).
+Table~\ref{tab:sim-study-results} ($\bm{g}$ results similar but omitted
+for space).
 
 \begin{table}[htb]
   \vspace{-2mm}
@@ -788,14 +798,25 @@ space).
 \label{subsec:mle-comp-risk}
 
 
-Some of the strongest methodological results related to the specifics of ABS
-data are proofs that classical nonparametric MLEs of $X$ are parametric MLEs
-in this setting \citep{lautier_ES, lautier_2024}.  Once it is possible to show
-an estimator is an MLE, many desirable statistical properties follow, such as
-consistency and asymptotic normality (under suitable regularity conditions)
-\citep{vaart_1998}.  This allows for improved statistical inference, especially
-as it relates to the financial econometric applications proposed in
-Section~\ref{sec:econometric}.  In this
+Some of the notable methodological results related to this developing area
+of discrete, left-truncated data are proofs that classical nonparametric MLEs
+of $X$ are parametric MLEs in this setting \citep{lautier_ES, lautier_2024}.
+Once it is possible to show an estimator is an MLE, many desirable statistical
+properties follow, such as consistency and asymptotic normality (under suitable
+regularity conditions) \citep{vaart_1998}.  This allows for improved
+statistical inference in a variety of settings
+\citep[e.g.,][]{lautier_ES, lautier_2024, lautier-WP6}.
+
+
+A problem that remains left open is to complete this same proof for the
+classical nonparametric MLE under left-truncation, right-censoring, and
+competing risks \citep{huang_1995}.  While the asymptotic properties of
+\citet{huang_1995} were derived in \citet{lautier_JRSSA}, the parametric MLE
+proof akin to \citet{lautier_ES, lautier_2024} is not yet available.  This
+result would be valuable for settings [\jpl{stopping point}]
+
+
+  In this
 task, we endeavor to generalize \cite{lautier_2024} to also accommodate random
 right-censoring (in addition to competing risks).  This is valuable because
 when studying consumer loan lifetimes,
