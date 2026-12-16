@@ -798,32 +798,29 @@ for space).
 \label{subsec:mle-comp-risk}
 
 
-Some of the notable methodological results related to this developing area
-of discrete, left-truncated data are proofs that classical nonparametric MLEs
-of $X$ are parametric MLEs in this setting \citep{lautier_ES, lautier_2024}.
-Once it is possible to show an estimator is an MLE, many desirable statistical
-properties follow, such as consistency and asymptotic normality (under suitable
-regularity conditions) \citep{vaart_1998}.  This allows for improved
-statistical inference in a variety of settings
-\citep[e.g.,][]{lautier_ES, lautier_2024, lautier-WP6}.
+Some of the notable methodological results related to this developing
+area of discrete, left-truncated data are proofs that classical
+nonparametric MLEs of $X$ are parametric MLEs under
+\eqref{eq:h-star-base} \citep{lautier_ES, lautier_2024}.
+Once it is possible to show an estimator is an MLE, many desirable
+statistical properties follow, such as consistency and asymptotic
+normality (under suitable regularity conditions) \citep{vaart_1998}.
+This allows for improved statistical inference in a variety of
+settings \citep[e.g.,][]{lautier_ES, lautier_2024, lautier-WP6}.
 
 
 A problem that remains left open is to complete this same proof for the
 classical nonparametric MLE under left-truncation, right-censoring, and
-competing risks \citep{huang_1995}.  While the asymptotic properties of
-\citet{huang_1995} were derived in \citet{lautier_JRSSA}, the parametric MLE
-proof akin to \citet{lautier_ES, lautier_2024} is not yet available.  This
-result would be valuable for settings [\jpl{stopping point}]
-
-
-  In this
-task, we endeavor to generalize \cite{lautier_2024} to also accommodate random
-right-censoring (in addition to competing risks).  This is valuable because
-when studying consumer loan lifetimes,
-it is necessary to properly handle competing risks, as a defaulted loan
-(risk one) is a very different profitability outcome for the lender than a
-prepaid loan (risk two).  Specifically, it is our goal to prove that the
-classical nonparametric MLE for the cause-specific hazard rate estimator for
+competing risks \citep{huang_1995}.  (\citet{lautier_JRSSA} study the
+estimator of \citet{huang_1995} and derive its asymptotic normality and
+covariance structure in the present discrete-time setting but do
+not provide an MLE proof).  Hence, the purpose of the present objective
+is to provide a proof akin to \citet{lautier_ES, lautier_2024} for
+\citet{huang_1995}.  Given the variety of discrete, left-truncated
+lifetime data settings that would benefit from a competing risks
+analysis, such a theoretical result would have a clear practical
+benefit.  Specifically, we endeavor to prove that
+nonparametric MLE for the cause-specific hazard rate estimator for
 cause $0i$ \citep{lautier_JRSSA},
 \begin{equation}
   \hat{\lambda}^{0i}_{\tau,n}(x)
@@ -839,26 +836,29 @@ cause $0i$ \citep{lautier_JRSSA},
     \mathbf{1}_{Y_j \leq x \leq \min(X_j, C_j)}
   },
   \quad
-  i = 1, 2,
+  i = 1, 2 \ldots, \kappa,
   \label{eq:csh_est}
 \end{equation}
-where $\zeta(X_j)$ is a conditional random variable on $X_j$ that takes the
-value 1 when a loan defaults and the value 2 when a loan is paid off, is an
-MLE for the updated parameterization of $h_{\ast}$ under competing risks,
-\begin{equation*}
-  h_{\ast}^i(u,v) = \Pr(X = u, \zeta(u) = i, Y = v \mid Y \leq X)
-  = \frac{ f^{i}_u g_v }{ \alpha },
-\end{equation*}
-where
-\begin{equation}
-  \alpha = \sum_{u = \Delta + 1}^{\omega}
-  \sum_{i = 1}^{\kappa} f_u^{i}
-  \bigg( \sum_{v = \Delta + 1}^{\min(u,m+\Delta)} g_v \bigg)
-  = \sum_{v = 1}^{m + \Delta} g_v
-  \bigg( \sum_{u=v}^{\omega} \sum_{i=1}^{\kappa} f_u^{i} \bigg).
-  \label{eq:alpha}
-\end{equation}
-From \eqref{eq:alpha}, it follows that
+where $\zeta(X_j)$ is a conditional random variable on $X_j$ that
+takes the value $i$ for cause $0i$, $i = 1, 2, \ldots, \kappa$, is an
+MLE for the updated parameterization of \eqref{eq:h-star-base} under
+competing risks,
+$h_{\ast}^i(u,v) = \Pr(X = u, \zeta(u) = i, Y = v \mid Y \leq X)
+= f^{i}_u g_v / \alpha$, 
+%\begin{equation*}
+%  h_{\ast}^i(u,v) = \Pr(X = u, \zeta(u) = i, Y = v \mid Y \leq X)
+%  = \frac{ f^{i}_u g_v }{ \alpha },
+%\end{equation*}
+where $\alpha = \Pr(Y \leq X) = \sum_{v \leq u} \sum_{i} f_u^i g_v$.
+%\begin{equation}
+%  \alpha = \sum_{u = \Delta + 1}^{\omega}
+%  \sum_{i = 1}^{\kappa} f_u^{i}
+%  \bigg( \sum_{v = \Delta + 1}^{\min(u,m+\Delta)} g_v \bigg)
+%  = \sum_{v = 1}^{m + \Delta} g_v
+%  \bigg( \sum_{u=v}^{\omega} \sum_{i=1}^{\kappa} f_u^{i} \bigg).
+%  \label{eq:alpha}
+%\end{equation}
+By the normalization of $\alpha$, it follows that
 $\sum_{u,v \in \mathcal{A}} \sum_{i=1}^{\kappa} h_*^{i}(u,v) = 1$.
 Because the total number of possible outcomes of $h_*^{i}$ is finite,
 the probabilities $f_u^{i}$, $\Delta + 1 \leq u \leq \omega$,
@@ -871,8 +871,9 @@ $f_u^{i}$, $\Delta + 1 \leq u \leq \omega$,
 $1 \leq i \leq \kappa$, and $g_v$, $\Delta + 1 \leq v \leq \Delta + m$,
 subject to the constraints
 $\sum_{u} \sum_{i} f_u^{i} = \sum_{v} g_v = 1$.  This would generalize
-\cite{lautier_2024} to account for random right-censoring, which would
-significantly expand potential applications to ABS data.
+\cite{lautier_2024} to account for administrative right-censoring,
+which would significantly expand its relevance to the related lifetime
+data.
 
 \subsubsection*{Preliminary Results (Task 1b)}
 
@@ -1351,16 +1352,18 @@ with windows that start after month~0 or end before month~$\omega$.
 \subsubsection{Density Probability Inflation (Task 1d)}
 \label{subsec:dens-inflate}
 
-Research has begun to use this ABS data to create cash flow models for ABS
-investors \citep{lautier_IME}.  The most recent proposed modeling approach
-of \cite{lautier_AOAS} offers a traditional parametric lifetime distribution
-model for consumer loan lifetimes.  A noted open problem in
-\cite{lautier_AOAS}, however, is the inflated probability
-density right at scheduled amortization. To elaborate, consider a sample of
-$n = 1{,}553$, 37-month consumer auto ABS loans from \cite{aart_2017}.  We
-use the methods of \cite{lautier_ES} to estimate the lifetime distribution of
-prepayments.  A visual of this distribution may be found in the blue bars of
-Figure~\ref{fig:DPI}.  It is immediate that the estimated
+\citet{lautier_AOAS} start from \eqref{eq:h-star-base} but assume the
+lifetime density function, $f$, depends on a single or finite number
+of parameters (less than the limiting case, where $f_u = \Pr(X = u)$
+for all $\Delta + 1 \leq u \leq \xi$).  That is, \citet{lautier_AOAS}
+propose a modeling approach where $f$ follows a more traditional
+lifetime distribution, such as a {\it policy limit} (PL) geometric
+\citep{lautier_AOAS}, binomial, or PL version of the discrete
+Weibull [CITE]. A noted open problem in \citet{lautier_AOAS}, however,
+is the inflated probability density right at scheduled amortization.
+To elaborate, consider a sample of $n = 1{,}553$, 37-month consumer
+auto ABS loans from \citet{aart_2017}.  We use the methods of \citet{lautier_ES} to estimate the lifetime distribution of
+prepayments.  A visual of this distribution may be found in the blue bars of Figure~\ref{fig:DPI}.  It is immediate that the estimated
 probability density for month 39 is significantly inflated.
 
 \begin{wrapfigure}{r}{0.4\textwidth} 
@@ -1370,6 +1373,7 @@ probability density for month 39 is significantly inflated.
   \vspace{-2mm}
   \label{fig:DPI}
 \end{wrapfigure}
+
 Because of this inflation, it will be difficult to find a parametric distribution suitable to
 model this lifetime distribution.  To illustrate, we use \cite{lautier_AOAS}
 to fit a binomial distribution.  As expected, the fitted binomial distribution
@@ -1377,14 +1381,14 @@ is forced to straddle between the consistent early probabilities in months
 five through 35 and the large probability mass on month 39.  This fitted
 distribution is plotted as the black line in Figure~\ref{fig:DPI}.
 Certainly, the binomial distribution would be unsuitable for this data.
-Critically, this means that financial risk managers may inaccurately assess
-consumer loan lifetimes, thereby generating biased or misleading risk
-estimates.  In this task, therefore, we propose a more flexible parametric
-distribution approach capable of fitting this inflated density.  Once
-complete, it will provide a more accurate risk assessment of ABS cash flows
-for lenders, regulators, researchers, and investors.
-
-
+In this task, therefore, we propose a more flexible parametric
+distribution approach capable of fitting this inflated density.  The
+immediate applied value is a more accurate risk assessment of ABS cash
+flows for lenders, regulators, researchers, and investors.  Beyond
+this, however, we can suggests various applications where a point of
+density inflation is likely known {\it a priori}, such as insurance
+settings with surrender charges [CITE], flexible rate financing [CITE],
+or expiry of temporary medical treatments [CITE].
 
 %\begin{figure}[tbh]
 %\includegraphics[width=\textwidth]{inflated-density}
@@ -1401,12 +1405,12 @@ for lenders, regulators, researchers, and investors.
 
 
 We propose to generalize the zero-modified methods commonly applied to
-discrete distributions
-\cite[e.g.,][pg.\ 479]{klugman_2012} but suitably modified to adjust
-the probability point mass at scheduled amortization rather than at zero.
-In other words, if $u^{\prime}$ is the month with an inflated probability point
-mass, then we can write a two-parameter mixture distribution for the loan
-lifetime distribution, $X$, as follows
+discrete distributions \citep[e.g.,][pg.\ 479]{klugman_2012} but
+suitably modified to adjust the probability point mass at scheduled
+amortization rather than at zero. In other words, if $u^{\prime}$ is
+the time with an inflated probability point mass, then we can write a
+two-parameter mixture distribution for the lifetime distribution, $X$,
+as follows
 \begin{equation*}
 	f^{\prime}(u \mid p_{u^{\prime}}, p) =
 	\begin{cases}
@@ -1414,17 +1418,21 @@ lifetime distribution, $X$, as follows
 	(1 - p_{u^{\prime}})f(u \mid p) & u \neq u^{\prime}.
 	\end{cases}
 \end{equation*}
-Hence, starting from \cite{lautier_AOAS}, we may then write
+Hence, starting from \eqref{eq:h-star-base} and working from
+\citet{lautier_AOAS}, we may then write
+$h_*(u,v \mid p_{u^{\prime}}, p) =
+f^{\prime}(u \mid p_{u^{\prime}}, p) g_v / \alpha^{\prime}$,
+%\begin{equation}
+%	h_*(u, v \mid p_{u^{\prime}}, p) =
+%	\Pr(X = u, Y = v \mid Y \leq X \mid p_{u^{\prime}}, p )
+%	= \frac{ f^{\prime}(u \mid p_{u^{\prime}}, p) g_v }
+%{ \alpha^{\prime} },
+%	\label{eq:h-star-inflate}
+%\end{equation}
+where $\alpha^{\prime}$ is adjusted accordingly.  From this conditional
+density, we may then write the likelihood equation.  For example, under
+the case of left-truncation only, we have
 \begin{equation}
-	h_*(u, v \mid p_{u^{\prime}}, p) =
-	\Pr(X = u, Y = v \mid Y \leq X \mid p_{u^{\prime}}, p )
-	= \frac{ f^{\prime}(u \mid p_{u^{\prime}}, p) g_v }{ \alpha^{\prime} },
-	\label{eq:h-star-inflate}
-\end{equation}
-where $\alpha^{\prime}$ is adjusted accordingly.  From
-\eqref{eq:h-star-inflate}, it is then possible to write the likelihood
-equation.  For example, under the case of left-truncation only, we have
-\begin{equation*}
     \mathcal{L}(\bm{g}, p, p_{u^{\prime}}) =
     \prod_{v= \Delta + 1}^{\Delta + m} \prod_{u = v}^{\omega}
     \bigg[
@@ -1433,15 +1441,17 @@ equation.  For example, under the case of left-truncation only, we have
     \textstyle
     \sum_{i=1}^{n} \mathbf{1}_{(X_i, Y_i) = (u,v)}}.
     \label{eq:likelihood}
-\end{equation*}
-This is a form of a mixing distribution, of which a common approach to
-optimize similar likelihoods is the EM-algorithm \citep{pawitan_2001}.
-The research team has a deep expertise in statistical computing, and the
-the M-step can utilize \cite{lautier_AOAS} and, subsequently, the proposed
-estimation results in Section~\ref{sec:estimation}. Similarly, we conjecture
-the above can be generalized to accommodate right-censoring, especially
-after the statistical methods we propose in Section~\ref{sec:estimation} are
-derived.
+\end{equation}
+\jpl{Stopping point}
+This is a form of a mixing distribution, of which similar likelihoods
+have been successfully optimized \citep{pawitan_2001} (see also
+Table~\ref{tab:sim-study-results}).
+The research team has a deep expertise in statistical computing, and
+the the M-step can utilize related previous results
+\citep{lautier_AOAS, lautier_JBES}.  Similarly, given
+\citet{lautier_JBES} handles right-censoring with regression
+coefficients, we conjecture that \eqref{eq:likelihood} can be suitably
+generalized to accommodate right-censoring.
 
 \subsection{Objective 2: Testing Critical Assumptions}
 \label{subsec:quasi-indep}
