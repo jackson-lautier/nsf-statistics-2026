@@ -352,7 +352,7 @@ and Dr.\ Lucas da Cunha Godoy, an expert in statistical software (letters of col
 %it is desirable to allow for the influence of economic variables in modeling
 %the loan lifetimes with a regression analysis
 %(see {\S}\ref{subsec:regress-cens}). The ongoing working paper of
-%\citet{lautier-WP7} has proposed a successful framework under left-truncation,
+%\citet{lautier_JBES} has proposed a successful framework under left-truncation,
 %but it cannot yet handle right-censoring.  Incorporating random
 %right-censoring will significantly expand potential applications, as there
 %are typically a large number of loans known to be actively paying but with an
@@ -622,6 +622,22 @@ still accurately recover $X$ and draw statistical inference. We
 begin by considering the critical yet likely overlooked assumption that $X$
 and $Y$ are independent.
 
+\jpl{Censoring information}
+
+Denote
+$\varepsilon \in \mathbb{N}$, $m + \Delta \leq \varepsilon \leq m + \omega$
+to be the present time of the data generation process of an active ABS.
+If $\varepsilon < m + \omega$, then random right-censoring is
+present and $\Delta + 1 \leq X \leq \xi \equiv \min(\omega, \varepsilon - 1)$
+\citep{lautier_IME}.  Specifically, the exact termination
+time is observed if and only if $X \leq Y + \varepsilon - (m + \Delta + 1)$.
+In other words, if we define the random variable 
+$C = Y + \varepsilon - (m + \Delta + 1) \equiv Y + \tau$, then the random
+right-censoring time is a linear shift of $Y$. This is convenient because
+$C$ is a linear function of $Y$ and $C \geq Y$ almost surely
+\citep{lautier_IME}. Thus, $C$ is trivially independent of $X$, and the vital
+assumption of Section~\ref{subsec:quasi-indep} is satisfied.
+
 \subsection{Objective 1: New Estimation Methods}
 \label{sec:estimation}
 
@@ -636,30 +652,30 @@ in \eqref{eq:h-star-base} not yet derived in the existing literature.
 
 In the modeling of discrete lifetime data, it is desirable to account for
 regression coefficients.  A major milestone for such data also subject to
-left-truncation is \citet{lautier-WP7}, which has produced a parameter
+left-truncation is \citet{lautier_JBES}, which has produced a parameter
 estimation algorithm that utilizes a block-coordinate descent approach to
 iterate between the left-truncation and lifetime parameters.  Notably, this
 approach locates zeros of an {\it estimating equation}, which simultaneously
-allows for large-sample inference.  Finally, \citet{lautier-WP7} conclude
+allows for large-sample inference.  Finally, \citet{lautier_JBES} conclude
 by performing a thorough applied study of borrower prepayment behavior.  In
 many situations, it desirable to allow multiple possible lifetime termination
 causes, such as accounting for both prepayments and defaults in loan lifetime
 data or multiple forms of mortality in medical studies.
 
 
-In Task 1a, therefore, we will generalize \citet{lautier-WP7} to allow for
+In Task 1a, therefore, we will generalize \citet{lautier_JBES} to allow for
 two competing events.  To do so, define $Y_i$ as the observed left-truncation
 time, $T_i = \min(X_i, C_i)$, where $X_i$ is the observed lifetime and
 $C_i$ is the right-censoring time, $D_i = \mathbf{1}(X_i \leq C_i)$ as the
 usual complete lifetime indicator, and $R_i$ as the conditional cause random
 variable given $D_i = 1$.  Then, if we define $\bm{z}_i$ as a set of regression
 coefficients, the observed sample takes the form
-$\mathcal{S}_n = \{(Y_i, T_i, D_i, R_i; \bm{z}_i \}_{1 \leq i \leq n}$.  Hence,
-if we define the sets $\mathcal{D} = \{ S_n : D_i = 0 \}$ and
+$\mathcal{S}_n = \{(Y_i, T_i, D_i, R_i; \bm{z}_i) \}_{1 \leq i \leq n}$.
+Hence, if we define the sets $\mathcal{D} = \{ S_n : D_i = 0 \}$ and
 $\mathcal{R}_j = \{ \mathcal{S}_n : D_i = 1, R_i = j \}$, $j = 1, 2$, then
 $\mathcal{D} \cap \mathcal{R}_1 \cap \mathcal{R}_2 = \emptyset$.  Further,
-the likelihood may be written as
-\begin{equation*}
+using this partition, the likelihood may be written as
+\begin{equation}
 	\mathcal{L} \left( \mathcal{S}_n \mid \bm{\Theta} \right)
 	=
 	\prod_{ \mathcal{D} }
@@ -668,188 +684,105 @@ the likelihood may be written as
 	h_1(T_i, Y_i; \bm{z}_i, \bm{\Theta})
 	\prod_{ \mathcal{R}_2 }
 	h_2(T_i, Y_i; \bm{z}_i, \bm{\Theta}),
-\end{equation*}
+	\label{eq:like-comp-risk}
+\end{equation}
 where
 $\bm{\Theta} = \big( \bm{\beta}_1, \bm{\beta}_2, \bm{\beta}_{\pi},
-\bm{g} \big)^{\top}$ is the vector of parameters to be estimated,
-$h_1(u,v ; \cdot) = \pi(\bm{z}_i, \bm{\beta}_{\pi})
-f_1(u; \bm{z}_i, \bm{\beta}_1) g_v / \alpha(\bm{z}_i; \bm{\Theta})$,
- 
-
-
-
-
-
-
-\jpl{The below may be useful to introduce censoring, keep for now.}
-
-In the modeling of consumer loan lifetimes, it is desirable to include a set of
-economic variables in the form of regression coefficients.  At present, this
-has only been solved for discrete-time ABS data subject to left-truncation
-\citep{lautier-WP7}.  The present objective, therefore, is to generalize
-\citet{lautier-WP7} to also accommodate random right-censoring.  This is a
-vital step because ABS investors interested in modeling cash flows from an
-active ABS bond will need to construct estimates for $X$ from many observations
-known to still be making ongoing monthly payments with yet unknown
-termination times. This complicates the left-truncation setting further
-\citep{lautier_IME}.  Denote
-$\varepsilon \in \mathbb{N}$, $m + \Delta \leq \varepsilon \leq m + \omega$
-to be the present time of the data generation process of an active ABS.
-If $\varepsilon < m + \omega$, then random right-censoring is
-present and $\Delta + 1 \leq X \leq \xi \equiv \min(\omega, \varepsilon - 1)$
-\citep{lautier_IME}.  Specifically, the exact termination
-time is observed if and only if $X \leq Y + \varepsilon - (m + \Delta + 1)$.
-In other words, if we define the random variable 
-$C = Y + \varepsilon - (m + \Delta + 1) \equiv Y + \tau$, then the random
-right-censoring time is a linear shift of $Y$. This is convenient because
-$C$ is a linear function of $Y$ and $C \geq Y$ almost surely
-\citep{lautier_IME}. Thus, $C$ is trivially independent of $X$, and the vital
-assumption of Section~\ref{subsec:quasi-indep} is satisfied.
-
-
-Thus, under the incomplete data setting of left-truncation and
-right-censoring and assuming the presence of regression coefficients,
-$\bm{x}_i$, the sample data takes the form
-$\mathcal{S}_{\tau, n} = \{(Y_i, Z_i, D_i \mid \bm{x}_i) \}_{1 \leq i \leq n}$,
-where $Z_i = \min(X_i, C_i)$ and $D_i = \mathbf{1}(X_i \leq C_i)$.  Further,
-let $f(u \mid \bm{x}_i, \bm{\beta})$ denote the probability density function
-for $\Pr(X = u \mid \bm{x}_i, \bm{\beta})$ in \eqref{eq:h-star-base} and
-define the parameters $g_v = \Pr(Y = v)$.  As is typical in generalized linear
-models, there exists a linking function, $\mu_i$, that connects the density
-function, $f$, with the linear equation,
-$\eta_i = \bm{x}_i^{\tau} \bm{ \beta }$. Then, for a given sample,
-$\mathcal{S}_{\tau, n}$, it is our objective to estimate the parameter vector
-$\bm{\Theta} = (\bm{\beta}, \bm{g})^{\top}$ within
+\bm{g} \big)^{\top}$ is the vector of parameters to be estimated, and
+$\bar{h}(\cdot; \bm{\Theta})$, $h_1(\cdot; \bm{\Theta})$, and
+$h_2(\cdot; \bm{\Theta})$ represent the probability of a censored, cause 1,
+and cause 2 event, respectively.  To incorporate regression coefficients,
+we assume the cause $j$ lifetime random variable with density $f_j$, $j = 1,2$,
+follows a parametric density function with a parameter linked to a linear
+equation, $\bm{z}_i^{\top} \bm{\beta}_j$, $j = 1, 2$, via a linking function
+under the usual {\it generalized linear model} framework.  Similarly, we also
+allow the mixing probability, $\pi$, to link a linear equation,
+$\bm{z}_i^{\top} \bm{\beta}_{\pi}$.  Finally, denote $g_v = \Pr(Y = v)$, and
+use the standard quasi-independence assumption $X \perp_q Y$ to write
 \begin{equation*}
-  h_*(u, v, \bm{x}_i, \bm{\beta}, \bm{g}) =
-  \frac{ f(u \mid \bm{x}_i, \bm{\beta}) g_v }
-       { \alpha( \bm{x}_i, \bm{\beta}, \bm{g} ) },
+	h_1(u,v ; \cdot) =
+	\frac{
+	\pi(\bm{z}_i, \bm{\beta}_{\pi}) f_1(u; \bm{z}_i, \bm{\beta}_1) g_v
+	}
+	{ \alpha(\bm{z}_i; \bm{\Theta}) },
+	\quad
+	h_j(u,v ; \cdot) =
+	\frac{
+	(1 - \pi(\bm{z}_i, \bm{\beta}_{\pi}))
+	f_2(u; \bm{z}_i, \bm{\beta}_2) g_v
+	}
+	{ \alpha(\bm{z}_i; \bm{\Theta}) },
 \end{equation*}
-where
-$\alpha( \bm{x}_i, \bm{\beta}, \bm{g} ) =
-\Pr(Y \leq X \mid \bm{x}_i, \bm{\beta}, \bm{g})$.  This is a crucial
-generalization of \citet{lautier-WP7}, which solves the problem when the sample
-data takes the form
-$\mathcal{S}_{n} = \{ (Y_i, X_i \mid \bm{x}_i) \}_{1 \leq i \leq n}$
-(i.e., left-truncation only) because many consumer loans in ABS data are subject
-to right-censoring.
-
-We will start from \citet{lautier-WP7} and utilize the right-censoring
-generalization of \citet{lautier_AOAS} to write the likelihood equation
-\begingroup
-\allowdisplaybreaks
-\begin{align}
-  \mathcal{L}(\bm{g}, \bm{\beta} \mid \mathcal{S}_{\tau, n})
-  &=
-  \prod_{\mathcal{S}_{\tau, n} : D_i = 1}
-  h_*(Z_i, Y_i, \bm{x}_i, \bm{\beta}, \bm{g})
-  \prod_{\mathcal{S}_{\tau, n} : D_i = 0}
-  \bar{h}_*(Z_i, Y_i, \bm{x}_i, \bm{\beta}, \bm{g}) \nonumber\\
-  &=
-  \alpha( \bm{x_i}, \bm{\beta}, \bm{g} )^{-n}
-  \prod_{v = \Delta + 1}^{m + \Delta}
-  g_v^{ \textstyle n \hat{ \gamma }_n(v) }
-  \prod_{i = 1}^{n}
-  f(Z_i \mid \bm{x}_i, \bm{\beta})^{D_i}
-  S(Z_i + 1 \mid \bm{x}_i, \bm{\beta})^{1 - D_i},
-  \label{eq:like-regress-cens}
-\end{align}
-\endgroup
-where $\bar{h}_{\ast} =
-\Pr(Y = v, X \geq u + 1 \mid X \geq Y ; \bm{x}_i, \bm{\beta}, \bm{g})$,
-$S(u) = \Pr(X \geq u \mid \bm{x}_i, \bm{\beta}, \bm{g})$, and
-$\hat{\gamma}_n(v) = \sum_i \mathbf{1}(Y_i = v) / n$.
-In the case of only left-truncated data, the likelihood equation can be
-optimized using an iterative, Newton-Raphson algorithm
-\citep[e.g.,][]{hardin_2007} based approach \citep{lautier-WP7}. In this
-objective, therefore, we will generalize the approach of
-\citet{lautier-WP7} to handle \eqref{eq:like-regress-cens}.
-%That is,
-%\begin{enumerate}
-%\item Use \citet{lautier_IME} to find initial value estimates for
-%  $\bm{g}$, $\bm{\beta}$, say $\bm{g}^0$, $\bm{\beta}^0$.
-%\item Hold $\bm{g}^0$ fixed and use the Newton-Raphson algorithm
-%  \citep[e.g.,][]{hardin_2007} 
-%  to find an updated estimate of $\bm{\beta}$, say $\bm{\beta}^t$.
-%\item Hold $\bm{\beta}^t$ fixed and use the Newton-Raphson algorithm
-%  \citep[e.g.,][]{hardin_2007} to find an updated estimated of $\bm{g}$,
-%  say $\bm{g}^{t+1}$.
-%\item Iterate between steps 2 and 3 until convergence, which is defined
-%  as estimates $\hat{ \bm{g} }$, $\hat{ \bm{ \beta } }$ such that
-%  $\lvert \partial \mathcal{L}(  \hat{ \bm{g} }, \hat{ \bm{ \beta } } )
-%  / \partial (\bm{g}, \bm{ \beta} ) \rvert < \epsilon$, where
-%  $\epsilon > 0$ is a predefined tolerance. 
-%\end{enumerate}
-Once complete, a further advantage of this approach is that it results in
-estimators with known asymptotic properties because of it follows the theory
-of {\it estimating equations} \citep[e.g.,][]{vaart_1998}. That is,
-\begin{equation*}
-  \sqrt{n} \big( \hat{ \bm{ \Theta } }_{\text{MLE}} - \bm{ \Theta } \big)
-  \longrightarrow_d
-  \mathcal{N} \big( \bm{0}, \mathcal{I}( \bm{ \Theta } )^{-1} \big),
-\end{equation*}
-where the Fisher Information Matrix, $\mathcal{I}$, can be estimated by the
-observed Fisher Information Matrix,
-$I( \hat{ \bm{ \Theta } }_{\text{MLE}} )^{-1}$.  This means that hypothesis
-testing and confidence intervals may be constructed for key parameters, which
-is vital for the proposed econometric study in Section~\ref{subsec:prepay}.
-In Table~\ref{tab:sim-study-results}, we can see that our conjecture yields
-promising preliminary results.
+and $\bar{h}(u, v; \cdot) = S(u + 1; \bm{z}_i, \bm{\beta}_1, \bm{\beta}_2,
+\bm{\beta}_{\pi}) g_v / \alpha(\bm{z}_i; \bm{\Theta})$, where $S(\cdot)$ is
+the {\it all-cause} survival function and
+$\alpha(\bm{z}_i; \bm{\Theta}) = \Pr(Y \leq X; \bm{z}_i, \bm{\Theta})$. To
+estimate the parameters in \eqref{eq:like-comp-risk}, we have devised an
+iterative, Newton-Raphson algorithm that generalizes \cite{lautier_JBES} to
+account for the additional parameter vectors.  Attractively, our algorithm
+locates zeros of an {\it estimating equation} \citep[e.g.,][]{vaart_1998},
+from which large sample inference via the observed Fisher information matrix.
+In Table~X, we can see that our conjecture yields promising preliminary
+results.
 
 \subsubsection*{Preliminary Results (Task 1a)}
 
-
-We present a preliminary simulation study under the
-left-truncation only setting of \citet{lautier-WP7} in
-Table~\ref{tab:sim-study-results}.
-That is, $\omega = 4$, $\Delta = 0$, $m = 3$,
-$\bm{\beta} = (\beta_1 = 0.5, \beta_2 = 2, \beta_3 = 1)^{\top}$, and
-$\bm{g} = (g_1 = 0.3, g_2 = 0.5, g_3 = 0.2)^{\top}$.  The design matrix was
-generated by
-$\mathbf{X} = (\mathbf{1}_n, \mathcal{N}_1(0,1)_n, \mathcal{N}_2(0,1)_n)$,
-where $\mathcal{N}_i(0,1)_n$ represents $n$ draws from a standard normal
-distribution, $i = 1, 2$.  For this example, $n = 1{,}000$.  We further
-assume that $f(X_i) \sim \text{Binomial}(\omega - \Delta - 1, p_i)$, where
-$p_i = \exp( \eta_i ) / (1 + \exp(\eta_i) )$ and
-$\eta_i = \bm{x}_i^{\top} \bm{\beta}$.  From this proof of concept, we may
-derive the updated algorithm steps for \eqref{eq:like-regress-cens}.
+We present a simulation study for the proposed model in
+\eqref{eq:like-comp-risk} assuming $\omega = 12$, $\Delta = 0$, $m = 8$, and
+$\varepsilon = 15$.  We then set values for $\bm{\beta}_1$, $\bm{\beta}_2$,
+and $\bm{\beta}_{\pi}$, with a design matrix simulated by
+$\mathbf{Z} = (\mathbf{1}_n, \mathcal{N}_k(0, 0.1)_n)$, where $\mathcal{N}_k$
+represent $n$ draws from a normal distribution, $1 \leq k \leq 4$.  We next
+set $f_j$ to be a binomial random variable with parameter $p_{ij}$, where
+$p_{ij}$ is linked to $\bm{z}_i$ through a logit link, $j = 1, 2$, and
+$\pi_{i}$ to link to $\bm{z}_i$ through a logit link.  Finally, we set
+$n = 1{,}000$ and run 1{,}000 replicates.  The results for
+$(\bm{\beta}_1, \bm{\beta}_2, \bm{\beta}_{\pi})^{\top}$ are in
+Table~\ref{tab:sim-study-results} ($\bm{g}$ consistent but omitted to save
+space).
 
 \begin{table}[htb]
   \vspace{-2mm}
   \caption{
     {\small
       \textbf{Regression Analysis Simulation Study}.
-      Demonstrating the approach of \citet{lautier-WP7} is
-      viable.  This proof of concept may then be
-      followed to derive the same results for \eqref{eq:like-regress-cens}.
-    }
+      Simulation-based proof of concept
+      ({\S}\ref{subsec:regress-comp-risk}).
+      Reported: $10^{-3}$ scaled absolute value of empirical bias (eB) and
+      an empirical coverage probability (CP) (nominal 95\%).}
   }
   \centering
-      {\small
-        \begin{tabular}{ccrrrr}
+  \begin{adjustbox}{max width=\textwidth}
+      %{\small
+        \begin{tabular}{lrrrrrrrrrrrrrrrrrrrrrr}
           \toprule
-          $\bm{\Theta}^{\ast}$ &
-          $\bm{\Theta}_0^{\ast}$ &
-          $\lvert
-          \hat{ \bm{\Theta} }_{\text{MLE}}^{\ast} - \bm{\Theta}_0^{\ast}
-          \rvert$ &
-          Emp.\ S.E.\ of $\hat{ \bm{\Theta} }_{\text{MLE}}^{\ast}$ &
-          Avg.\ of
-          $\sqrt{ \widehat{ \text{Var} }( \hat{ \bm{\Theta} }_{\text{MLE}}^{\ast} ) }$
-          & Coverage Prob.\ \\
-          \cmidrule(lr){1-1} \cmidrule(lr){2-2} \cmidrule(lr){3-3} \cmidrule(lr){4-4}
-          \cmidrule(lr){5-5} \cmidrule(lr){6-6}
-          $g_1$ & 0.3 & 0.00098 & 0.01517 & 0.01523 & 0.944\\
-          $g_2$ & 0.5 & 0.00065 & 0.01643 & 0.01695 & 0.944\\
-          $\beta_0$ & 0.5 & 0.00128 & 0.05246 & 0.05507 & 0.965\\
-          $\beta_1$ & 2.0 & 0.01252 & 0.07247 & 0.07493 & 0.951\\
-          $\beta_2$ & 1.0 & 0.00407 & 0.05699 & 0.05829 & 0.955\\
+          $\bm{\Theta}$ &
+          $\beta_{1,0}$ & $\beta_{1,1}$ & $\beta_{1,2}$ & $\beta_{1,3}$ &
+          $\beta_{1,4}$ &
+          $\beta_{2,0}$ & $\beta_{2,1}$ & $\beta_{2,2}$ & $\beta_{2,3}$ &
+          $\beta_{2,4}$ &
+          $\beta_{\pi,0}$ & $\beta_{\pi,1}$ & $\beta_{\pi,2}$ &
+          $\beta_{\pi,3}$ & $\beta_{\pi,4}$\\
+          \midrule
+          %& $g_1$ & $g_2$ & $g_3$ & $g_4$ & $g_5$ & $g_6$ & $g_7$\\
+		  %0.5 & 0.5 & 1.0 & $-$1.5 & $-$0.5 &
+		  %0.3 & $-$1.0 & 1.5 & 0.25 & $-$0.5 &     
+          %0.7 & $-$2.0 & $-$0.5 & 0.75 & 1.0
+          $\lvert$eB$\rvert \times 10^3$ &
+          1.79 & 8.93 & 4.62 & 2.60 & 3.22 & 1.77 &
+          16.3 & 15.9 & 5.84 & 20.5 & 0.39 & 47.1 & 3.79 & 23.1 &
+          22.5\\
+          %& 0.74 & 0.02 & 0.51 & 0.34 & 0.16 & 0.62 & 0.37\\
+          CP\% & 96.3 & 94.7 & 95.4 & 93.8 & 95.2 & 95.8 & 95.2 &
+          96.1 & 93.3 & 95.8 & 96.7 & 95.6 & 94.7 & 95.3 & 94.2\\
           \bottomrule
         \end{tabular}
-      }
+      %}
+      \end{adjustbox}
       \label{tab:sim-study-results}
       \vspace{-2mm}
 \end{table}
+
 
 \subsubsection{MLE: Competing Risks under Right-Censoring (Task 1b)}
 \label{subsec:mle-comp-risk}
@@ -1774,7 +1707,7 @@ The fitted model is presented in Table~\ref{tab:aart-results}.
 %% \caption{
 %% {\small
 %% \textbf{AART 2017-3 Prepayment Behavior Regression Results}.
-%% The fitted model of \cite{lautier-WP7} for the time-to-loan-repayment
+%% The fitted model of \cite{lautier_JBES} for the time-to-loan-repayment
 %% response for 37-month loans from \cite{aart_2017} ($n = 1{,}553$)
 %% demonstrates a working proof of concept to assess borrower prepayment
 %% speeds that will only improve once Section~\ref{subsec:regress-cens} is
@@ -1813,7 +1746,7 @@ The fitted model is presented in Table~\ref{tab:aart-results}.
 \caption{
 {\small
 \textbf{AART 2017-3 Prepayment Behavior Regression Results}.
-The fitted model of \cite{lautier-WP7} for the time-to-loan-repayment
+The fitted model of \cite{lautier_JBES} for the time-to-loan-repayment
 response for 37-month loans \citep{aart_2017} % ($n = 1{,}553$)
 demonstrates a % working
 proof of concept to assess borrower prepayment
