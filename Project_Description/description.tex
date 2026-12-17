@@ -1650,199 +1650,149 @@ quasi-independence across sample sizes and dependence levels ($\rho$).}
 \jpl{Introduce project with Yael.}
 
 
-\subsection{Objective 3: Financial Econometrics}
+\subsection{Objective 3: Applied Studies}
 \label{sec:econometric}
 
-[To become a general {\it applied} section]
-
-A major benefit of the statistical methods proposed in
-Section~\ref{sec:estimation} is that they allow for a more precise measurement
-and understanding of consumer behavior ({\S}\ref{subsec:prepay}) and
-financial risk ({\S}\ref{subsec:dens-inflate}).
-
-\subsubsection{Prepayment Behavior (Task 3a)}
-\label{subsec:prepay}
+The new statistical methods proposed in Sections~\ref{sec:estimation} and
+\ref{subsec:quasi-indep} allow for improved applied analysis in a variety
+of life science and economic applications.  In this objective, we propose
+two such studies.
 
 
-Prepayment behavior for consumer auto loans is known to be understudied
-\citep{lautier_JRSSA}, especially in comparison to mortgages 
-\citep[e.g.,][]{deng_2000, calhoun_2002, ambrose_2003, jones_2019}.  This
-suggests an economic question of whether or not the predictive ability of
-loan-to-value (LTV) for borrower default behavior in mortgages
-\citep{deng_1996} also applies to auto loans.  The reason it is of interest
-is that, unlike residential homes, the automobile is widely known to be
-a rapidly depreciating asset \citep{storchmann_2004}.  Hence, using the
-statistical methods developed in Section~\ref{subsec:regress-cens}, we may
-advance the understanding of consumer behavior.
+\subsubsection{Consumer Finance (Task 3a)}
+\label{subsec:cons-finance}
+
+
+Consumer auto loans have received significantly less attention that residential
+mortgages within applied financial econometrics
+\citep{lautier_JRSSA, lautier_JBES}.  In a recent study, \citet{lautier_JBES}
+study prepayment behavior for consumer auto loans.  It is of interest
+because the automobile is known to be a rapidly depreciating asset
+\citep{storchmann_2004}, whereas a more traditional equity-based analysis is
+is the classical approach for mortgages \citep[e.g.,][]{deng_1996}.
+\citet{lautier_JBES} find that borrowers with pick-up trucks prepay more
+slowly, all else equal, among other consumer finance insights.  A shortcoming
+of \citet{lautier_JBES}, however, is that the statistical model cannot
+handle competing risks.  Thus, the prepayment study is limited to a subset of
+consumer auto loans from high credit quality borrowers with a very low
+default probability.  In this objective, therefore, we may use the new model
+of Section~\ref{subsec:regress-comp-risk} to study a pool of consumer auto
+loans with both high prepayment and default probabilities.
 
 
 \subsubsection*{Preliminary Results (Task 3a)}
 
 
-To demonstrate feasibility, we present a preliminary study of the Ally Auto
-Receivables Trust (AART) 2017-3 consumer auto loan ABS bond \citep{aart_2017}.
-The average credit score is 725 with a median
-credit score of 719.  This corresponds to a {\it super-prime} credit risk pool
-\citep{lautier_JRSSA}.  From the original 67{,}797 consumer auto loans, we
-prepare a preliminary economic study of prepayment behavior for 1{,}553
-37-month auto loans to illustrate the potential of a thorough applied study
-using the robust auto ABS data \citep{reg_ab2}.
-Once the project of Section~\ref{subsec:regress-cens} is complete, we can
-significantly expand the sample size in this preliminary study to include
-loans that are right-censored.
+To demonstrate feasibility, we present a preliminary study of the Drive
+Auto Receivables Trust 2017-1 consumer auto loan ABS bond
+\citep{drive_2017}.  The average credit score is 565 with a median of 562.
+This corresponds to a {\it deep subprime} credit risk pool
+\citep{lautier_JRSSA}.  From the original 80{,}636 consumer auto loans, we
+prepare a preliminary economic study of borrower behavior for 19{,}993
+72-month auto loans to illustrate the potential of a thorough applied study
+using the robust auto ABS data \citep{reg_ab2}.  Of these 19{,}993 loans,
+approximately 47\% default, 35\% prepay, and 18\% are right-censored.  Hence,
+the methods of \citet{lautier_JBES} are not suitable because of the high
+default percentage, and this loan pool can be studied for the first time using
+the new methods of Section~\ref{subsec:regress-comp-risk}.
 
 
-We analyze four continuous covariates and six indicator covariates of the many
-available in the auto ABS data \citep{cfr_229}.
+We analyze four continuous and categorial variable of the many available in
+the auto ABS data \citep{cfr_229}.
 The continuous covariates include
 the borrower's credit score,
 the annual percentage rate,
 the payment-to-income, and
 the estimated vehicle value.
-%The
-%payment-to-income provides {\it the scheduled monthly payment amount as a
-%percentage of the total monthly income of the obligor and any other obligor
-%at the origination date} \citep{cfr_229}.
 These four continuous time variables are scaled
-and centered.  For the indicator variables, we define whether
-a co-obligor or co-signer is present on the contract,
-the vehicle is new or used, with new coded as 1,
-subvention is present with a reduced interest rate
-or cash rebate,
-the vehicle is a pick-up truck, and
-the vehicle is a sport-utility-vehicle. 
-%Subvention is a
-%{\it form of subsidy received on the loan, such as cash
-%incentives or favorable financing for the buyer} \citep{cfr_229}. 
-For the statistical model employed, we identify $\Delta = 3$, $m = 34$,
-and $\omega = 49$.  That is, $\bm{g} \in \{4, \ldots, 37\}$, and the support
-of the lifetime random variable, $X$, is $\{4,\ldots, 49\}$.  The lifetime
-is assumed to follow a binomial distribution, Binomial($45$, $p_i$), where
-$p_i = \exp( \eta_i ) / (1 + \exp(\eta_i))$,
-$\eta_i = \bm{x}_i^{\top} \bm{\beta}$, and
-$\bm{\beta} = (\beta_0, \beta_1, \ldots, \beta_{11})^{\top}$.  Thus, we can
-assess the explanatory power of each economic variable on borrower
-prepayment behavior through the log-odds ratio,
-\begin{equation*}
-  \mbox{logit}(p_i) = \bm{x}_i^{\top} \bm{\beta},
-  % \log \bigg( \frac{ p_i }{1 - p_i} \bigg) =
-  % \bm{x}_i^{\top} \bm{\beta}.
-\end{equation*}
-where $\mbox{logit}(\cdot)$ is the logit function.
-This expression implies that, for $j = 1,\ldots,11$, $\beta_j$
-is the change in the above log-odds ratio associated with a one-unit increase in the covariate $x_{ij}$,
-holding all other covariates $x_{ij^{\ast}}, j^{\ast} \neq j$ fixed.
-%% This expression implies that each $\beta_j$, $1 \leq j \leq 11$, is the additive increase in
-%% the above log-odds ratio from a one unit increase in the covariate $x_{ij}$,
-%% if all other covariates, $x_{ij \ast}$, $j^{\ast} \neq j$, are held fixed.
-In other words, a positive and significant coefficient can be
-associated with a slower prepayment speed and vice versa.
-The fitted model is presented in Table~\ref{tab:aart-results}.
-
-%% \begin{table}[htb]
-%% \caption{
-%% {\small
-%% \textbf{AART 2017-3 Prepayment Behavior Regression Results}.
-%% The fitted model of \cite{lautier_JBES} for the time-to-loan-repayment
-%% response for 37-month loans from \cite{aart_2017} ($n = 1{,}553$)
-%% demonstrates a working proof of concept to assess borrower prepayment
-%% speeds that will only improve once Section~\ref{subsec:regress-cens} is
-%% complete.
-%% }
-%% }
-%% \centering
-%% {\small
-%% \begin{tabular}{lrrrrr}
-%% \toprule
-%% Parameter & Point Est.\ & Std.\ Error & Wald Test & $p$-value & Significance\\
-%% \cmidrule(lr){1-1} \cmidrule(lr){2-2} \cmidrule(lr){3-3} \cmidrule(lr){4-4}
-%% \cmidrule(lr){5-5} \cmidrule(lr){6-6}
-%% $\beta_0$ & 0.4465 & 0.02397 & 18.63 & $<$0.00001 & ***\\
-%% credit score & -0.2629 & 0.01174 & -22.40 & $<$0.00001 & ***\\
-%% annual percentage rate & -0.1363 & 0.01292 & -10.55 & $<$0.00001 & ***\\
-%% payment-to-income & 0.0554 & 0.01039 & 5.33 & $<$0.00001 & ***\\
-%% vehicle value & 0.0093 & 0.01604 & 0.58 & 0.56131 & \\
-%% co-obligor indicator & 0.0606 & 0.01851 & 3.27 & 0.00106 & **\\
-%% new-used indicator & -0.0115 & 0.03143 & -0.37 & 0.71354 & \\
-%% subvention indicator (rate) & 0.4903 & 0.04299 & 11.40 & $<$0.00001 & ***\\
-%% subvention indicator (cash) & 0.0676 & 0.02629 & 2.57 & 0.01014 & *\\
-%% pick-up truck indicator & 0.0675 & 0.02330 & 2.90 & 0.00376 & **\\
-%% SUV indicator & 0.0244 & 0.02288 & 1.07 & 0.28627 & \\
-%% \bottomrule
-%% \multicolumn{6}{l}{ {\footnotesize Significance levels: $\alpha = 0.001$
-%% (***), $\alpha = 0.01$ (**), $\alpha = 0.05$ (*), and $\alpha = 0.1$ (.).} }
-%% \end{tabular}
-%% }
-%% \label{tab:aart-results}
-%% \end{table}
+and centered.  For the indicator variable, we define whether
+a co-obligor or co-signer is present on the contract.
+For the statistical model employed, we identify $\Delta = 2$, $m = 7$,
+and $\xi = 60$.  That is, $\bm{g} \in \{3, \ldots, 9\}$, and the support
+of the lifetime random variable, $X$, is $\{3,\ldots, 60\}$.  Both
+cause-specific distributions are assumed to be binomial, with a logit link
+from the linear equation to its respective success probability.  The mixing
+probability is further assumed to be a logit link between the probability of
+default and the linear equation.  Hence, we can assess the explanatory power
+of each economic variable on the overall chance a loan ends in default or
+prepayment, and, given the cause, what factors will either increase or
+decrease the time-to-event through the log-odds ratio, {\it ceteris paribus}.
+In other words, a positive and significant coefficient can be associated with
+a higher default probability, $\pi(\cdot)$, or a longer lifetime conditioning
+on the cause and vice versa.
 
 
 \begin{wraptable}{r}{0.55\textwidth}
   \vspace{-2mm}
 \caption{
 {\small
-\textbf{AART 2017-3 Prepayment Behavior Regression Results}.
-The fitted model of \cite{lautier_JBES} for the time-to-loan-repayment
-response for 37-month loans \citep{aart_2017} % ($n = 1{,}553$)
-demonstrates a % working
-proof of concept to assess borrower prepayment
-speeds that will % only
-improve once Section~\ref{subsec:regress-cens} is
-complete.
+\textbf{DRIVE 2017-1 Regression Results}.
+A preliminary fitted competing risks model proposed in
+\eqref{eq:like-comp-risk} for a subset of 72-month consumer auto
+loans \citep{drive_2017}.
 }
 }
 \centering
 {\small
-\begin{tabular}{lrrr}
+\begin{tabular}{lcrrr}
 \toprule
-Parameter & PE\ & SE & $p$-value \\
-\cmidrule(lr){1-1} \cmidrule(lr){2-2} \cmidrule(lr){3-3} \cmidrule(lr){4-4}
-$\beta_0$ & 0.4465 & 0.0240 & $<$0.0001 \\
-credit score & -0.2629 & 0.0117 & $<$0.0001 \\
-annual percentage rate & -0.1363 & 0.0129 & $<$0.0001 \\
-payment-to-income & 0.0554 & 0.0104 & $<$0.0001 \\
-vehicle value & 0.0093 & 0.0160 & 0.5613 \\
-co-obligor indicator & 0.0606 & 0.0185 & 0.0011 \\
-new-used indicator & -0.0115 & 0.0314 & 0.7135 \\
-subvention indicator (rate) & 0.4903 & 0.0430 & $<$0.0001 \\
-subvention indicator (cash) & 0.0676 & 0.0263 & 0.0101 \\
-pick-up truck indicator & 0.0675 & 0.0233 & 0.0038 \\
-SUV indicator & 0.0244 & 0.0229 & 0.2863 \\
+& & \multicolumn{3}{c}{72-Month Loans}\\
+\cmidrule(lr){3-5}  
+& Param.\ & Est.\ & S.E.\ & $p$-val.\ \\
+\cmidrule(lr){1-2} \cmidrule(lr){3-5}
+\multirow{6}{*}{$\bm{\beta}_1$} 
+& $\beta_0$ & -0.6233 & 0.0037 & <0.00001\\
+& \texttt{credit.score} & -0.0024 & 0.0035 & 0.49841\\
+& \texttt{interest.rate} & -0.1262 & 0.0039 & <0.00001\\
+& \texttt{pti} & 0.0163 & 0.0034 & <0.00001\\
+& \texttt{veh.value} & -0.0603 & 0.0034 & <0.00001\\
+& \texttt{co.sign} & 0.0960 & 0.0071 & <0.00001\\
+\cmidrule(lr){1-2} \cmidrule(lr){3-5}
+\multirow{6}{*}{$\bm{\beta}_2$} 
+& $\beta_0$ & 0.4631 & 0.0033 &<0.00001\\
+& \texttt{credit.score} & -0.1756 & 0.0030 & <0.00001\\
+& \texttt{interest.rate} & -0.1279 & 0.0033 & <0.00001\\
+& \texttt{pti} & 0.0488 & 0.0030 & <0.00001\\
+& \texttt{veh.value} & -0.1840 & 0.0029 & <0.00001\\
+& \texttt{co.sign} & 0.0996 & 0.0065 & <0.00001\\
+\multirow{6}{*}{$\bm{\beta}_2$} 
+\multirow{6}{*}{$\bm{\beta}_{\pi}$} 
+& $\beta_0$ & -0.1521 & 0.0181 & <0.00001\\
+& \texttt{credit.score} & -0.1644 & 0.0170 & <0.00001\\
+& \texttt{interest.rate} & 0.5064 & 0.0199 & <0.00001\\
+& \texttt{pti} & 0.1174 & 0.0170 & <0.00001\\
+& \texttt{veh.value} & 0.1013 & 0.0166 & <0.00001\\
+& \texttt{co.sign} & 0.0074 & 0.0364 & 0.83777\\
 \bottomrule
-\multicolumn{4}{l}{ {\footnotesize PE: point estimate; SE: standard error; $n = 1{,}553$.}}
+\multicolumn{5}{l}{ {\footnotesize PE: point estimate; SE: standard error;
+$n = 19{,}993$.}}
 \end{tabular}
 }
-\label{tab:aart-results}
+\label{tab:drive-results}
 \end{wraptable}
 
 
-The most valuable aspect of the model in Table~\ref{tab:aart-results} is the
-ability to draw new economic insights that can inform public policy, lending
-practices, and consumer behavior.  As an interesting example, consumer auto
-loan contracts secured by pick-up trucks prepay more slowly that other consumer
-auto loans, ceteris paribus.  Possible interpretations for
-this are that pick-up trucks may be more associated with working vehicles or
-providing some other benefit to a borrower, like hauling, towing, or traversing
-off-road terrain.  If so, such borrowers may make repayment decisions more
-dependent on vehicle utility than borrowing terms.  This may be especially
-true for borrowers in rural communities that need pick-up trucks as utility
-vehicles.  Because these borrowers pay more slowly, all else equal, loans for
-consumers on pick-up trucks are more profitable to lenders.  Socially, then, it
-may benefit borrowers that require a pick-up truck to receive a government
-subsidy to better balance these costs.  Funding this project allows us to
-pursue this economic analysis more thoroughly and provide a deeper econometric
-analysis, helping to close gaps in the literature.  We close by noting that
-the results in Table~\ref{tab:aart-results} are for loans subject to
-left-truncation but not right-censoring.  Thus, once the proposed project in
-Section~\ref{subsec:regress-cens} is complete, it will greatly expand our
-potential applications to consider many more consumer auto loans.  This is
-evidence that the proposed three-year project is a cohesive, long-term plan
-from which the new statistical methods will then enhance economic insights.
+The fitted model is presented in Table~\ref{tab:drive-results}.
+The potential value of the preliminary model in Table~\ref{tab:drive-results}
+is the ability to draw new economic insights that can inform public policy,
+lending practices, and consumer behavior.  For example, a borrower's credit
+score can be a barrier to obtain new financing \citep{einav_2012}, and such
+studies can help guide lending practices and policies for borrowers with
+limited or no documented credit history, deep subprime credit scores, or
+related traditional risk scoring factors (e.g., payment-to-income).  Because
+DRIVE 2017-1 contains a deep subprime risk pool, it is an especially valuable
+window into better serving these consumers.  This can be especially valuable
+for consumers in rural communities that require a vehicle (and hence
+financing) to obtain reliable transportation to and from employment
+opportunities.  This can be achieved by applying the novel statistical
+methods in this proposal that allow for competing events
+({\S}\ref{subsec:regress-comp-risk}) to the relevant ABS data \citep{reg_ab2}.
 
 
+\subsubsection{Pregnancy Conception (Task 3a)}
+\label{subsec:pregnancy}
 
-
-
+[details...]
 
 \subsection{Objective 4: Statistical Software Development}
 \label{subsec:R-soft}
