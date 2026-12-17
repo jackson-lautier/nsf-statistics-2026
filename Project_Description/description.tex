@@ -1358,9 +1358,9 @@ of parameters (less than the limiting case, where $f_u = \Pr(X = u)$
 for all $\Delta + 1 \leq u \leq \xi$).  That is, \citet{lautier_AOAS}
 propose a modeling approach where $f$ follows a more traditional
 lifetime distribution, such as a {\it policy limit} (PL) geometric
-\citep{lautier_AOAS}, binomial, or PL version of the discrete
-Weibull [CITE]. A noted open problem in \citet{lautier_AOAS}, however,
-is the inflated probability density right at scheduled amortization.
+\citep{lautier_AOAS, klugman_2012}, binomial, or PL discrete
+Weibull \citep{nakagawa_1975}. A noted open problem in \citet{lautier_AOAS},
+however, is the inflated probability density right at scheduled amortization.
 To elaborate, consider a sample of $n = 1{,}553$, 37-month consumer
 auto ABS loans from \citet{aart_2017}.  We use the methods of \citet{lautier_ES} to estimate the lifetime distribution of
 prepayments.  A visual of this distribution may be found in the blue bars of Figure~\ref{fig:DPI}.  It is immediate that the estimated
@@ -1374,17 +1374,21 @@ probability density for month 39 is significantly inflated.
   \label{fig:DPI}
 \end{wrapfigure}
 
-Because of this inflation, it will be difficult to find a parametric distribution suitable to
-model this lifetime distribution.  To illustrate, we use \cite{lautier_AOAS}
-to fit a binomial distribution.  As expected, the fitted binomial distribution
+Because of this inflation, it will be difficult to find a parametric
+distribution suitable to model this lifetime distribution.  To illustrate,
+we use \cite{lautier_AOAS} to fit a binomial distribution.  As expected, the
+fitted binomial distribution
 is forced to straddle between the consistent early probabilities in months
 five through 35 and the large probability mass on month 39.  This fitted
 distribution is plotted as the black line in Figure~\ref{fig:DPI}.
-Certainly, the binomial distribution would be unsuitable for this data.
+Visually, Figure~\ref{fig:DPI} confirms the formal goodness-of-fit testing
+in \cite{lautier_AOAS} suggesting that the binomial distribution is not a
+suitable choice for this data.
 In this task, therefore, we propose a more flexible parametric
-distribution approach capable of fitting this inflated density.  The
-immediate applied value is a more accurate risk assessment of ABS cash
-flows for lenders, regulators, researchers, and investors.  Beyond
+distribution approach capable of fitting this inflated density.  When complete,
+the immediate applied value will be a more accurate risk assessment of ABS cash
+flows for lenders, regulators, researchers, and investors via improved
+lifetime modeling.  Beyond
 this, however, we can suggests various applications where a point of
 density inflation is likely known {\it a priori}, such as insurance
 settings with surrender charges [CITE], flexible rate financing [CITE],
@@ -1412,15 +1416,15 @@ the time with an inflated probability point mass, then we can write a
 two-parameter mixture distribution for the lifetime distribution, $X$,
 as follows
 \begin{equation*}
-	f^{\prime}(u \mid p_{u^{\prime}}, p) =
+	f^{\prime}(u ; p_{u^{\prime}}, p) =
 	\begin{cases}
-	(1 - p_{u^{\prime}})f(u \mid p) + p_{u^{\prime}} & u = u^{\prime}\\
-	(1 - p_{u^{\prime}})f(u \mid p) & u \neq u^{\prime}.
+	(1 - p_{u^{\prime}})f(u ; p) + p_{u^{\prime}} & u = u^{\prime}\\
+	(1 - p_{u^{\prime}})f(u ; p) & u \neq u^{\prime}.
 	\end{cases}
 \end{equation*}
 Hence, starting from \eqref{eq:h-star-base} and working from
-\citet{lautier_AOAS}, we may then write
-$h_*(u,v \mid p_{u^{\prime}}, p) =
+\citet{lautier_AOAS}, we may write
+$h_*(u,v ; p_{u^{\prime}}, p) =
 f^{\prime}(u \mid p_{u^{\prime}}, p) g_v / \alpha^{\prime}$,
 %\begin{equation}
 %	h_*(u, v \mid p_{u^{\prime}}, p) =
@@ -1429,28 +1433,29 @@ f^{\prime}(u \mid p_{u^{\prime}}, p) g_v / \alpha^{\prime}$,
 %{ \alpha^{\prime} },
 %	\label{eq:h-star-inflate}
 %\end{equation}
-where $\alpha^{\prime}$ is adjusted accordingly.  From this conditional
-density, we may then write the likelihood equation.  For example, under
-the case of left-truncation only, we have
+where the normalization term, $\alpha^{\prime}$, adjusts accordingly.
+From $h_*(\cdot ; p_{u^{\prime}}, p)$, we may then write the likelihood
+equation. For example, under the case of left-truncation only, we have
 \begin{equation}
     \mathcal{L}(\bm{g}, p, p_{u^{\prime}}) =
     \prod_{v= \Delta + 1}^{\Delta + m} \prod_{u = v}^{\omega}
     \bigg[
-    \frac{ f^{\prime}(u \mid p_{u^{\prime}}, p) g_v}{ \alpha^{\prime} }
+    \frac{ f^{\prime}(u ; p_{u^{\prime}}, p) g_v}{ \alpha^{\prime} }
     \bigg]^{
     \textstyle
     \sum_{i=1}^{n} \mathbf{1}_{(X_i, Y_i) = (u,v)}}.
     \label{eq:likelihood}
 \end{equation}
-\jpl{Stopping point}
-This is a form of a mixing distribution, of which similar likelihoods
-have been successfully optimized \citep{pawitan_2001} (see also
-Table~\ref{tab:sim-study-results}).
+This is a type of mixing distribution, of which similar likelihoods
+have been successfully optimized \citep{pawitan_2001}.
 The research team has a deep expertise in statistical computing, and
-the the M-step can utilize related previous results
-\citep{lautier_AOAS, lautier_JBES}.  Similarly, given
-\citet{lautier_JBES} handles right-censoring with regression
-coefficients, we conjecture that \eqref{eq:likelihood} can be suitably
+the initial parameter values for the likelihood optimization can utilize
+related previous results \citep{lautier_AOAS, lautier_JBES}.  Furthermore,
+the preliminary results in Table~\ref{tab:sim-study-results} include a mixing
+term, $\pi(\cdot)$, which provides an encouraging road map to maximize
+\eqref{eq:likelihood}.  Finally, \citet{lautier_AOAS, lautier_JBES} and
+the preliminary results in Table~\ref{tab:sim-study-results} all handle
+right-censoring, which suggests that \eqref{eq:likelihood} can be suitably
 generalized to accommodate right-censoring.
 
 \subsection{Objective 2: Testing Critical Assumptions}
