@@ -512,7 +512,7 @@ and Dr.\ Lucas da Cunha Godoy, an expert in statistical software (letters of col
 
 %preliminaries
 \subsection{Mathematical Preliminaries}
-
+\label{sec:math-prelim}
 
 
 %To see how left-truncation results from
@@ -1789,10 +1789,88 @@ methods in this proposal that allow for competing events
 ({\S}\ref{subsec:regress-comp-risk}) to the relevant ABS data \citep{reg_ab2}.
 
 
-\subsubsection{Pregnancy Conception (Task 3a)}
+\subsubsection{Conception (Task 3b)}
 \label{subsec:pregnancy}
 
-[details...]
+The Oxford Conception Study \citep{pyper_2006} is a randomized, controlled
+trial designed to study the potential influence on conception for women
+wishing to conceive from a device that provides such women with information
+about fertility via monitoring urinary hormones.  The lifetime random variable
+is time-to-conception, and it is measured in menstruation cycles, which may be
+approximated by one-month, discrete time units \citep{germaine_2011, kim_2012}.
+Additionally, its inclusion criteria allow women planning pregnancy that have
+been trying for less than three months.  This criterion creates a delayed
+entry or survival bias for time-to-conception lifetimes that appear in the
+study, as women who conceive quickly will not be observed.
+Finally, we may infer an upper bound on the time-to-conception
+random variable given administrative and biological limitations.
+This data therefore fits into the theoretical setting of
+Section~\ref{sec:math-prelim}, and our novel methods allow for additional
+study.
+
+\subsubsection*{Preliminary Results (Task 3b)}
+
+We have obtained a cohort of subjects from the Oxford Conception
+Study previously analyzed \citep[e.g.,][]{germaine_2011, chason_2012}.  We
+provide two preliminary steps to validate that this data may be analyzed
+using methods suitable for discrete-time, left-truncated data
+\citep[e.g.,][]{saha2023variable, lautier_AOAS, lautier_ES}.  First, we
+perform the QIDD test that we propose in Section~\ref{subsec:quasi-indep},
+and we fail to reject the null hypothesis of $X \perp_q Y$.  (This represents
+the first known independent validation of the assumptions in
+\citet{saha2023variable}.)  Second, we use \citet{abslife} to estimate the
+lifetime distribution.  The estimated hazard rates and asymptotic confidence
+intervals may be found in Table~\ref{tab:oxford-study}.
+This demonstrates that the core methods
+built from Section~\ref{sec:math-prelim} apply to data outside of consumer
+ABS bonds.  Further, the cohort of subjects from the Oxford Conception
+Study that we have obtained include several potential regression coefficients.
+Hence, we may expand on Table~\ref{tab:oxford-study} using the methods of
+\citet{lautier_JBES},
+which may offer new insights into human fertility and conception.
+
+\begin{table}[htb]
+  \vspace{-2mm}
+  \caption{
+    {\small
+      \textbf{Oxford Conception Study}.
+      Preliminary estimated hazard rates plus 95\% confidence intervals (CI)
+      for a cohort of the Oxford Conception Study \citep{germaine_2011}
+      using \citet{abslife} ($n = 251$).}
+  }
+  \centering
+  \begin{adjustbox}{max width=\textwidth}
+      %{\small
+        \begin{tabular}{crrrrrrr}
+          \toprule
+          Cycle & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+          \midrule
+          $\hat{\lambda}_n$ &
+           0.305 &
+           0.324 &
+           0.336 &
+           0.216 &
+           0.184 &
+           0.135 & 
+           0.067\\
+           95\% CI
+		  & (0.23, 0.39)
+		  & (0.25, 0.41)
+		  & (0.26, 0.42)
+		  & (0.15, 0.31)
+		  & (0.11, 0.29)
+		  & (0.07, 0.26)
+		  & (0.02, 0.23)\\
+          \bottomrule
+        \end{tabular}
+      %}
+      \end{adjustbox}
+      \label{tab:oxford-study}
+      \vspace{-2mm}
+\end{table}
+
+
+
 
 \subsection{Objective 4: Statistical Software Development}
 \label{subsec:R-soft}
