@@ -1880,68 +1880,55 @@ is our objective to create statistical software that is publicly accessible
 through user-friendly open-source R packages \citep{R_cite}.  This software
 will ensure the derived methods in this project are widely disseminated,
 especially to targeted users outside of statistics, such as economists,
-investors, and financial analysts.  As examples of
-this commitment, PI Lautier has published public github repositories of all
-data and replication code needed to reproduce his related results
-\citep{lautier_JRSSA, lautier_AOAS}.  Furthermore, a unique aspect of the
-application to ABS data is that all data is publicly available \citep{reg_ab2}.
-Therefore, our proposed open-source R packages will also include examples of
-ABS data to better illustrate how these estimation techniques may be used by
-investors, scholars, or government researchers.  As such, the software will
-be designed to be used by non-experts in statistics.
-Specifically, there will be two aspects
+finance, and health care professionals.  As examples of this commitment, PI
+Lautier has published public github repositories of all data and replication
+code needed to reproduce his related results
+\citep{lautier_JRSSA, lautier_AOAS, lautier_JBES} and is a co-author of the
+\texttt{abslife} R package \citep{abslife}.  Notably, because the ABS data is
+publicly available \citep{reg_ab2}, \texttt{abslife} provides three prepackaged
+and cleaned data sets ready for analysis.  Additionally, PI Lautier is the
+co-author of a developing manuscript to provide step-by-step instructions for
+using the \texttt{abslife} package (to undergo peer-review)
+\citep{lautier-WP9}.  In terms of this proposal, there will be two aspects
 of the methodological results developed into open-source R packages. First,
-a tool to estimate the parameters of the lifetime and left-truncation
-distributions with regression coefficients (i.e, Table~\ref{tab:aart-results}),
-which will make the later proposed economic analysis in
-Section~\ref{sec:econometric} much easier to create.
+a package to estimate the parameters of the lifetime and left-truncation
+distributions with regression coefficients
+(e.g, Table~\ref{tab:drive-results}, \cite{lautier_JBES}).
 This is a complex, algorithmic task, and its implementation will be done in a
 way that is both user-friendly and efficient (i.e., using C/C++ interfaced to
 R).  PI Chiou is an expert in the development of R software and will lead
 this project jointly with PI Lautier.
 Second, the proposed quasi-independence hypothesis tests in
 Section~\ref{subsec:quasi-indep} and \cite{lautier-WP6} will be developed
-into an open-source R package. This is especially critical because many
-end-users will be non-statistical experts, and any violation of this
-independence assumption will generate biased results.  Therefore, we will
-design automated software output that warns a user about potential assumption
-violations in a way that is clear and easy to interpret.  This will ensure
-the rigor and integrity of the research we propose remains solid, even as
-our methods are widely disseminated through this software development.
-%}
-%}
-%\label{fig:abs-life-example}
-%\end{wrapfigure}
+into an open-source R package. Once complete, there will exist a set of
+\texttt{R} packages for this proposal that address each step of the applied
+statistical analysis life cycle: provide clean data, validate assumptions,
+and perform the estimation.
+
 
 \subsubsection*{Preliminary Results (Objective 4)}
 
-\begin{wrapfigure}{r}{0.45\textwidth} 
-  \centering
-  \includegraphics[width = .9\textwidth, height = 3.8cm, trim = 0.23cm 0.2cm 0.2cm 0.2cm, clip]{abslife-fig-small} 
-  \caption{\texttt{abslife} successfully replicates \cite{lautier_JRSSA}.}
-  \label{fig:abslife}
-\end{wrapfigure}
-The foundation for the software developments proposed above is the R package
-\texttt{abslife} \citep{abslife}.  \texttt{abslife} incorporates the
-distribution estimates used in \cite{lautier_JRSSA}, which is a generalized
-version of estimation methods from
-\cite{lautier_ES, lautier_IME, lautier_2024}.  In
-Figure~\ref{fig:abslife}, we illustrate
-that \texttt{abslife} is able to replicate the main hazard rate estimation
-plus confidence intervals figure of \cite{lautier_JRSSA}.  Additionally,
-\texttt{abslife} contains example ABS lifetime data from the ABS bonds
-\cite{aart_2017}, \cite{cmax_2017}, \cite{drive_2017}, \cite{sdart_2017},
-and \cite{mbalt_2017}.  As an example of PI Lautier's ability to execute
-on funded research, \texttt{abslife} was developed using a Faculty Seed for
-Success Grant awarded by Bentley University.  Specifically, PI Lautier
-used these funds to hire the research assistant and software development
-expert, Dr.\ da Cunha Godoy.  This is evidence that the research team and
-supporting institutions have the capacity to deliver on these promised
-projects.
-Dr.\ da Cunha Godoy will also continue to collaborate
-on this project (see letters of collaboration in the supplementary
-material).
 
+The R package \texttt{abslife} will provide the foundation for the two
+new proposed packages \citep{abslife}.  It provides a generalized tool to
+estimate the hazard rate plus asymptotic confidence intervals via the methods
+of \citet{lautier_JRSSA}.  It further includes several prepackaged data sets
+and tools for financial analysis.  Nonetheless, we demonstrate in
+Table~\ref{tab:oxford-study} that \texttt{abslife} is general enough to be
+applied to any discrete, left-truncated data that fits into the framework of
+Section~\ref{sec:math-prelim}.  Additionally, we note that \citet{lautier-WP6}
+also contains public data from the Fetal Death Data Files \citep{fetal_2024},
+which may be freely included with any future package.  In other words, the
+packages will be designed to be general, spanning beyond the ABS data
+application.  The \texttt{abslife} was developed using a Faculty Seed for
+Success Grant awarded by Bentley University to PI Lautier, which indicates
+he can deliver on funded research.  PI Lautier used these funds to support
+then postdoc and software development expert, Dr.\ da Cunha Godoy.
+Dr.\ da Cunha Godoy, now an Assistant Professor in the Department of
+Statistics, Pontificia Universidad Cat\'{o}lica de Chile, will also continue
+to collaborate on this project (see letters of collaboration in the
+supplementary material).
+\jpl{Should we avoid mentioning international affiliations?}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
