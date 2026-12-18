@@ -58,7 +58,7 @@ develop a new regression-based framework that is also capable of handling
 right-censoring, (2) prove the classical nonparametric maximum likelihood
 estimator (MLE) under right-censoring and competing risks is equivalently a
 parametric MLE, (3) generalize estimation methods to also handle recurrent
-events, and (4) derive new hypothesis tests to assess the critical assumption
+events, and (4) derive new hypothesis tests to assess the working assumption
 of independence between the left-truncation and lifetime random variables.
 
 
@@ -927,31 +927,34 @@ inference methods for lifetime ABS data subject to competing risks.
 \subsubsection{Recurrent Events (Task 1c)}
 \label{subsec:rep-event}
 
-To this point, all related work in this ABS setting
+All related work in this ABS setting
 \citep{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS} has
 not considered the possibility of delinquency.
 A delinquency occurs when a borrower misses a scheduled payment.
 This is a new lifetime status that differs from a default or prepayment, and it contains
 more information than when a loan is actively paying and current.  For example,
-a delinquent loan is more likely to default, just as a hospitalized patient is
-more likely to suffer a mortality event.  Furthermore, this state of
+a delinquent loan is more likely to default. 
+% , just as a hospitalized patient is more likely to suffer a mortality event.
+Furthermore, this state of
 delinquency can occur multiple times over the life of an auto loan.  This
 occurs if a borrower misses a payment but then later makes a catch-up payment
 to pay off the overdue balance, only to miss another future payment.  It is
 very common for {\it deep subprime} borrowers \citep{lautier_JRSSA}, where the
-default rates can exceed 50\%.  For this perspective, we may treat each
-delinquency episode as a recurrent event.  Because delinquency can only be
-meaningfully defined after a loan is originated, we will address the important
-issue of left-truncation that is fundamental to all components of this
-project proposal.  Additionally, it is our objective to also account
-for right-censoring (the importance of which has been covered extensively in
-this proposal, see {\S}\ref{subsec:regress-cens}).  Completing this objective
+default rates can exceed 50\%.
+We treat each delinquency episode as a recurrent event.
+%% Because delinquency can only be meaningfully defined after a loan is originated,
+%% we will address the important
+%% issue of left-truncation that is fundamental to all components of this
+%% project proposal.  Additionally, it is our objective to also account
+%% for right-censoring (the importance of which has been covered extensively in
+%% this proposal, see {\S}\ref{subsec:regress-cens}).
+Completing this objective
 will allow our model to capture important insights into borrower behavior and
 loan performance over time that is currently missing from
 \cite{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS}.
-It is a valuable generalization for financial econometric analysis,
-especially as it relates to the proposed work in
-Section~\ref{sec:econometric}.
+%% It is a valuable generalization for financial econometric analysis,
+%% especially as it relates to the proposed work in
+%% Section~\ref{sec:econometric}.
 
 When events recur,
 a covariate may be associated with how soon the next event occurs or with how many events accumulate by a given month.
@@ -967,7 +970,7 @@ For each time scale,
 we will develop nonparametric and regression estimators,
 with and without left-truncation and right-censoring (LTRC).
 
-\noindent\textbf{Event histories}\enspace
+% \noindent\textbf{Event histories}\enspace
 Suppose $n$ independent subjects are observed from month~0 through month~$\omega$,
 with at most one event per subject per month.
 Let $T_{ik}$ be the month of the $k$th event of subject $i$,
@@ -1070,11 +1073,12 @@ Running time and gap time, in months, for subjects with $\omega=30$.}
 \label{fig:aim2c-histories}
 \end{figure}
 
-\subsubsection*{Gap-Time Model for the Next Event}
+\subsubsection*{Gap-Time Model (Task 1c)}
 
-\noindent\textbf{Nonparametric estimation of the gap-time intensities}\enspace
-With observation from month~0,
-the PWP intensity for event order $k$ is $\lambda_k(u)=\Pr(X_{ik}=u\mid X_{ik}\geq u)$.
+% \noindent\textbf{Nonparametric estimation of the gap-time intensities}\enspace
+We first estimate the PWP gap-time intensity for the $k$th event,
+$\lambda_k(u)=\Pr(X_{ik}=u\mid X_{ik}\geq u)$,
+without covariates using observations that begin at month 0.
 The identity $\Pr(X_{ik}=u)=\lambda_k(u)\Pr(X_{ik}\geq u)$ gives a separate estimating equation for each event order and gap time.
 With independent gaps,
 the solution is
@@ -1089,7 +1093,9 @@ The $k$th gap is censored at $\omega-T_{i,k-1}$,
 so censoring is associated with gap length when successive gaps are associated \citep{lin1999gap}.
 Persistent differences among subjects create this association and bias $\widehat\lambda_k(u)$ for $k\geq 2$.
 
-\noindent\textbf{Proportional intensity model}\enspace
+%% \noindent\textbf{Proportional intensity model}\enspace
+To account for the association between successive gaps,
+we extend the PWP model to a proportional intensity model with a subject frailty.
 Let $\bm{z}_i$ be a vector of baseline covariates,
 and let a gamma frailty $\gamma_i$ with mean one and variance $\theta$,
 independent of $\bm{z}_i$,
@@ -1115,7 +1121,7 @@ with standard errors (SEs) from the observed information.
 %% and pool the baseline intensities of high event orders,
 %% whose risk sets are small.
 
-\noindent\textbf{Left-truncation and right-censoring}\enspace
+%% \noindent\textbf{Left-truncation and right-censoring}\enspace
 Under LTRC,
 the order of a recorded event is known only when the number of events before month $Y_i$ is known,
 which we assume.
@@ -1135,19 +1141,22 @@ such as subject~2 in Figure~\ref{fig:aim2c-histories}b,
 also requires the month of the last one,
 without which the gap time at entry is unknown.
 
-\subsubsection*{Running-Time Model for the Cumulative Event Count}
+\subsubsection*{Running-Time Model for the Cumulative Event Count (Task 1c)}
 
-\noindent\textbf{Nonparametric estimation of the MCF}\enspace
-Write $r_t=\mathrm{E}(D_{it})=\Pr(D_{it}=1)$,
+%%\noindent\textbf{Nonparametric estimation of the MCF}\enspace
+The running-time model builds the MCF from the monthly event probability
+$r_t=\mathrm{E}(D_{it})=\Pr(D_{it}=1)$,
 which does not condition on the earlier events.
 The MCF through month $d$ is $M(d)=\mathrm{E}\{N_i(d)\}=\sum_{t=1}^d r_t$.
 To distinguish when events occur from how many accumulate,
 let $\mu=M(\omega)>0$ be the expected total count and $a_t=r_t/\mu$ the fraction of that total attributable to month $t$.
 Then $\sum_{t=1}^\omega a_t=1$ and $M(d)=\mu F(d)$,
 where $F(d)=\sum_{t=1}^d a_t$.
-The same decomposition applies under delayed entry.
+The same decomposition applies under delayed entry,
+since $M(\cdot), \mu$, and $F(\cdot)$ do not depend on the observation window.
 
-The identity $\mathrm{E}(D_{it})=a_t\mathrm{E}(K_i)$ gives a separate estimating equation $\sum_i(D_{it}-a_tK_i)=0$ for each month.
+For nonparametric estimation,
+the identity $\mathrm{E}(D_{it})=a_t\mathrm{E}(K_i)$ gives a separate estimating equation $\sum_i(D_{it}-a_tK_i)=0$ for each month.
 When at least one event is observed in the cohort,
 solving these equations and matching the mean subject total to $\mu$ gives
 \begin{equation*}
@@ -1162,10 +1171,10 @@ the marginal monthly probability is still $r_t$.
 The empirical MCF accommodates such heterogeneity without estimating individual frailties or assuming independent monthly indicators.
 
 
-\noindent\textbf{Proportional mean model}\enspace
-Let $\bm{x}_i=(1,\bm{z}_i^\top)^\top$.
-Replacing the overall mean $\mu$ in $r_t=\mu a_t$ by $\mu_i=\exp(\bm{x}_i^\top\bm\beta)$ gives a proportional mean model \citep{lin2000semiparametric},
-in which covariates change the expected count while preserving its distribution across months.
+A proportional mean model \citep{lin2000semiparametric} lets
+covariates change the expected count while preserving its distribution across months.
+The model replaces the overall mean $\mu$ in $r_t = \mu a_t$ by
+$\mu_i = \exp(\bm{x}_i^\top\bm{\beta})$ with $\bm{x}_i = (1, \bm{z}_i^\top)^\top$.
 With subject frailty $\gamma_i$,
 the model is
 \begin{equation}
@@ -1174,19 +1183,19 @@ the model is
 \end{equation}
 where the constraint $\sum_t a_t=1$ fixes the scale of the monthly weights.
 We assume $\mathrm{E}(\gamma_i\mid \bm{x}_i)=1$ so that $\mu_i$ is the marginal expected total given $\bm{x}_i$.
-Binary recording requires $\gamma_i\mu_i a_t\leq 1$ almost surely,
-which cannot be checked because frailties are unobserved.
-Estimating $\bm\beta$ and the MCF uses only the marginal probabilities $\mu_i a_t$,
-whose fitted values can be checked at observed covariate values.
-
+%% Binary recording requires $\gamma_i\mu_i a_t\leq 1$ almost surely,
+%% which cannot be checked because frailties are unobserved.
+%% Estimating $\bm\beta$ and the MCF uses only the marginal probabilities $\mu_i a_t$,
+%% whose fitted values can be checked at observed covariate values.
 Under Equation~\eqref{eq:aim2c-mean},
 the marginal monthly mean is $\mathrm{E}(D_{it}\mid \bm{x}_i)=\mu_i a_t$.
-Summing over months gives $\mathrm{E}(K_i\mid \bm{x}_i)=\mu_i$ and $M(d\mid \bm{x}_i)=\mu_i F(d)$.
+Summing over months gives $\mathrm{E}(K_i\mid \bm{x}_i)=\mu_i$ and
+$M(d\mid \bm{x}_i)=\mu_i F(d)$.
 A one-unit increase in $z_{ij}$ multiplies the expected cumulative count by $\exp(\beta_j)$ in any month with $F(d)>0$,
 holding other covariates fixed.
 
-\noindent\textbf{Estimating procedure and inference for the proportional mean model}\enspace
-The same pooled $\widehat a_t$ estimates the monthly weights,
+Estimation of the proportional mean model also
+uses the pooled $\widehat a_t$ for estimates the monthly weights,
 since $\mathrm{E}(D_{it}-a_tK_i\mid \bm{x}_i)=0$.
 For the regression step,
 $K_i-\mu_i$ has mean zero at each $\bm{x}_i$.
@@ -1199,36 +1208,33 @@ The resulting score and MCF estimate are
 \end{equation*}
 where a zero-event subject adds $-\bm{x}_i\mu_i$ to the score and the variance of $K_i$ may differ from $\mu_i$.
 
+
 For inference,
-let $\bm{U}_i$ contain the $\omega-1$ nonredundant monthly residuals and the regression equations for subject $i$.
-Let $J$ be the negative sample mean derivative of $\bm{U}_i$ with respect to the monthly weights and $\bm\beta$,
-and let $B=n^{-1}\sum_i \bm{U}_i\bm{U}_i^\top$,
-both evaluated at the estimates.
-The joint sandwich covariance $J^{-1}BJ^{-\top}/n$ retains the dependence among all observations on a subject.
-Applying the delta method to $\exp(\bm{x}^\top\widehat{\bm\beta})\widehat F(d)$ includes uncertainty in both factors and their covariance.
+a sandwich estimator gives the joint covariance of $\widehat{\bm\beta}$ and the estimated monthly weights
+without a model for the correlation among the monthly indicators of a subject.
+A model-based covariance is not available,
+because the estimating equations specify only the marginal monthly means and the variance of $K_i$ may differ from $\mu_i$.
+We will derive the sandwich estimator by stacking the monthly and
+regression equations of each subject,
+expanding the stacked equations to first order and applying a central limit theorem across independent subjects.
+The two sets of equations share no parameters but share the data of each subject,
+so the delta method for $\widehat M(d\mid\bm{x})$ uses the joint covariance of $\widehat F(d)$ and $\widehat{\bm\beta}$.
 For fixed $\omega$,
 the estimators are consistent and jointly asymptotically normal under independent sampling,
 identifiable parameters,
-finite score variances and a nonsingular expected derivative.
+finite score variances and a nonsingular expected derivative of the stacked equations.
 
-\noindent\textbf{Accelerated mean model}\enspace
-Covariates may shift the times at which events accumulate.
-We will extend the analysis to the accelerated mean model $M_i(d)=M(d\mid \bm{z}_i)=M_0\{d\exp(\bm{z}_i^\top\bm\psi)\}$ \citep{chiou2018accelerated},
-where $M_0(\cdot)$ is a nondecreasing reference MCF on $[0,\omega\max_i\exp(\bm{z}_i^\top\bm\psi)]$.
-A unit increase in $z_{ij}$ multiplies elapsed time on the reference curve by $\exp(\psi_j)$,
-holding other covariates fixed.
-For $M_i(\omega)>0$,
-write $q_{it}=\{M_i(t)-M_i(t-1)\}/M_i(\omega)$ for the fraction of the expected total in month $t$.
-The identity $\mathrm{E}(D_{it}-K_iq_{it}\mid \bm{z}_i)=0$ motivates fitting the relative increments by maximizing $\sum_{i,t}D_{it}\log q_{it}$,
-a criterion that does not depend on the overall count scale.
-We will use the equations $\sum_i \bm{x}_i\{K_i-M_i(\omega)\}=0$ to estimate the count scale and further constrain $\bm\psi$.
-Monthly records determine $M_i(\cdot)$ only at the recording times,
-so the reference MCF between those times is unspecified.
-We will establish conditions on the covariates under which $\bm\psi$ is identified.
 
-\noindent\textbf{Left-truncation and right-censoring}\enspace
-With earlier events admitted,
-assume $W_i$ is independent of $N_i(\cdot)$ given $(\gamma_i,\bm{x}_i)$,
+%% \noindent\textbf{Accelerated mean model}\enspace
+Covariates may also shift the times at which events accumulate.
+We will extend the analysis to the accelerated mean model $M_i(d)=M_0\{d\exp(\bm{z}_i^\top\bm\psi)\}$ \citep{chiou2018accelerated},
+in which a unit increase in $z_{ij}$ multiplies elapsed time on a nondecreasing reference MCF $M_0(\cdot)$ by $\exp(\psi_j)$.
+We will fit the relative monthly increments of $M_i(\cdot)$ separately from the overall count scale
+and establish conditions on the covariates under which $\bm\psi$ is identified.
+
+% \noindent\textbf{Left-truncation and right-censoring}\enspace
+Under LTRC with earlier events admitted,
+we assume that $W_i$ is independent of $N_i(\cdot)$ given $(\gamma_i,\bm{x}_i)$,
 so entry and censoring may be associated with $\gamma_i$.
 Summing over $W_i$ yields
 \begin{equation*}
@@ -1257,13 +1263,12 @@ windows must cover the target months and connect them by overlap in months of po
 With window fractions bounded away from zero,
 we will establish the joint asymptotic normality that supports sandwich SEs,
 which include the uncertainty in $\widehat A_i$.
-Under acceleration,
-$q_{it}$ replaces $a_t$ and the window fraction becomes $\{M_i(C_i)-M_i(Y_i-1)\}/M_i(\omega)$ in both equations.
+%% Under acceleration,
+%% $q_{it}$ replaces $a_t$ and the window fraction becomes $\{M_i(C_i)-M_i(Y_i-1)\}/M_i(\omega)$ in both equations.
 
 \subsubsection*{Preliminary Results (Task 1c)}
 
-\noindent\textbf{Gap-time study}\enspace
-We simulated 500 cohorts at each $n=200,400,800$,
+The gap-time study simulated 500 cohorts at each $n=200,400,800$,
 observed from month~0 with $\omega=30$,
 independent $z_{i1}\sim\mathrm{Bernoulli}(0.5)$ and $z_{i2}\sim\mathrm{Uniform}(0,1)$
 with coefficients $\phi_1=\log 1.25$ and $\phi_2=\log 0.80$,
@@ -1275,51 +1280,9 @@ We applied the proposed procedure to each cohort.
 \begin{table}[htb]
 \caption{
 {\small
-\textbf{Proportional Intensity Simulation Study}.
-Summaries of $\widehat{\bm\phi}$.}
-}
-\label{tab:aim2c-gap}
-\centering
-\small\setlength{\tabcolsep}{3pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l *{3}{rrrr}@{}}
-\toprule
- & \multicolumn{4}{c}{$n=200$} & \multicolumn{4}{c}{$n=400$} & \multicolumn{4}{c}{$n=800$}\\
-\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
- & Bias & ESE & ASE & CP & Bias & ESE & ASE & CP & Bias & ESE & ASE & CP\\
-\midrule
-$\phi_1$ & 0.001 & 0.132 & 0.129 & 95.4 & 0.002 & 0.096 & 0.091 & 93.0 & 0.002 & 0.062 & 0.065 & 95.6\\
-$\phi_2$ & 0.002 & 0.227 & 0.225 & 95.4 & 0.003 & 0.166 & 0.158 & 93.4 & 0.004 & 0.105 & 0.112 & 96.6\\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-Table~\ref{tab:aim2c-gap} summarizes the bias,
-empirical SE (ESE),
-mean SE (ASE) and coverage percentage (CP) of nominal 95\% confidence intervals for $\widehat{\bm\phi}$.
-The biases of $\widehat{\bm\phi}$ and $\widehat\theta$ are small relative to the ESEs,
-the ASEs are close to the ESEs,
-and the CPs are near 95\%.
-Without the frailty,
-selection of the later risk sets \citep{shi2025new} attenuates both coefficients by about 0.05 at every $n$.
-
-\noindent\textbf{Running-time study}\enspace
-As in the gap-time study,
-cohorts were observed from month~0 with the same sample sizes and covariates,
-and we set $\mu_i=\exp(\beta_0+z_{i1}\beta_1+z_{i2}\beta_2)$ with $\beta_0=\log 2.6$,
-$\beta_1=\log 1.25$ and $\beta_2=\log 0.80$.
-We chose $a_t=(30+t)/1365$ so the event counts increase gradually over follow-up.
-Independently of $\bm{x}_i$,
-the frailty was uniform on $(0,2)$ with mean one,
-which kept every monthly event probability $\gamma_i\mu_i a_t$ below 0.29.
-Conditional on $(\bm{x}_i,\gamma_i)$,
-monthly indicators were independent Bernoulli draws from Equation~\eqref{eq:aim2c-mean}.
-We fitted each cohort by the proposed estimating procedure with sandwich SEs.
-
-\begin{table}[htb]
-\caption{
-{\small
-\textbf{Proportional Mean Simulation Study}.
-Summaries of $\widehat{\bm\beta}$.}
+\textbf{Recurrent Event Simulation Studies}.
+Summaries of $\widehat{\bm\phi}$ for the proportional intensity model in the upper panel
+and of $\widehat{\bm\beta}$ for the proportional mean model in the lower panel.}
 }
 \label{tab:aim2c-sim}
 \centering
@@ -1330,6 +1293,11 @@ Summaries of $\widehat{\bm\beta}$.}
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
  & Bias & ESE & ASE & CP & Bias & ESE & ASE & CP & Bias & ESE & ASE & CP\\
 \midrule
+\multicolumn{13}{@{}l}{\textit{Proportional intensity model}}\\
+$\phi_1$ & 0.001 & 0.132 & 0.129 & 95.4 & 0.002 & 0.096 & 0.091 & 93.0 & 0.002 & 0.062 & 0.065 & 95.6\\
+$\phi_2$ & 0.002 & 0.227 & 0.225 & 95.4 & 0.003 & 0.166 & 0.158 & 93.4 & 0.004 & 0.105 & 0.112 & 96.6\\
+\midrule
+\multicolumn{13}{@{}l}{\textit{Proportional mean model}}\\
 $\beta_0$ & 0.001 & 0.135 & 0.129 & 93.4 & $-0.002$ & 0.097 & 0.091 & 94.0 & $-0.002$ & 0.063 & 0.065 & 96.0\\
 $\beta_1$ & 0.006 & 0.120 & 0.116 & 93.6 & $-0.001$ & 0.088 & 0.082 & 92.2 & 0.002 & 0.059 & 0.058 & 95.6\\
 $\beta_2$ & $-0.018$ & 0.204 & 0.201 & 94.2 & $-0.005$ & 0.155 & 0.142 & 93.8 & $-0.001$ & 0.097 & 0.101 & 95.2\\
@@ -1337,17 +1305,32 @@ $\beta_2$ & $-0.018$ & 0.204 & 0.201 & 94.2 & $-0.005$ & 0.155 & 0.142 & 93.8 & 
 \end{tabular*}
 \end{table}
 
-In Table~\ref{tab:aim2c-sim},
-the estimation $\widehat{\bm\beta}$ yeilds small biases
-and the sandwich ASEs are close to the ESEs.
+
+The upper panel of Table~\ref{tab:aim2c-sim} summarizes the bias,
+empirical SE (ESE),
+mean SE (ASE) and coverage percentage (CP) of nominal 95\% confidence intervals for $\widehat{\bm\phi}$.
+The biases of $\widehat{\bm\phi}$ and $\widehat\theta$ are small relative to the ESEs,
+the ASEs are close to the ESEs,
+and the CPs are near 95\%.
+Without the frailty,
+selection of the later risk sets \citep{shi2025new} attenuates both coefficients by about 0.05 at every $n$.
+
+The running-time study kept the same configuration as the gap-time study,
+but set $\mu_i=\exp(\beta_0+z_{i1}\beta_1+z_{i2}\beta_2)$ with $\beta_0=\log 2.6$,
+$\beta_1=\log 1.25$ and $\beta_2=\log 0.80$.
+We chose $a_t=(30+t)/1365$ so the event counts increase gradually over follow-up.
+Independently of $\bm{x}_i$,
+the frailty was uniform on $(0,2)$ with mean one,
+which kept every monthly event probability $\gamma_i\mu_i a_t$ below 0.29.
+Conditional on $(\bm{x}_i,\gamma_i)$,
+monthly indicators were independent Bernoulli draws from Equation~\eqref{eq:aim2c-mean}.
+We fitted each cohort by the proposed estimating procedure with sandwich SEs.
+In the lower panel of Table~\ref{tab:aim2c-sim},
+$\widehat{\bm\beta}$ has small biases with sandwich ASEs close to the ESEs.
 Coverage for $\beta_1$ and $\beta_2$ stays close to the nominal level,
-which gives preliminary support for the sandwich approximation.
-The root mean squared error (RMSE) of the estimated monthly weights,
-computed from the squared errors $(\widehat a_t-a_t)^2$ across the $\omega$ months and the 500 cohorts,
-approximately halves when $n$ quadruples,
-which is consistent with root-$n$ convergence.
-We will repeat both studies under LTRC,
-with windows that start after month~0 or end before month~$\omega$.
+which supports the sandwich approximation.
+%% We will repeat both studies under LTRC,
+%% with windows that start after month~0 or end before month~$\omega$.
 
 \subsubsection{Density Probability Inflation (Task 1d)}
 \label{subsec:dens-inflate}
@@ -1458,20 +1441,18 @@ the preliminary results in Table~\ref{tab:sim-study-results} all handle
 right-censoring, which suggests that \eqref{eq:likelihood} can be suitably
 generalized to accommodate right-censoring.
 
-\subsection{Objective 2: Testing Critical Assumptions}
+\subsection{Objective 2: Testing Quasi-Independence Assumptions}
 \label{subsec:quasi-indep}
 
-\jpl{Rename this {\it Quasi-independence} or {\it Robustness}?
-Don't use the word ``critical''.}
 
 \subsubsection{Quasi-Independence Testing (Task 2a)}
 
-A central assumption underpinning the estimation procedures of all previous
+A working assumption of the estimation procedures of all previous
 results \citep[e.g.,][]{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024,
 lautier_AOAS} and the proposed work in Sections~\ref{sec:estimation} and
 \ref{sec:econometric} is that the lifetime and left-truncation random variable
 are independent.
-This assumption is essential not only for identifying the joint distribution
+The assumption is used not only for identifying the joint distribution
 \eqref{eq:h-star-base} but also for ensuring consistent estimation and valid
 inference.
 When the assumption is violated, inference will be biased,
@@ -1485,44 +1466,45 @@ For example, auto sales are often influenced by seasonal factors
 \citep{ramey_2006}, which may create a connection between auto prepayments
 (lifetimes) and new auto purchases (from which the left-truncation time is
 derived \citep{lautier_ES}).  Existing tests for quasi-independence
-\citep[e.g.,][]{tsai_1987, martin2005testing, chiou2018permutation} were
-developed for continuous-time, truncated data and therefore
+\citep[e.g.,][]{tsai_1987, martin2005testing, chiou2018permutation}
+were developed for continuous-time, truncated data and 
 do not apply to the discrete time setting of auto ABS data studied in this
 proposal.
 
 
-Existing tests for quasi-independence such as the permutation procedures
-of \citet{tsai_1987} and \citet{chiou2018permutation} rely on being able to
-order event and truncation times so that permutations of the ranks generate
-a valid null distribution. In the discrete setting of auto ABS data, many
-loans share identical event and left-truncation times, however.  Hence,
-permuting labels often leaves the rank structure essentially unchanged,
-which causes the permutation
-distribution to degenerate and invalidates the testing procedure.
-Beyond this, different tests based on conditional Kendall's tau
-\citep{martin2005testing} are also rank-based and similarly depend on
-distinct and orderable event and truncation times.
-While numerical adjustments for conditional Kendall's tau based tests can
-be applied \citep{amerise2015correction}, the heavy ties in our auto ABS data
-may still lead to unstable test statistics and variance estimators.
-Finally, transformation model based approaches
-\citep{chiou2019transformation, qian2022transformation}
-assume a normal working model for the transformed failure time so that
-testing quasi-independence reduces to testing zero correlation.
-This normality-based equivalence does not hold for the discrete,
-non-normal loan lifetimes observed in auto ABS data \citep{lautier_ES}.
-This known gap in the literature underscores the need for a
-discrete time, {\it quasi-independence} test tailored to the structure of
-auto ABS loan data.
+%% Existing tests for quasi-independence such as the permutation procedures
+%% of \citet{tsai_1987} and \citet{chiou2018permutation} rely on being able to
+%% order event and truncation times so that permutations of the ranks generate
+%% a valid null distribution. In the discrete setting of auto ABS data, many
+%% loans share identical event and left-truncation times, however.  Hence,
+%% permuting labels often leaves the rank structure essentially unchanged,
+%% which causes the permutation
+%% distribution to degenerate and invalidates the testing procedure.
+%% Beyond this, different tests based on conditional Kendall's tau
+%% \citep{martin2005testing} are also rank-based and similarly depend on
+%% distinct and orderable event and truncation times.
+%% While numerical adjustments for conditional Kendall's tau based tests can
+%% be applied \citep{amerise2015correction}, the heavy ties in our auto ABS data
+%% may still lead to unstable test statistics and variance estimators.
+%% Finally, transformation model based approaches
+%% \citep{chiou2019transformation, qian2022transformation}
+%% assume a normal working model for the transformed failure time so that
+%% testing quasi-independence reduces to testing zero correlation.
+%% This normality-based equivalence does not hold for the discrete,
+%% non-normal loan lifetimes observed in auto ABS data \citep{lautier_ES}.
+%% This known gap in the literature underscores the need for a
+%% discrete time, {\it quasi-independence} test tailored to the structure of
+%% auto ABS loan data.
 
 
-To fill this methodological gap, we propose two complementary hypothesis tests tailored to discrete time. The first is a likelihood ratio test (LRT) that
+To fill this methodological gap,
+we developed two complementary hypothesis tests tailored to discrete time. The first is a likelihood ratio test (LRT) that
 compares a fully unrestricted joint distribution for the lifetime and
 left-truncation random variables with the quasi-independent model implied by the
 conditional joint mass function $h_\ast(u, v)$ in~\eqref{eq:h-star-base}.
 Let $N_{uv} = \sum_{i = 1}^n\mathrm{I}(X_i = u, Y_i = v)$ be the observed
-counts of pairs $(X_i, Y_i)$ over the observable region $\{(u, v): Y \le X\}$.
-(For ease of exposition, assume only left-truncation is present.)
+counts of pairs $(X_i, Y_i)$ over the observable region
+$\{(u, v): v \le u\}$.
 Under quasi-independence, the restricted likelihood is
 \begin{equation*}
   \mathcal{L}_1(f, g) = % \prod_{v \le u} \{h_\ast(u, v)\}^{N_{uv}} =
@@ -1530,9 +1512,9 @@ Under quasi-independence, the restricted likelihood is
 \end{equation*}
 where the marginal probability mass functions, $f_u$ and $g_v$,
 can be consistently estimated using the method of \citet{lautier_ES}.
-We term $\mathcal{L}_1$ a restricted likelihood because, under
-quasi-independence, the joint probabilities are factorized into the product of
-marginals and yields a constrained version of the multinomial model. 
+%% We term $\mathcal{L}_1$ a restricted likelihood because, under
+%% quasi-independence, the joint probabilities are factorized into the product of
+%% marginals and yields a constrained version of the multinomial model. 
 In the unrestricted model, we no longer impose the quasi-independence
 factorization and instead treat $p_{uv} = h_\ast(u, v)$ as free parameters on
 the observable region, subject to $\sum_{v \le u} p_{uv} = 1$.
@@ -1540,46 +1522,50 @@ The corresponding unrestricted likelihood is then
 \begin{equation*}
   \mathcal{L}_2(p) = \prod_{v \le u} p_{uv}^{N_{uv}}.
 \end{equation*}
-We conjecture that, under quasi-independence, the likelihood ratio statistic
+We prove that, under quasi-independence, the likelihood ratio statistic
 \begin{equation*}
-  2\log\frac{\mathcal{L}_2(\widehat p)}{\mathcal{L}_1(\widehat f, \widehat g)} \longrightarrow_{d} \chi^2_{\nu},
+  \Lambda_n = 2\log\frac{\mathcal{L}_2(\widehat p)}{\mathcal{L}_1(\widehat f, \widehat g)} \longrightarrow_{d} \chi^2_{\nu},
 \end{equation*}
-where the degrees of freedom $\nu$ corresponds to the number of independence constraints, $\widehat p_{uv} = N_{uv} / n$ is the natural estimator for
-$p_{uv}$, and $(\widehat f_u, \widehat g_v)$ are the MLEs of $(f_u, g_v)$ via \cite{lautier_ES}.  This likelihood ratio
-therefore serves as a test statistic for
-quasi-independence, and we expect its value to be large when $h_{\ast}$ departs substantially from the quasi-independence structure.
+where the degrees of freedom $\nu$ corresponds to the number of independence constraints,
+$\widehat p_{uv} = N_{uv} / n$ is the natural estimator for
+$p_{uv}$, and $(\widehat f_u, \widehat g_v)$ are the MLEs of $(f_u, g_v)$ \citep{lautier_ES}.
+Large values of $\Lambda_n$ indicate that $h_{\ast}$ departs from
+the quasi-independence structure.
+The proof and an extension of the test to right-censoring appear in \citet{lautier-WP6}.
+
+
+
+Small samples call for an adjustment of $\Lambda_n$,
+because left-truncation leaves few subjects at risk near the boundary of the observable region
+and cells with $N_{uv} = 0$ inflate the Type I error.
+Adding one pseudo-observation to each empty cell controls the Type I error,
+but the adjusted test is conservative when $n$ is small relative to the number of cells.
+To reduce the conservatism,
+we will study the replacement of $\nu$ with $\nu - n_0$ for $n_0$ empty cells against a parametric bootstrap.
 
 
 As a second approach, we develop a modified chi-square test that parallels
 classical contingency table methods but is adapted to the left-truncated
 support and discreteness of the event-time grid.
 Under quasi-independence, we can construct expected counts for the number of
-observations with $(X_i, Y_i) = (u, v)$ as $E_{uv} = n\widehat h^\ast(u, v)$,
-where $\widehat h^\ast(u, v)$ is the consistent estimator from
+observations with $(X_i, Y_i) = (u, v)$ as $\widehat N_{uv} = n\widehat h_\ast(u, v)$,
+where $\widehat h_\ast(u, v)$ is the consistent estimator from
 \citet{lautier_ES}.
 We then define the Pearson-type statistic
-$Q = \sum_{v \le u} \frac{(N_{uv} - E_{uv})^2}{E_{uv}}$
-and conjecture that $Q \longrightarrow_{d} \chi^2_{\nu^\prime}$
-for a suitable degrees of freedom, $\nu^\prime$.
-This statistic serves as a test for quasi-independence and we expect its
-value to be large when the quasi-independent assumption is violated.
+$Q = \sum_{v \le u} \frac{(N_{uv} - \widehat N_{uv})^2}{\widehat N_{uv}}$
+and show that $Q$ has the same $\chi^2_{\nu}$ limit as $\Lambda_n$
+and extends to right-censoring through inverse probability weights,
+which remove the residual inflation that censored pairs cause in the cells at the censoring time.
+Expected counts near zero at the boundary of the observable region can inflate $Q$,
+so we will pool boundary cells until every expected count exceeds a preset minimum and derive the limit of the pooled statistic.
 
 
-The proposed chi-square test complements the LRT.
-In particular, it relies only on the factorization implied by quasi-independence
-and not on the full parametric lifetime model.
-We therefore expect it to maintain more stable Type I error
-when the working lifetime model is mildly misspecified.
-Moreover, the chi-square approach decomposes into cellwise residuals that
+The proposed chi-square test complements the LRT,
+because $Q$ decomposes into cellwise residuals that
 indicate which combinations of left-truncation time and lifetime contribute
 the most to a rejection of the null hypothesis.
-The chi-square formulation also links the proposed test to the familiar
-Pearson test for independence in contingency tables, which aids interpretation
-and implementation benefits.  When the sample size is large, however, as is
+When the sample size is large, however, as is
 often the case in auto ABS data, the LRT often achieves higher power.
-Together, these two tests provide rigorous, computationally efficient tools
-for evaluating quasi-independence in discrete-time, left-truncated survival
-settings for a single event time.
 
 %\begin{wrapfigure}{c}{0.6\textwidth}
 %\includegraphics[width=0.9\linewidth]{abslife-fig-small}
@@ -1597,14 +1583,15 @@ allowing the lifetime distribution to include multiple cause-specific components
 In discrete-time competing risks, each observed event time is paired with a
 cause indicator, and the joint distribution of the left-truncation time, event
 time, and event type remains finite and fully parameterizable.
-Specifically, extending the LRT involves replacing the single-event
-joint probability table with a set of cause-specific probability mass functions
-and evaluating whether the joint distribution factors into the product of the
-left-truncation distribution and the cause-specific lifetime distributions.
-Similarly, the chi-square–type test statistic can be generalized by
-constructing expected cell counts for each cause using the quasi-independent
-marginals and then comparing them to the observed left-truncated frequency
-table indexed by both time and cause.  This generalization also falls under
+%% Specifically, extending the LRT involves replacing the single-event
+%% joint probability table with a set of cause-specific probability mass functions
+%% and evaluating whether the joint distribution factors into the product of the
+%% left-truncation distribution and the cause-specific lifetime distributions.
+%% Similarly, the chi-square–type test statistic can be generalized by
+%% constructing expected cell counts for each cause using the quasi-independent
+%% marginals and then comparing them to the observed left-truncated frequency
+%% table indexed by both time and cause.
+This generalization also falls under
 this objective.
 
 \subsubsection*{Preliminary Results (Task 2a)}
@@ -1612,7 +1599,8 @@ this objective.
 We conduct a preliminary simulation study to compare the proposed LRT and
 modified chi-square tests of quasi-independence. Pairs $(X, Y)$ were generated
 from a normal copula model for discrete margins, with the dependence level
-determined by Kendall's tau \citep{barbiero2017r}.
+determined by the pre-truncation Pearson correlation, $\rho$ \citep{barbiero2017r}.
+%% Kendall's tau \citep{barbiero2017r}.
 In this study, $Y$ followed a discrete uniform distribution on $\{0,\dots,5\}$
 and $X$ followed a discrete uniform distribution on $\{0,\dots,15\}$.
 To create a censoring scenario, we additionally imposed a right-censoring time
@@ -1622,16 +1610,16 @@ and adjusted the simulation to preserve post-truncation sample sizes of
 $n = 400$, $800$, and $1{,}600$.
 Empirical rejection probabilities were estimated from 5{,}000 replications for
 each combination of sample size and dependence level, and are summarized in
-Figure~\ref{fig:tests}. Across a range of values of Kendall's tau from
-independence to moderate positive dependence, both test statistics maintained
+Figure~\ref{fig:tests}. Across values of $\rho$ from $-0.8$ to $0.8$, 
+both test statistics maintained
 empirical Type I error close to the nominal level under quasi-independence and
 exhibited increasing power as the dependence between $X$ and $Y$ strengthened.
 The LRT generally achieved higher power, while the chi-square
 test showed slightly better control of Type I error in smaller samples. These
 results are consistent with the broader simulation evidence reported in
-\cite{lautier-WP6}, and they may be used to validate the critical assumption
-of independence between $X$ and $Y$ that underpins the objectives of this
-project.
+\cite{lautier-WP6}.
+%% and they may be used to validate the critical assumption
+%% of independence between $X$ and $Y$ that underpins the objectives of this project.
 
 \begin{figure}[htb]
     \includegraphics[width=\textwidth]{tests}
@@ -2019,10 +2007,12 @@ so the proposed work will also enrich the curriculum by supplying real data exam
 computational demonstrations, and methodological case studies that can be incorporated into classroom instruction.
 In addition to these classroom and research activities,
 the PIs will present and participate in local American Statistical Association chapter meetings and related professional events.
-With each PI's home institution located near a major financial district,
-these local meetings tend to attract statisticians, data scientists, and business professionals from a range of financial institutions.
-These interactions provide two way exchange, expose students to real world analytics problems in the financial sector,
-and broaden the impact of the proposed methods beyond academia.
+%% With each PI's home institution located near a major financial district,
+%% these local meetings tend to attract statisticians, data scientists, and business professionals from a range of financial institutions.
+%% These interactions provide two way exchange, expose students to real world
+Both home institutions are near major financial districts,
+so these meetings expose students to analytics problems in the financial sector
+and carry the proposed methods beyond academia.
 
 
 
