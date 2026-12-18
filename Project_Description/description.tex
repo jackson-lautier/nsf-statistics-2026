@@ -43,50 +43,76 @@
 
 \subsection{Project Overview}
 
-Survival analysis is a well-established field with a long history of notable
-results when the lifetime random variable of interest may be assumed to be
-continuous \citep{klein_2003}.  Furthermore, methods to handle continuous
-lifetime data subject to random left-truncation have a similar history
+Survival analysis for a continuous life random variable is a classic
+field of statistics \citep{klein_2003}.  When the continuous lifetime
+of interest has a conditional survival bias, known as left-truncation,
+there is a similar history of venerable results
 \citep[e.g.,][]{woodroofe_1985, tsai_1987, wang_1989, huang_1995}.
-If the lifetime of interest is subject to random
-left-truncation but cannot be assumed to be continuous, however, then there
-is an outstanding gap in the statistical literature \citep{lautier_ES}.  This
-project will derive new methodological results in the statistical field of
-survival analysis that begin with the relatively unexplored combination of discrete
-lifetime data subject to random left-truncation.  Specifically, we will (1)
-develop a new regression-based framework that is also capable of handling
-right-censoring, (2) prove the classical nonparametric maximum likelihood
-estimator (MLE) under right-censoring and competing risks is equivalently a
-parametric MLE, (3) generalize estimation methods to also handle recurrent
-events, and (4) derive new hypothesis tests to assess the working assumption
-of independence between the left-truncation and lifetime random variables.
+Despite this long history, there remains limited study when the
+lifetime of interest follows discrete-time and is simultaneously
+subject to left-truncation \citep{lautier_ES}.  The purpose of this
+project, therefore, will be to achieve needed advancements in
+statistical methods suitable for discrete time-to-event data that is
+observed under a left-truncated survival bias.  Specifically, we will
+(1) develop a new regression-based framework suitable for competing
+risks, (2) generalize lifetime models to handle recurrent events,
+(3) generalize lifetime models to handle observed density inflation,
+(4) prove the classical nonparametric maximum likelihood estimator
+(MLE) under competing risks is equivalently a parametric MLE, (5)
+derive new hypothesis tests to assess the plausibility of the common
+assumption of independence between the lifetime and left-truncation
+random variables, and (6) generalize regression-based lifetime models
+to allow for correlation between the lifetime and left-truncated random
+variables.
 
 
-These new statistical methods are necessary to properly analyze consumer loan
-data contained with asset-backed securities (ABS).  Successfully completing this
-work will enhance the ability to understand consumer loan behavior and assess
-financial risk.  Therefore, we also propose two new financial econometric
-studies using our newly developed statistical methods: (1) an applied study to
-better understand how consumers elect to prepay their auto loans to improve
-understanding of borrower prepayment behavior, which is understudied
-\citep{lautier_JRSSA},
-and (2) a more flexible method to allow the estimated lifetime density to
-capture the inflated
-probability observed at the month a loan is scheduled to end, which will improve
-cash flow modeling for ABS investors.
+These advancements in the field of statistics are necessary to properly
+handle the discrete, left-truncated data that routinely occur in the
+life and social sciences.  For example, experimental design in a
+time-to-conception study may result in delayed entry, as subjects
+enter only after trying to conceive for some period of time
+\citep[e.g.,][]{pyper_2006}.  The lifetime of interest can be tracked
+in menstrual cycles, which can be interpreted as discrete time units
+\citep{germaine_2011}.  Additionally, fetal death lifetimes are
+measured in a discrete time scale (e.g., weeks, months), and the
+record keeping process may result in a left-truncated sample
+\citep{fetal_2024}.  Finally, consumer auto loan lifetimes are measured
+in the discrete time unit of monthly payments received.  If such loans
+are found in asset-backed securities (ABS), then the lifetime data will
+be further subject to left-truncation \citep[e.g.,][]{lautier_AOAS}.
+\jpl{Add Steven's example using heart disease.}
+When complete, the proposed methods in this project will enhance the
+ability of economists, health care professionals, and regulatory
+agencies to understand fertility, infant mortality, heart disease,
+consumer behavior, and related financial risks.  To this end, we also
+propose two applied studies: (1) modeling consumer auto loans written
+on low credit score (i.e., {\it deep subprime}) borrowers known to
+default at a high-rate and (2) modeling time-to-conception data from
+the Oxford Conception Study \citep{pyper_2006}.
 
 
-Finally, we will produce new,
-open-source statistical software to utilize these novel methods that is
-designed to be used by non-statistical experts.  We have access to all
-necessary data, and it may be freely shared within the planned open-source
-statistical software.  This is an integrated, three-year project that will
-supply new methods in discrete time survival analysis necessary to accurately
-estimate the lifetime distribution of consumer loans.  The broader impact of
-this work will generate economic savings for individual, American auto
-consumers, reduce financial risk for investors, provide new tools for both
-statistical and non-statistical experts, and provide student training through
-research supervision and curriculum enhancement.  
+Finally, we will produce new, open-source statistical software to 
+utilize these novel methods that is designed to be used by
+non-statistical experts.  Examples of relevant data are publicly
+available across fields \citep[e.g.,][]{reg_ab2, fetal_2024}, and
+related research by the PI and CO-PI has routinely made such data and
+replication code freely available
+\citep[e.g.,][]{lautier_JRSSA, lautier_AOAS, lautier_JBES,
+lautier-WP6}.  Thus, relevant data spanning fields may be freely shared
+within the planned open-source statistical software.  This will
+promote both the use and understanding of the research proposed in
+this project to a wide audience.  Taken together, we propose an
+integrated, three-year project that will supply new methods in discrete
+time survival analysis necessary to accurately estimate the lifetime
+distribution of interest across disciplines.  The broader impact of
+this work has the potential to generate economic savings for 
+individual, American auto consumers, reduce financial risk for 
+investors, increase understanding of both conception and fetal health,
+increase understanding of heart disease \jpl{check with Steve}, provide
+new tools for both statistical and non-statistical experts, and provide
+student training through research supervision and curriculum 
+enhancement.  
+
 
 \subsection{Background: Lifetime Data and Securitizaton}
 
@@ -2003,6 +2029,7 @@ supplementary material).
 %
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\jpl{Increase fertility}
 {\bf Enhancing Economic Competitiveness}.
 As of this writing, the average price of a new car in the U.S. exceeds
 \$50{,}000 \citep{new_car_price}.  This is prohibitively costly to the
