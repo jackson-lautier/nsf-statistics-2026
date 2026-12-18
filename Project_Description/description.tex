@@ -1636,7 +1636,75 @@ quasi-independence across sample sizes and dependence levels ($\rho$).}
 
 \subsubsection{Correlated Lifetimes (Task 2b)}
 
-\jpl{Introduce project with Yael.}
+For a situation where the quasi-independence may not hold, it is desirable to
+produce a more flexible estimation framework that allows for potential
+dependence between $X$ and $Y$.  To do so, define
+$p_u = \Pr(X = u \mid \bm{z})$, where $\bm{z}$ is a vector of covariates, and
+$q_{uv} = \Pr(X = u, Y = v \mid \bm{z})$.  Hence, without assuming
+$X \perp_q Y \mid \bm{z}$, we have $p_u = \sum_{v} q_{uv}$.  This is our
+regression target, the event-time distribution of $X$ before the selection
+bias introduced by left-truncation.  We propose to regress on the cumulative
+distribution function (cdf) of $X$, as
+$\text{logit} F_u = a_u + \bm{z}^{\top} \bm{\beta}$, where the intercepts are
+ordered $a_{\Delta + 1} < \ldots < a_{\xi - 1}$ to ensure $F_u$ increases
+with $u$.  We then have $p_u = F_u - F_{u-1}$.  Further, we assume that $Y$
+does not depend on $\bm{z}$, which retains the parameterization $\bm{g}$.
+This assumption does not imply $X \perp_q Y$.  To model dependence, let
+$C_{\varphi}$ be a parametric copula.  If we let $G$ denote the cdf of $Y$,
+then the joint cdf is
+$\Pr(X \leq u, Y \leq v \mid \bm{z}) = C_{\varphi}(F_u, G_v)$.  The advantage
+of this approach is that
+\begin{equation*}
+	q_{uv} = C_{\varphi}(F_u, G_v) - C_{\varphi}(F_{u-1}, G_v)
+	- C_{\varphi}(F_u, G_{v-1}) + C_{\varphi}(F_{u-1}, G_{v-1}).
+\end{equation*}
+Attractively, the independence copula, $C(a, b) = ab$ reduces the above
+framework back into the setting where $X \perp_q Y$.  By interpretation, if
+we define a baseline distribution at $\bm{z} = 0$ by $F_0(u)$, then, for
+$u < \xi$, $a_u = \text{logit} F_0(u)$.  Hence,
+\begin{equation*}
+	\frac{ F_u }{ 1 - F_u } = \exp( \bm{z}^{\top} \bm{\beta} )
+	\frac{ F_0(u) }{1 - F_0(u) }
+	\implies
+	F_u = \frac{ \exp( \bm{z}^{\top} \bm{\beta} ) F_0(u) }
+	{1 + (\exp( \bm{z}^{\top} \bm{\beta} ) - 1) F_0(u) }.
+\end{equation*}
+Therefore, $\bm{z}^{\top}\bm{\beta} > 0 \implies F_u \geq F_0(u)$.  That is,
+a positive linear predictor shifts the event-time distribution toward earlier
+events.
+
+\subsubsection*{Preliminary Result (Task 2b)}
+
+As a starting point, we assume the sample data takes the form of
+$\mathcal{S}_n$ such that $R_i$ may take only one event type,
+$\mathcal{S}_n^{\prime} = \{(Y_i, T_i, D_i; \bm{z}_i)\}_{1 \leq i \leq n}$.
+Hence, the model parameters are
+$\bm{\Theta}_c = (\bm{a}, \bm{\beta}, \bm{g}, \varphi)$, where
+$\bm{a} = (a_{\Delta + 1}, \ldots, a_{\xi - 1})^{\top}$.  If we define the
+normalization probability accordingly, $\alpha(\bm{z}_i; \bm{\Theta}_c)$,
+then the likelihood takes the form
+\begin{equation}
+	\mathcal{L}( \mathcal{S}_n^{\prime} \mid \bm{\Theta}_c)
+	=
+	\prod_{i = 1}^{n}
+	\bigg( \frac{ q(T_i, Y_i; \bm{z}_i, \bm{\Theta}_c) }
+	{ \alpha(\bm{z}_i; \bm{\Theta}_c) }
+	\bigg)^{D_i}
+	\bigg(
+	\frac{ \sum_{u \geq T_i + 1} q(u, Y_i; \bm{z}_i, \bm{\Theta}_c) }
+	{ \alpha(\bm{z}_i; \bm{\Theta}_c) }
+	\bigg)^{1 - D_i}.
+	\label{eq:like-copula}
+\end{equation}
+Encouragingly, we can observe similarities between \eqref{eq:like-copula} and
+\eqref{eq:like-comp-risk}.  This suggests potential paths for its optimization
+that maintain the restrictions on $\bm{g}$.  It remains to determine an
+optimization approach constrained by $a_{\Delta + 1} < \ldots < a_{\xi - 1}$,
+though the iterative approach of \citet{lautier_JBES} and that used within
+Table~\ref{tab:sim-study-results} provide promising starting points.  A
+significant advantage in the ABS application space is the robust sample size.
+We have begun testing with the Gaussian copula.
+
 
 
 \subsection{Objective 3: Applied Studies}
