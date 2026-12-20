@@ -667,34 +667,51 @@ in \eqref{eq:h-star-base} not yet derived in the existing literature.
 \label{subsec:regress-comp-risk}
 
 
-In the modeling of discrete lifetime data, it is desirable to account for
-regression coefficients.  A major milestone for such data also subject to
-left-truncation is \citet{lautier_JBES}, which has produced a parameter
-estimation algorithm that utilizes a block-coordinate descent approach to
-iterate between the left-truncation and lifetime parameters.  Notably, this
-approach locates zeros of an {\it estimating equation}
-\citep[e.g.,][]{vaart_1998}, which simultaneously allows for large-sample
-inference.  Finally, \citet{lautier_JBES} conclude
-by performing a thorough applied study of borrower prepayment behavior.  A
-problem left open by \citet{lautier_JBES}, however, is accounting for
+Taking advantage of the covariate information available with lifetime data is desirable in practice,
+and regression models do so by relating lifetimes to subject characteristics.
+For discrete lifetimes subject to left-truncation,
+\citet{lautier_JBES} developed a regression model whose parameters are estimated by a block-coordinate descent algorithm that
+iterates between the left-truncation and lifetime parameters,
+with large-sample inference for the resulting estimator.
+A
+problem left open is accounting for
 multiple possible lifetime termination causes or {\it competing risks}.
-For consumer auto loans, this is desirable because prepayments and defaults
-have very different profitability outcomes.  Further, this flexibility would
+A consumer auto loan may end by prepayment,
+the cause studied by \citet{lautier_JBES},
+or by default,
+and the two causes have very different profitability outcomes.
+Single-cause models cannot distinguish the two,
+which limits their use for loan pools with frequent defaults.
+Further, a competing risks model would
 be valuable for medical studies with multiple event types [citations?].
 
 
-In Task 1a, therefore, we will generalize \citet{lautier_JBES} to allow for
-two competing events.  To do so, define $Y_i$ as the observed left-truncation
-time, $T_i = \min(X_i, C_i)$, where $X_i$ is the observed lifetime and
-$C_i$ is the right-censoring time, $D_i = \mathbf{1}(X_i \leq C_i)$ as the
-usual complete lifetime indicator, and $R_i$ as the conditional cause random
-variable given $D_i = 1$.  Then, if we define $\bm{z}_i$ as a set of regression
-coefficients, the observed sample takes the form
+In Task 1a, we will generalize \citet{lautier_JBES} to allow for
+two competing events,
+as in the auto ABS data,
+and the general case with more event types follows similarly.
+%% To do so, define $Y_i$ as the observed left-truncation
+%% time and $T_i = \min(X_i, C_i)$, where $X_i$ is the observed lifetime and
+%% $C_i$ is the right-censoring time.
+%% Let $D_i = \mathbf{1}(X_i \leq C_i)$ be the
+%% usual complete lifetime indicator,
+%% where $\mathbf{1}(\cdot)$ is the indicator function,
+%% and let $R_i$ be the conditional cause random
+%% variable given $D_i = 1$.
+Let $Y_i$ be the left-truncation time and $T_i = \min(X_i, C_i)$,
+where $X_i$ is the lifetime and $C_i$ is the right-censoring time.
+The event indicator is $D_i = \mathbf{1}(X_i \leq C_i)$,
+where $\mathbf{1}(\cdot)$ is the indicator function,
+and $R_i$ is the cause given $D_i = 1$.
+With covariates $\bm{z}_i$, the observed sample takes the form
 $\mathcal{S}_n = \{(Y_i, T_i, D_i, R_i; \bm{z}_i) \}_{1 \leq i \leq n}$.
-Hence, if we define the sets $\mathcal{D} = \{ S_n : D_i = 0 \}$ and
-$\mathcal{R}_j = \{ \mathcal{S}_n : D_i = 1, R_i = j \}$, $j = 1, 2$, then
-$\mathcal{D} \cap \mathcal{R}_1 \cap \mathcal{R}_2 = \emptyset$.  Further,
-using this partition, the likelihood may be written as
+%% Hence, if we define the sets $\mathcal{D} = \{ \mathcal{S}_n : D_i = 0 \}$ and
+%% $\mathcal{R}_j = \{ \mathcal{S}_n : D_i = 1, R_i = j \}$, $j = 1, 2$, then
+%% $\mathcal{D} \cap \mathcal{R}_1 \cap \mathcal{R}_2 = \emptyset$.  Further,
+%% using this partition, the likelihood may be written as
+With the disjoint sets $\mathcal{D} = \{ \mathcal{S}_n : D_i = 0 \}$ and
+$\mathcal{R}_j = \{ \mathcal{S}_n : D_i = 1, R_i = j \}$, $j = 1, 2$,
+the likelihood is
 \begin{equation}
 	\mathcal{L} \left( \mathcal{S}_n \mid \bm{\Theta} \right)
 	=
@@ -712,15 +729,20 @@ $\bm{\Theta} = \big( \bm{\beta}_1, \bm{\beta}_2, \bm{\beta}_{\pi},
 $\bar{h}(\cdot; \bm{\Theta})$, $h_1(\cdot; \bm{\Theta})$, and
 $h_2(\cdot; \bm{\Theta})$ represent the conditional probability of a
 censored, cause 1, and cause 2 event, respectively.
-To incorporate regression coefficients,
-we assume the cause $j$ lifetime random variable with density $f_j$, $j = 1,2$,
-follows a parametric density function with a parameter linked to a linear
-equation, $\bm{z}_i^{\top} \bm{\beta}_j$, $j = 1, 2$, via a linking function
-under the usual {\it generalized linear model} framework.  Similarly, we also
-allow the mixing probability, $\pi$, to link a linear equation,
-$\bm{z}_i^{\top} \bm{\beta}_{\pi}$.  Finally, denote the parameter
-$g_v = \Pr(Y = v)$, and use the standard quasi-independence assumption
-$X \perp_q Y$ to write
+%% To incorporate covariates,
+%% we assume the cause $j$ lifetime random variable with density $f_j$, $j = 1,2$,
+%% follows a parametric density function with a parameter linked to a linear
+%% equation, $\bm{z}_i^{\top} \bm{\beta}_j$, $j = 1, 2$, via a linking function
+%% under the usual {\it generalized linear model} framework.  Similarly, we also
+%% allow the mixing probability, $\pi$, to link a linear equation,
+%% $\bm{z}_i^{\top} \bm{\beta}_{\pi}$.  Finally, denote the parameter
+%% $g_v = \Pr(Y = v)$, and use the quasi-independence assumption
+%% $X \perp_q Y$ to write
+To incorporate covariates,
+each cause-specific lifetime has a parametric density $f_j$ whose parameter is linked to $\bm{z}_i^{\top} \bm{\beta}_j$ as in a {\it generalized linear model},
+and the mixing probability $\pi$ is linked to $\bm{z}_i^{\top} \bm{\beta}_{\pi}$.
+With $g_v = \Pr(Y = v)$,
+the quasi-independence assumption $X \perp_q Y$ gives
 \begin{equation*}
 	h_1(u,v ; \cdot) =
 	\frac{
@@ -728,7 +750,7 @@ $X \perp_q Y$ to write
 	}
 	{ \alpha(\bm{z}_i; \bm{\Theta}) },
 	\quad
-	h_j(u,v ; \cdot) =
+	h_2(u,v ; \cdot) =
 	\frac{
 	(1 - \pi(\bm{z}_i, \bm{\beta}_{\pi}))
 	f_2(u; \bm{z}_i, \bm{\beta}_2) g_v
@@ -739,18 +761,24 @@ and $\bar{h}(u, v; \cdot) = S(u + 1; \bm{z}_i, \bm{\beta}_1, \bm{\beta}_2,
 \bm{\beta}_{\pi}) g_v / \alpha(\bm{z}_i; \bm{\Theta})$, where $S(\cdot)$ is
 the {\it all-cause} survival function and
 $\alpha(\bm{z}_i; \bm{\Theta}) = \Pr(Y \leq X; \bm{z}_i, \bm{\Theta})$. To
-estimate the parameters in \eqref{eq:like-comp-risk}, we have devised an
-iterative, Newton-Raphson algorithm that generalizes \cite{lautier_JBES} to
-account for the additional parameter vectors.  Specifically, we split
+estimate the parameters in Equation~\eqref{eq:like-comp-risk}, we propose to generalize the
+block-coordinate descent algorithm of \cite{lautier_JBES} to
+the additional parameter vectors.
+A simultaneous update of all parameters is of high dimension and must keep the probabilities $\bm{g}$ summing to one.
+We instead split
 $\bm{\Theta}$ into two blocks, $(\bm{\beta}, \bm{g})^{\top}$, where
 $\bm{\beta} = (\bm{\beta}_1, \bm{\beta}_2, \bm{\beta}_{\pi})^{\top}$ is then
-further split into three blocks.  We thus propose a {\it block-within-block}
-coordinate descent iterative algorithm.  Attractively, it
+further split into three blocks.
+Each iteration updates one block at a time by a standard Newton--Raphson step with the other blocks held fixed.
+The result is a {\it block-within-block}
+coordinate descent algorithm.  Attractively, it
 locates zeros of an {\it estimating equation} \citep[e.g.,][]{vaart_1998},
 from which large sample inference follows via the observed Fisher
-information matrix. In Table~\ref{tab:sim-study-results}, we can see that
-our conjecture yields promising preliminary results (both unbiasedness and
-asymptotic covariance).
+information matrix. 
+%% In Table~\ref{tab:sim-study-results}, we can see that
+%% our conjecture yields promising preliminary results for both unbiasedness and
+%% asymptotic covariance.
+Table~\ref{tab:sim-study-results} gives promising preliminary results for both unbiasedness and asymptotic covariance.
 
 \subsubsection*{Preliminary Results (Task 1a)}
 
@@ -761,12 +789,16 @@ and $\bm{\beta}_{\pi}$, with a design matrix simulated by
 $\mathbf{Z} = (\mathbf{1}_n, \mathcal{N}_k(0, 0.1)_n)$, where $\mathcal{N}_k$
 represent $n$ draws from a normal distribution, $1 \leq k \leq 4$.  We next
 set $f_j$ to be a binomial random variable with parameter $p_{ij}$, where
-$p_{ij}$ is linked to $\bm{z}_i$ through a logit link, $j = 1, 2$, and
-$\pi_{i}$ to link to $\bm{z}_i$ through a third logit link.  Finally, we set
-$n = 1{,}000$ and run 1{,}000 replicates.  The results for
-$(\bm{\beta}_1, \bm{\beta}_2, \bm{\beta}_{\pi})^{\top}$ are in
-Table~\ref{tab:sim-study-results} ($\bm{g}$ results similar but omitted
-for space).
+$\text{logit}\, p_{ij} = \bm{z}_i^{\top} \bm{\beta}_j$, $j = 1, 2$, and
+set $\text{logit}\, \pi_{i} = \bm{z}_i^{\top} \bm{\beta}_{\pi}$.  Finally, we set
+$n = 1{,}000$ and run 1{,}000 replicates.  
+%% The results for
+%% $(\bm{\beta}_1, \bm{\beta}_2, \bm{\beta}_{\pi})^{\top}$ are in
+%% Table~\ref{tab:sim-study-results} ($\bm{g}$ results similar but omitted
+%% for space).
+Table~\ref{tab:sim-study-results} shows small biases and coverage near the nominal level for
+$(\bm{\beta}_1, \bm{\beta}_2, \bm{\beta}_{\pi})^{\top}$,
+with similar results for $\bm{g}$.
 
 \begin{table}[htb]
   \vspace{-2mm}
@@ -811,185 +843,56 @@ for space).
 \end{table}
 
 
-\subsubsection{MLE: Competing Risks under Right-Censoring (Task 1b)}
-\label{subsec:mle-comp-risk}
-
-\jpl{This is a possible section to cut.}
-
-Some of the notable methodological results related to this developing
-area of discrete, left-truncated data are proofs that classical
-nonparametric MLEs of $X$ are parametric MLEs under
-\eqref{eq:h-star-base} \citep{lautier_ES, lautier_2024}.
-Once it is possible to show an estimator is an MLE, many desirable
-statistical properties follow, such as consistency and asymptotic
-normality (under suitable regularity conditions) \citep{vaart_1998}.
-This allows for improved statistical inference in a variety of
-settings \citep[e.g.,][]{lautier_ES, lautier_2024, lautier-WP6}.
-
-
-A problem that remains left open is to complete this same proof for the
-classical nonparametric MLE under left-truncation, right-censoring, and
-competing risks \citep{huang_1995}.  (\citet{lautier_JRSSA} study the
-estimator of \citet{huang_1995} and derive its asymptotic normality and
-covariance structure in the present discrete-time setting but do
-not provide an MLE proof).  Hence, the purpose of the present objective
-is to provide a proof akin to \citet{lautier_ES, lautier_2024} for
-\citet{huang_1995}.  Given the variety of discrete, left-truncated
-lifetime data settings that would benefit from a competing risks
-analysis, such a theoretical result would have a clear practical
-benefit.  Specifically, we endeavor to prove that
-nonparametric MLE for the cause-specific hazard rate estimator for
-cause $0i$ \citep{lautier_JRSSA},
-\begin{equation}
-  \hat{\lambda}^{0i}_{\tau,n}(x)
-  %= \frac{ \hat{f}^{0i}_{*, \tau, n}(x) }{ \hat{U}_{\tau,n}(x) }
-  = \frac{
-    \sum_{j=1}^{n} 
-    \mathbf{1}_{X_j \leq C_j} 
-    \mathbf{1}_{ \zeta(X_j) = i } 
-    \mathbf{1}_{\min(X_j,C_j)=x}
-  }
-  {
-    \sum_{j=1}^{n} 
-    \mathbf{1}_{Y_j \leq x \leq \min(X_j, C_j)}
-  },
-  \quad
-  i = 1, 2 \ldots, \kappa,
-  \label{eq:csh_est}
-\end{equation}
-where $\zeta(X_j)$ is a conditional random variable on $X_j$ that
-takes the value $i$ for cause $0i$, $i = 1, 2, \ldots, \kappa$, is an
-MLE for the updated parameterization of \eqref{eq:h-star-base} under
-competing risks,
-$h_{\ast}^i(u,v) = \Pr(X = u, \zeta(u) = i, Y = v \mid Y \leq X)
-= f^{i}_u g_v / \alpha$, 
-%\begin{equation*}
-%  h_{\ast}^i(u,v) = \Pr(X = u, \zeta(u) = i, Y = v \mid Y \leq X)
-%  = \frac{ f^{i}_u g_v }{ \alpha },
-%\end{equation*}
-where $\alpha = \Pr(Y \leq X) = \sum_{v \leq u} \sum_{i} f_u^i g_v$.
-%\begin{equation}
-%  \alpha = \sum_{u = \Delta + 1}^{\omega}
-%  \sum_{i = 1}^{\kappa} f_u^{i}
-%  \bigg( \sum_{v = \Delta + 1}^{\min(u,m+\Delta)} g_v \bigg)
-%  = \sum_{v = 1}^{m + \Delta} g_v
-%  \bigg( \sum_{u=v}^{\omega} \sum_{i=1}^{\kappa} f_u^{i} \bigg).
-%  \label{eq:alpha}
-%\end{equation}
-By the normalization of $\alpha$, it follows that
-$\sum_{u,v \in \mathcal{A}} \sum_{i=1}^{\kappa} h_*^{i}(u,v) = 1$.
-Because the total number of possible outcomes of $h_*^{i}$ is finite,
-the probabilities $f_u^{i}$, $\Delta + 1 \leq u \leq \omega$,
-$1 \leq i \leq \kappa$, and $g_v$, $\Delta + 1 \leq v \leq \Delta + m$,
-are parameters that completely specify the distribution $h_*$. The requirements
-$\sum_{u} \sum_{i} f_u^{i} = \sum_{v} g_v = 1$ imply there are
-$m + \kappa( \omega - \Delta) - 2$ free parameters.  Our objective, therefore,
-is to prove \eqref{eq:csh_est} is a MLE for the parameters,
-$f_u^{i}$, $\Delta + 1 \leq u \leq \omega$,
-$1 \leq i \leq \kappa$, and $g_v$, $\Delta + 1 \leq v \leq \Delta + m$,
-subject to the constraints
-$\sum_{u} \sum_{i} f_u^{i} = \sum_{v} g_v = 1$.  This would generalize
-\cite{lautier_2024} to account for administrative right-censoring,
-which would significantly expand its relevance to the related lifetime
-data.
-
-\subsubsection*{Preliminary Results (Task 1b)}
-
-
-Our proof strategy is to combine two related results.  First, under the
-setting without right-censoring, i.e., the sample takes the form,
-$\mathcal{S}^{\kappa}_n = \{ (Y_j, X_j, \zeta(X_j)) \}_{1 \leq j \leq n}$,
-\citet{lautier_2024} prove \eqref{eq:csh_est} is a MLE for the parameters of
-the bivariate competing risks distribution, $h_{\ast}^i$.
-Second, \citet{lautier-WP6} prove that
-the equivalent estimator for \eqref{eq:csh_est} when $\kappa = 1$ (i.e., no
-competing risks \citep{lautier_IME}),
-\begin{equation}
-  \hat{\lambda}_{\tau,n}(x) =
-  %\frac{ \hat{f}_{*, \tau, n}(x) }{ \hat{U}_{\tau,n}(x)} =
-  \frac{ \sum_{i=1}^{n}
-    \mathbf{1}_{X_i \leq C_i} \mathbf{1}_{\min(X_i,C_i) = x} }
-       { \sum_{i=1}^{n} \mathbf{1}_{Y_i \leq x \leq \min(X_i,C_i)}},
-       \label{eq:est_haz}
-\end{equation}
-is indeed a parametric MLE for $h_{\ast}$.  Therefore, we can complete this
-task by generalizing \cite{lautier-WP6} for $\kappa > 1$ using
-\cite{lautier_2024} as a road map.  That is, we may write the likelihood for
-the now updated sample,
-$\mathcal{S}^{\kappa}_{\tau, n} =
-\{ (Y_j, \min(X_j, C_j), D_j, \zeta( \min(X_j, C_j))) \}_{1 \leq j \leq n}$,
-\begin{equation*}
-  \mathcal{L}(\mathcal{S}^{\kappa}_{\tau, n}) =
-  \prod_{j : D_j = 1}
-  \prod_{i = 1}^{\kappa}
-  \bigg(
-  \frac{ f^{i}_{\min(X_i, C_i)} g_{Y_i} }{ \alpha }
-  \bigg)
-  \prod_{j : D_j = 0}
-  \prod_{i = 1}^{\kappa}
-  \bigg(
-  \frac{ (\sum_{k \geq \min(X_i, C_i) + 1} f^i_k ) g_{Y_i} }{ \alpha }
-  \bigg),
-\end{equation*}
-and carefully update \citet{lautier_2024} as appropriate.
-In other words, the proof strategy is to combine the recent proofs of
-\cite{lautier-WP6} (with $\kappa = 1$) and \cite{lautier_2024}
-(without right-censoring) to prove that
-\eqref{eq:csh_est} is a MLE for the parameters, $f_u^i$, $g_v$ for $h_{\ast}^i$
-subject to the constraints $\sum_u \sum_i f_u^i = \sum_v g_v = 1$, for
-$2 \leq i \leq \kappa$.  This would close an outstanding gap in the
-statistical literature and improve estimation, hypothesis testing, and
-inference methods for lifetime ABS data subject to competing risks.
-
-
-\subsubsection{Recurrent Events (Task 1c)}
+\subsubsection{Gap-Time and Running-Time Models for Recurrent Events (Task 1b)}
 \label{subsec:rep-event}
 
-\jpl{Possible to think of any non-ABS applications or motivation?  Are
-the Gap-Time and Running-Time models two different projects?}
-
-All related work in this ABS setting
+Related work in this ABS setting
 \citep{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS} has
-not considered the possibility of delinquency.
-A delinquency occurs when a borrower misses a scheduled payment.
-This is a new lifetime status that differs from a default or prepayment, and it contains
-more information than when a loan is actively paying and current.  For example,
-a delinquent loan is more likely to default. 
+not considered delinquency,
+which occurs when a borrower misses a scheduled payment.
+Delinquency is a new lifetime status that differs from a default or prepayment,
+and it is more informative than an actively paying and current status.
+For example, a delinquent loan is more likely to default.
 % , just as a hospitalized patient is more likely to suffer a mortality event.
-Furthermore, this state of
-delinquency can occur multiple times over the life of an auto loan.  This
-occurs if a borrower misses a payment but then later makes a catch-up payment
-to pay off the overdue balance, only to miss another future payment.  It is
-very common for {\it deep subprime} borrowers \citep{lautier_JRSSA}, where the
-default rates can exceed 50\%.
-We treat each delinquency episode as a recurrent event.
+A loan can also be delinquent more than once,
+when the borrower misses a payment,
+catches up on the overdue balance,
+and then misses another payment.
+Repeated delinquency is very common for {\it deep subprime} borrowers \citep{lautier_JRSSA},
+whose default rates can exceed 50\%.
+We treat each delinquency episode as a recurrent event,
+which captures borrower behavior and loan performance over time that the related work omits.
 %% Because delinquency can only be meaningfully defined after a loan is originated,
 %% we will address the important
 %% issue of left-truncation that is fundamental to all components of this
 %% project proposal.  Additionally, it is our objective to also account
 %% for right-censoring (the importance of which has been covered extensively in
 %% this proposal, see {\S}\ref{subsec:regress-cens}).
-Completing this objective
-will allow our model to capture important insights into borrower behavior and
-loan performance over time that is currently missing from
-\cite{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS}.
 %% It is a valuable generalization for financial econometric analysis,
 %% especially as it relates to the proposed work in
 %% Section~\ref{sec:econometric}.
+Discrete recurrent events with delayed entry also arise in biomedical studies.
+For example,
+patients with coronary artery disease are often readmitted for chest pain,
+heart attacks,
+or procedures to restore blood flow.
+Medicare records coverage by month,
+so each covered month either contains a heart-related admission or does not,
+and five years of coverage span only 60 months.
+Most beneficiaries enter Medicare at age 65,
+often years after diagnosis,
+so earlier admissions are unobserved and the monthly histories are left-truncated like those of ABS loans,
+which enter a trust only after origination.
 
-When events recur,
-a covariate may be associated with how soon the next event occurs or with how many events accumulate by a given month.
-The Prentice--Williams--Peterson (PWP) gap-time model addresses the first association through the probability of the next event given its order and the time since the preceding event \citep{prentice1981regression}.
-For the second association,
-a running-time model compares the mean cumulative function (MCF) from a common origin across covariate values,
-regardless of how many events each subject has experienced \citep{lin2000semiparametric,wen2023discrete}.
-The main challenge is delayed entry.
-Sampling only subjects without an event before entry favors low event rates,
-and admitting earlier events makes them unobservable and leaves the order of the recorded events unknown.
-The running-time model is primary because it uses every recorded event without its order or a frailty distribution.
-For each time scale,
-we will develop nonparametric and regression estimators,
+We will develop nonparametric and regression estimators for recurrent events on two time scales,
 with and without left-truncation and right-censoring (LTRC).
+The Prentice--Williams--Peterson (PWP) gap-time model describes how soon the next event occurs,
+through the probability of that event given its order and the time since the preceding event \citep{prentice1981regression}.
+The mean cumulative function (MCF) of a running-time model instead gives the expected number of events since a common origin \citep{lin2000semiparametric,wen2023discrete}.
+The main challenge for both models is the delayed entry of loans and patients.
+Sampling only subjects without an event before entry favors low event rates,
+and admitting subjects with earlier events leaves the order of the recorded events unknown.
+The running-time model is primary because it uses every recorded event without its order or a frailty distribution.
 
 % \noindent\textbf{Event histories}\enspace
 Suppose $n$ independent subjects are observed from month~0 through month~$\omega$,
@@ -1094,36 +997,43 @@ Running time and gap time, in months, for subjects with $\omega=30$.}
 \label{fig:aim2c-histories}
 \end{figure}
 
-\subsubsection*{Gap-Time Model (Task 1c)}
+\subsubsection*{Gap-Time Model (Task 1b1)}
 
 % \noindent\textbf{Nonparametric estimation of the gap-time intensities}\enspace
 We first estimate the PWP gap-time intensity for the $k$th event,
 $\lambda_k(u)=\Pr(X_{ik}=u\mid X_{ik}\geq u)$,
 without covariates using observations that begin at month 0.
-The identity $\Pr(X_{ik}=u)=\lambda_k(u)\Pr(X_{ik}\geq u)$ gives a separate estimating equation for each event order and gap time.
+%% The identity $\Pr(X_{ik}=u)=\lambda_k(u)\Pr(X_{ik}\geq u)$ gives a separate estimating equation for each event order and gap time.
+%% With independent gaps,
+%% the solution is
 With independent gaps,
-the solution is
+the identity $\Pr(X_{ik}=u)=\lambda_k(u)\Pr(X_{ik}\geq u)$ gives the estimator
 \begin{equation*}
   \widehat\lambda_k(u)=\frac{\sum_i \mathbf{1}(X_{ik}=u,\,T_{i,k-1}+u\leq\omega)}{\sum_i \mathbf{1}(X_{ik}\geq u,\,T_{i,k-1}+u\leq\omega)},
 \end{equation*}
-where $\mathbf{1}(\cdot)$ is the indicator function and $T_{i,k-1}+u$ is the month in which the $k$th gap reaches gap time $u$.
+where $T_{i,k-1}+u$ is the month in which the $k$th gap reaches gap time $u$.
 Each estimator is a ratio of sample means,
 which gives consistency and asymptotic normality for fixed $\omega$,
 and $\prod_{s=1}^u\{1-\widehat\lambda_k(s)\}$ estimates $\Pr(X_{ik}>u)$.
 The $k$th gap is censored at $\omega-T_{i,k-1}$,
-so censoring is associated with gap length when successive gaps are associated \citep{lin1999gap}.
-Persistent differences among subjects create this association and bias $\widehat\lambda_k(u)$ for $k\geq 2$.
+%% so censoring is associated with gap length when successive gaps are associated \citep{lin1999gap}.
+%% Persistent differences among subjects create this association and bias $\widehat\lambda_k(u)$ for $k\geq 2$.
+so heterogeneity in event rates among subjects associates censoring with gap length \citep{lin1999gap} and biases $\widehat\lambda_k(u)$ for $k\geq 2$.
 
 %% \noindent\textbf{Proportional intensity model}\enspace
-To account for the association between successive gaps,
+%% To account for the association between successive gaps,
+To account for this heterogeneity,
 we extend the PWP model to a proportional intensity model with a subject frailty.
-Let $\bm{z}_i$ be a vector of baseline covariates,
-and let a gamma frailty $\gamma_i$ with mean one and variance $\theta$,
-independent of $\bm{z}_i$,
-represent persistent differences among subjects.
+%% Let $\bm{z}_i$ be a vector of baseline covariates,
+%% and let a gamma frailty $\gamma_i$ with mean one and variance $\theta$,
+%% independent of $\bm{z}_i$,
+%% represent persistent differences among subjects.
+Let $\bm{z}_i$ be a vector of baseline covariates and $\gamma_i$ a gamma frailty with mean one and variance $\theta$,
+independent of $\bm{z}_i$.
 Let $\lambda_{ik}(u)$ be the probability of the $k$th event at gap time $u$ given $(\gamma_i,\bm{z}_i)$,
 the preceding events and no event on the first $u-1$ months of the gap.
-The PWP model with frailty is
+%% The PWP model with frailty is
+The model is
 \begin{equation*}
   \lambda_{ik}(u)=1-\{1-\lambda_k(u)\}^{\gamma_i\exp(\bm{z}_i^\top\bm\phi)},
 \end{equation*}
@@ -1135,7 +1045,9 @@ Each month at risk contributes a Bernoulli outcome with a complementary log-log 
 and integration over the frailty gives a closed-form likelihood,
 which we will maximize.
 For fixed $\omega$ and finitely many event orders,
-we will establish consistency and asymptotic normality by verifying identifiability and nonsingular information,
+%% we will establish consistency and asymptotic normality by verifying identifiability and nonsingular information,
+%% with standard errors (SEs) from the observed information.
+we will establish consistency and asymptotic normality,
 with standard errors (SEs) from the observed information.
 %% We will derive the nonstandard limit of the likelihood ratio test of $\theta=0$,
 %% a boundary value,
@@ -1144,33 +1056,35 @@ with standard errors (SEs) from the observed information.
 
 %% \noindent\textbf{Left-truncation and right-censoring}\enspace
 Under LTRC,
-the order of a recorded event is known only when the number of events before month $Y_i$ is known,
-which we assume.
+the order of a recorded event is determined by the number of events before month $Y_i$.
+We assume this number is known,
+as it is to the servicer of an ABS trust \citep{drive_2017}.
 When sampling requires $X_{i1}\geq Y_i$,
 that number is zero and the first gap is left-truncated at $Y_i$,
 so the condition $T_{i,k-1}+u\leq\omega$ in $\widehat\lambda_k(u)$ becomes $T_{i,k-1}+u\in W_i$.
 For $k=1$,
-the resulting $\widehat\lambda_1(u)$ is the estimator in Equation~\eqref{eq:est_haz} with $X_{i1}$ in place of $X_i$.
+$\widehat\lambda_1(u)$ is then the hazard estimator of \citet{lautier_IME} with $X_{i1}$ in place of $X_i$.
 The sampling favors small frailties \citep{vandenberg2016inference},
-and the frailty among sampled subjects is again gamma with the same shape and with mean $\{1+\theta\exp(\bm{z}_i^\top\bm\phi)\Lambda_1(Y_i-1)\}^{-1}$,
+and the frailty among sampled subjects is again gamma with the same shape and mean $\{1+\theta\exp(\bm{z}_i^\top\bm\phi)\Lambda_1(Y_i-1)\}^{-1}$,
 so the likelihood given sampling keeps its closed form.
 The intensities before the earliest entry month $\Delta+1$ enter only through $\Lambda_1(\Delta)$,
 which the data cannot separate from the baseline scale without covariates or from $\bm\phi$ with a binary covariate.
 We will define the gamma frailty among subjects event-free through month $\Delta$ and establish when the association between successive gaps identifies $\theta$.
-A subject with earlier events,
+For a subject with earlier events,
 such as subject~2 in Figure~\ref{fig:aim2c-histories}b,
-also requires the month of the last one,
-without which the gap time at entry is unknown.
+the gap time at entry is unknown without the month of the last one.
 
-\subsubsection*{Running-Time Model for the Cumulative Event Count (Task 1c)}
+\subsubsection*{Running-Time Model for the Cumulative Event Count (Task 1b2)}
 
 %%\noindent\textbf{Nonparametric estimation of the MCF}\enspace
 The running-time model builds the MCF from the monthly event probability
 $r_t=\mathrm{E}(D_{it})=\Pr(D_{it}=1)$,
-which does not condition on the earlier events.
+which does not condition on earlier events.
 The MCF through month $d$ is $M(d)=\mathrm{E}\{N_i(d)\}=\sum_{t=1}^d r_t$.
 To distinguish when events occur from how many accumulate,
-let $\mu=M(\omega)>0$ be the expected total count and $a_t=r_t/\mu$ the fraction of that total attributable to month $t$.
+%% let $\mu=M(\omega)>0$ be the expected total count and $a_t=r_t/\mu$ the fraction of that total attributable to month $t$.
+let $\mu=M(\omega)>0$ be the expected total count and $a_t=r_t/\mu$ the timing weight of month $t$,
+its share of that total.
 Then $\sum_{t=1}^\omega a_t=1$ and $M(d)=\mu F(d)$,
 where $F(d)=\sum_{t=1}^d a_t$.
 The same decomposition applies under delayed entry,
@@ -1185,11 +1099,16 @@ solving these equations and matching the mean subject total to $\mu$ gives
   \widehat F(d)=\sum_{t=1}^d\widehat a_t,\qquad
   \widehat\mu=\frac{1}{n}\sum_i K_i,
 \end{equation*}
-where the product $\widehat\mu\widehat F(d)=n^{-1}\sum_i N_i(d)$ is the empirical MCF.
-Subjects with zero events contribute to the average.
+where the product $\widehat\mu\widehat F(d)=n^{-1}\sum_i N_i(d)$ 
+%% is the empirical MCF.
+%% Subjects with zero events contribute to the average.
+%% For a frailty $\gamma_i$ of any distribution with $\mathrm{E}(\gamma_i)=1$ and $\mathrm{E}(D_{it}\mid\gamma_i)=\gamma_i r_t$,
+%% the marginal monthly probability is still $r_t$.
+%% The empirical MCF accommodates such heterogeneity without estimating individual frailties or assuming independent monthly indicators.
+is the empirical MCF.
 For a frailty $\gamma_i$ of any distribution with $\mathrm{E}(\gamma_i)=1$ and $\mathrm{E}(D_{it}\mid\gamma_i)=\gamma_i r_t$,
-the marginal monthly probability is still $r_t$.
-The empirical MCF accommodates such heterogeneity without estimating individual frailties or assuming independent monthly indicators.
+the marginal monthly probability is still $r_t$,
+so the empirical MCF requires neither individual frailties nor independent monthly indicators.
 
 
 A proportional mean model \citep{lin2000semiparametric} lets
@@ -1202,56 +1121,71 @@ the model is
  \mathrm{E}(D_{it}\mid\gamma_i,\bm{x}_i)=\Pr(D_{it}=1\mid\gamma_i,\bm{x}_i)
        =\gamma_i\mu_i a_t, \label{eq:aim2c-mean}
 \end{equation}
-where the constraint $\sum_t a_t=1$ fixes the scale of the monthly weights.
-We assume $\mathrm{E}(\gamma_i\mid \bm{x}_i)=1$ so that $\mu_i$ is the marginal expected total given $\bm{x}_i$.
+where the constraint $\sum_t a_t=1$ fixes the scale of the timing weights.
+We assume $\mathrm{E}(\gamma_i\mid \bm{x}_i)=1$,
 %% Binary recording requires $\gamma_i\mu_i a_t\leq 1$ almost surely,
 %% which cannot be checked because frailties are unobserved.
 %% Estimating $\bm\beta$ and the MCF uses only the marginal probabilities $\mu_i a_t$,
 %% whose fitted values can be checked at observed covariate values.
-Under Equation~\eqref{eq:aim2c-mean},
-the marginal monthly mean is $\mathrm{E}(D_{it}\mid \bm{x}_i)=\mu_i a_t$.
-Summing over months gives $\mathrm{E}(K_i\mid \bm{x}_i)=\mu_i$ and
-$M(d\mid \bm{x}_i)=\mu_i F(d)$.
-A one-unit increase in $z_{ij}$ multiplies the expected cumulative count by $\exp(\beta_j)$ in any month with $F(d)>0$,
-holding other covariates fixed.
+%% so the marginal monthly mean is $\mathrm{E}(D_{it}\mid \bm{x}_i)=\mu_i a_t$.
+%% Summing over months gives $\mathrm{E}(K_i\mid \bm{x}_i)=\mu_i$ and
+%% $M(d\mid \bm{x}_i)=\mu_i F(d)$.
+%% A one-unit increase in $z_{ij}$ multiplies the expected cumulative count by $\exp(\beta_j)$ in any month with $F(d)>0$,
+%% holding other covariates fixed.
+so the marginal monthly mean is $\mathrm{E}(D_{it}\mid \bm{x}_i)=\mu_i a_t$,
+with $\mathrm{E}(K_i\mid \bm{x}_i)=\mu_i$ and $M(d\mid \bm{x}_i)=\mu_i F(d)$.
+A one-unit increase in $z_{ij}$ multiplies the expected cumulative count by $\exp(\beta_j)$ in every month.
 
 Estimation of the proportional mean model also
-uses the pooled $\widehat a_t$ for estimates the monthly weights,
+uses the pooled $\widehat a_t$ to estimate the timing weights,
 since $\mathrm{E}(D_{it}-a_tK_i\mid \bm{x}_i)=0$.
 For the regression step,
-$K_i-\mu_i$ has mean zero at each $\bm{x}_i$.
-Multiplying by each component of $\bm{x}_i$ supplies one equation per coefficient,
-including the intercept.
-The resulting score and MCF estimate are
+%% $K_i-\mu_i$ has mean zero at each $\bm{x}_i$.
+%% Multiplying by each component of $\bm{x}_i$ supplies one equation per coefficient,
+%% including the intercept.
+%% The resulting score and MCF estimate are
+$K_i-\mu_i$ has mean zero at each $\bm{x}_i$,
+and multiplying by $\bm{x}_i$ gives the score and MCF estimate
 \begin{equation*}
    \sum_{i=1}^n \bm{x}_i\{K_i-\exp(\bm{x}_i^\top\bm\beta)\}=0,\qquad
    \widehat{M}(d\mid\bm{x})=\exp(\bm{x}^\top\widehat{\bm\beta})\widehat F(d),
 \end{equation*}
 where a zero-event subject adds $-\bm{x}_i\mu_i$ to the score and the variance of $K_i$ may differ from $\mu_i$.
-
-
 For inference,
-a sandwich estimator gives the joint covariance of $\widehat{\bm\beta}$ and the estimated monthly weights
-without a model for the correlation among the monthly indicators of a subject.
-A model-based covariance is not available,
-because the estimating equations specify only the marginal monthly means and the variance of $K_i$ may differ from $\mu_i$.
-We will derive the sandwich estimator by stacking the monthly and
+the estimating equations specify only the marginal monthly means,
+so we will use a sandwich covariance estimator,
+which requires no model for the correlation among the monthly indicators of a subject.
+We will derive the estimator by stacking the timing and
 regression equations of each subject,
-expanding the stacked equations to first order and applying a central limit theorem across independent subjects.
-The two sets of equations share no parameters but share the data of each subject,
+expanding them to first order and applying a central limit theorem across independent subjects.
+%% The two sets of equations share no parameters but share the data of each subject,
+%% so the delta method for $\widehat M(d\mid\bm{x})$ uses the joint covariance of $\widehat F(d)$ and $\widehat{\bm\beta}$.
+%% For fixed $\omega$,
+%% the estimators are consistent and jointly asymptotically normal under independent sampling,
+%% identifiable parameters,
+%% finite score variances and a nonsingular expected derivative of the stacked equations.
+The two sets of equations share the data of each subject,
 so the delta method for $\widehat M(d\mid\bm{x})$ uses the joint covariance of $\widehat F(d)$ and $\widehat{\bm\beta}$.
 For fixed $\omega$,
-the estimators are consistent and jointly asymptotically normal under independent sampling,
-identifiable parameters,
-finite score variances and a nonsingular expected derivative of the stacked equations.
+the estimators are consistent and jointly asymptotically normal under regularity conditions.
 
 
 %% \noindent\textbf{Accelerated mean model}\enspace
 Covariates may also shift the times at which events accumulate.
-We will extend the analysis to the accelerated mean model $M_i(d)=M_0\{d\exp(\bm{z}_i^\top\bm\psi)\}$ \citep{chiou2018accelerated},
-in which a unit increase in $z_{ij}$ multiplies elapsed time on a nondecreasing reference MCF $M_0(\cdot)$ by $\exp(\psi_j)$.
-We will fit the relative monthly increments of $M_i(\cdot)$ separately from the overall count scale
-and establish conditions on the covariates under which $\bm\psi$ is identified.
+We will extend the analysis to the generalized scale-change model \citep{xu2020generalized},
+$\mathrm{E}\{N_i(d)\mid\gamma_i,\bm{z}_i\}=\gamma_i\exp(\bm{z}_i^\top\bm\eta)M_0\{d\exp(\bm{z}_i^\top\bm\psi)\}$,
+where $M_0(\cdot)$ is a nondecreasing reference MCF and a unit increase in $z_{ij}$ multiplies elapsed time by $\exp(\psi_j)$ and the expected count by $\exp(\eta_j)$.
+Special cases are the proportional mean ($\bm\psi=\bm{0}$),
+accelerated mean ($\bm\eta=\bm{0}$) \citep{chiou2018accelerated}
+and accelerated rate ($\bm\eta=-\bm\psi$) models.
+Estimation again separates timing from counts,
+since the relative monthly increments of the MCF depend on $\bm\psi$ and $M_0(\cdot)$ but not on $\bm\eta$ or the frailty,
+and the subject totals then determine $\bm\eta$.
+We will establish conditions on the covariates and on $M_0(\cdot)$ under which $\bm\psi$ and $\bm\eta$ are identified.
+The joint scale-change model \citep{xu2017joint} adds a terminal event,
+such as default or prepayment,
+whose hazard shares the frailty $\gamma_i$,
+and its estimating equation replaces the frailty by each subject's ratio of observed to expected event counts.
 
 % \noindent\textbf{Left-truncation and right-censoring}\enspace
 Under LTRC with earlier events admitted,
@@ -1263,14 +1197,12 @@ Summing over $W_i$ yields
   A_i=\sum_{t\in W_i}a_t=F(C_i)-F(Y_i-1),
 \end{equation*}
 where $\bar\gamma_i=\mathrm{E}(\gamma_i\mid \bm{x}_i,W_i)$ is a mean frailty and $F(0)=0$.
-
 In a recorded month,
-$\mathrm{E}(D_{it}\mid \bm{x}_i,W_i)=\mu_i\bar\gamma_i a_t$.
-Dividing by the expected window count gives the relative weight $a_t/A_i$ \citep{wang2001analyzing},
+$\mathrm{E}(D_{it}\mid \bm{x}_i,W_i)=\mu_i\bar\gamma_i a_t$,
+and dividing by the expected window count gives the relative weight $a_t/A_i$ \citep{wang2001analyzing},
 from which $\bar\gamma_i$ cancels.
 With $A_i>0$,
-the timing and regression equations become,
-respectively,
+the timing and regression equations become
 \begin{equation*}
  \sum_{i:\,t\in W_i}\!\left(D_{it}-K_i^{\rm obs}\frac{a_t}{A_i}\right)=0,\qquad
  \sum_i \bm{x}_i\!\left\{\frac{K_i^{\rm obs}}{\widehat A_i}-\exp(\bm{x}_i^\top\bm\beta)\right\}=0,
@@ -1278,16 +1210,18 @@ respectively,
 where $\widehat A_i=\sum_{t\in W_i}\widehat a_t$.
 The adjusted total $K_i^{\rm obs}/A_i$ has mean $\mu_i\bar\gamma_i$ given $(\bm{x}_i,W_i)$ and mean $\mu_i$ given $\bm{x}_i$,
 since $\mathrm{E}(\bar\gamma_i\mid \bm{x}_i)=1$.
-A fit to the recorded subject-months with at-risk indicators would require $\bar\gamma_i=1$.
-To identify the monthly weights,
-windows must cover the target months and connect them by overlap in months of positive event probability.
+%% A fit to the recorded subject-months with at-risk indicators would require $\bar\gamma_i=1$.
+%% To identify the monthly weights,
+%% windows must cover the target months and connect them by overlap in months of positive event probability.
+%% With window fractions bounded away from zero,
+%% we will establish joint asymptotic normality with sandwich SEs that include the uncertainty in $\widehat A_i$.
+The timing weights are identified when the windows cover the target months and overlap in months of positive event probability.
 With window fractions bounded away from zero,
-we will establish the joint asymptotic normality that supports sandwich SEs,
-which include the uncertainty in $\widehat A_i$.
+we will establish joint asymptotic normality with sandwich SEs that account for $\widehat A_i$.
 %% Under acceleration,
 %% $q_{it}$ replaces $a_t$ and the window fraction becomes $\{M_i(C_i)-M_i(Y_i-1)\}/M_i(\omega)$ in both equations.
 
-\subsubsection*{Preliminary Results (Task 1c)}
+\subsubsection*{Preliminary Results (Task 1b)}
 
 The gap-time study simulated 500 cohorts at each $n=200,400,800$,
 observed from month~0 with $\omega=30$,
@@ -1297,6 +1231,14 @@ and $\theta=0.5$.
 The baseline intensity for event order $k$
 is ${-\log\{1-\lambda_k(u)\}}=0.075\times 1.5^{\mathbf{1}(k\geq 2)}\exp\{0.025(u-1)\}$.
 We applied the proposed procedure to each cohort.
+The upper panel of Table~\ref{tab:aim2c-sim} summarizes the bias,
+empirical SE (ESE),
+mean SE (ASE) and coverage percentage (CP) of nominal 95\% confidence intervals for $\widehat{\bm\phi}$.
+The biases of $\widehat{\bm\phi}$ and $\widehat\theta$ are small relative to the ESEs,
+the ASEs are close to the ESEs,
+and the CPs are near the nominal level.
+Without the frailty,
+selection of the later risk sets \citep{shi2025new} attenuates both coefficients at every $n$.
 
 \begin{table}[htb]
 \caption{
@@ -1326,51 +1268,186 @@ $\beta_2$ & $-0.018$ & 0.204 & 0.201 & 94.2 & $-0.005$ & 0.155 & 0.142 & 93.8 & 
 \end{tabular*}
 \end{table}
 
-
-The upper panel of Table~\ref{tab:aim2c-sim} summarizes the bias,
-empirical SE (ESE),
-mean SE (ASE) and coverage percentage (CP) of nominal 95\% confidence intervals for $\widehat{\bm\phi}$.
-The biases of $\widehat{\bm\phi}$ and $\widehat\theta$ are small relative to the ESEs,
-the ASEs are close to the ESEs,
-and the CPs are near 95\%.
-Without the frailty,
-selection of the later risk sets \citep{shi2025new} attenuates both coefficients by about 0.05 at every $n$.
-
-The running-time study kept the same configuration as the gap-time study,
-but set $\mu_i=\exp(\beta_0+z_{i1}\beta_1+z_{i2}\beta_2)$ with $\beta_0=\log 2.6$,
+The running-time study kept the gap-time configuration but set $\mu_i=\exp(\beta_0+z_{i1}\beta_1+z_{i2}\beta_2)$ with $\beta_0=\log 2.6$,
 $\beta_1=\log 1.25$ and $\beta_2=\log 0.80$.
-We chose $a_t=(30+t)/1365$ so the event counts increase gradually over follow-up.
+We chose $a_t=(30+t)/1365$, which increases gradually over follow-up.
 Independently of $\bm{x}_i$,
 the frailty was uniform on $(0,2)$ with mean one,
-which kept every monthly event probability $\gamma_i\mu_i a_t$ below 0.29.
-Conditional on $(\bm{x}_i,\gamma_i)$,
+which kept every monthly event probability $\gamma_i\mu_i a_t$ below one.
+Given $(\bm{x}_i,\gamma_i)$,
 monthly indicators were independent Bernoulli draws from Equation~\eqref{eq:aim2c-mean}.
 We fitted each cohort by the proposed estimating procedure with sandwich SEs.
 In the lower panel of Table~\ref{tab:aim2c-sim},
-$\widehat{\bm\beta}$ has small biases with sandwich ASEs close to the ESEs.
-Coverage for $\beta_1$ and $\beta_2$ stays close to the nominal level,
+$\widehat{\bm\beta}$ has small biases,
+ASEs close to the ESEs and CPs near the nominal level,
 which supports the sandwich approximation.
 %% We will repeat both studies under LTRC,
 %% with windows that start after month~0 or end before month~$\omega$.
 
+\subsubsection{MLE: Competing Risks under Right-Censoring (Task 1c)}
+\label{subsec:mle-comp-risk}
+
+Task 1c fills a theoretical gap for the nonparametric estimator of the cause-specific hazard rates,
+the covariate-free counterpart of the regression model in Task 1a.
+%% Some of the notable methodological results related to this developing
+%% area of discrete, left-truncated data are proofs that classical
+%% nonparametric MLEs of $X$ are parametric MLEs under
+Classical nonparametric MLEs of $X$ for discrete, left-truncated data are known to be parametric MLEs under
+\eqref{eq:h-star-base} \citep{lautier_ES, lautier_2024}.
+An MLE is consistent,
+%% asymptotically normal,
+%% and efficient under suitable regularity conditions \citep{vaart_1998}.
+%% Likelihood ratio tests,
+%% such as the test of quasi-independence \citep{lautier-WP6},
+%% are also computed from the maximized likelihood.
+asymptotically normal and efficient under regularity conditions \citep{vaart_1998},
+and likelihood ratio tests such as the test of quasi-independence \citep{lautier-WP6} use the maximized likelihood.
+
+
+A problem that remains left open is to complete this same proof for the
+classical nonparametric MLE under left-truncation, right-censoring, and
+competing risks \citep{huang_1995}.  \citet{lautier_JRSSA} study the
+estimator of \citet{huang_1995} and derive its asymptotic normality and
+covariance structure in the present discrete-time setting but do
+not provide an MLE proof.  
+%% Hence, the purpose of the present objective
+%% is to provide a proof akin to \citet{lautier_ES, lautier_2024} for
+%% \citet{huang_1995}.  Specifically, we endeavor to prove that
+%% nonparametric MLE for the cause-specific hazard rate estimator for
+%% cause $0i$ \citep{lautier_JRSSA},
+Following \citet{lautier_ES, lautier_2024},
+we will prove that the cause-specific hazard rate estimator for
+cause $0i$ \citep{lautier_JRSSA},
+\begin{equation}
+  \widehat{\lambda}^{0i}_{\tau,n}(x)
+  %= \frac{ \widehat{f}^{0i}_{*, \tau, n}(x) }{ \widehat{U}_{\tau,n}(x) }
+  = \frac{
+    \sum_{j=1}^{n} 
+    \mathbf{1}_{X_j \leq C_j} 
+    \mathbf{1}_{ \zeta(X_j) = i } 
+    \mathbf{1}_{\min(X_j,C_j)=x}
+  }
+  {
+    \sum_{j=1}^{n} 
+    \mathbf{1}_{Y_j \leq x \leq \min(X_j, C_j)}
+  },
+  \quad
+  i = 1, 2 \ldots, \kappa,
+  \label{eq:csh_est}
+\end{equation}
+where $\zeta(X_j)$ is a conditional random variable on $X_j$ that
+takes the value $i$ for cause $0i$, $i = 1, 2, \ldots, \kappa$, is an
+MLE for the updated parameterization of \eqref{eq:h-star-base} under
+competing risks,
+$h_{\ast}^i(u,v) = \Pr(X = u, \zeta(u) = i, Y = v \mid Y \leq X)
+= f^{i}_u g_v / \alpha$, 
+%\begin{equation*}
+%  h_{\ast}^i(u,v) = \Pr(X = u, \zeta(u) = i, Y = v \mid Y \leq X)
+%  = \frac{ f^{i}_u g_v }{ \alpha },
+%\end{equation*}
+where $\alpha = \Pr(Y \leq X) = \sum_{v \leq u} \sum_{i} f_u^i g_v$.
+%\begin{equation}
+%  \alpha = \sum_{u = \Delta + 1}^{\omega}
+%  \sum_{i = 1}^{\kappa} f_u^{i}
+%  \bigg( \sum_{v = \Delta + 1}^{\min(u,m+\Delta)} g_v \bigg)
+%  = \sum_{v = 1}^{m + \Delta} g_v
+%  \bigg( \sum_{u=v}^{\omega} \sum_{i=1}^{\kappa} f_u^{i} \bigg).
+%  \label{eq:alpha}
+%\end{equation}
+By the normalization of $\alpha$, it follows that
+$\sum_{u,v \in \mathcal{A}} \sum_{i=1}^{\kappa} h_*^{i}(u,v) = 1$.
+Because the total number of possible outcomes of $h_*^{i}$ is finite,
+the probabilities $f_u^{i}$, $\Delta + 1 \leq u \leq \omega$,
+$1 \leq i \leq \kappa$, and $g_v$, $\Delta + 1 \leq v \leq \Delta + m$,
+are parameters that completely specify the distribution $h_*$. The requirements
+$\sum_{u} \sum_{i} f_u^{i} = \sum_{v} g_v = 1$ imply there are
+$m + \kappa( \omega - \Delta) - 2$ free parameters.  
+%% Our objective, therefore,
+%% is to prove \eqref{eq:csh_est} is a MLE for the parameters,
+%% $f_u^{i}$, $\Delta + 1 \leq u \leq \omega$,
+%% $1 \leq i \leq \kappa$, and $g_v$, $\Delta + 1 \leq v \leq \Delta + m$,
+%% subject to the constraints
+%% $\sum_{u} \sum_{i} f_u^{i} = \sum_{v} g_v = 1$.  This would generalize
+%% \cite{lautier_2024} to account for administrative right-censoring,
+%% which would significantly expand its relevance to the related lifetime
+%% data.
+The result would generalize
+\cite{lautier_2024} to administrative right-censoring,
+which would significantly expand its relevance to the related lifetime
+data.
+
+Our proof strategy is to combine two related results.  First, under the
+setting without right-censoring, i.e., the sample takes the form,
+$\mathcal{S}^{\kappa}_n = \{ (Y_j, X_j, \zeta(X_j)) \}_{1 \leq j \leq n}$,
+\citet{lautier_2024} prove \eqref{eq:csh_est} is a MLE for the parameters of
+the bivariate competing risks distribution, $h_{\ast}^i$.
+Second, \citet{lautier-WP6} prove that
+the equivalent estimator for \eqref{eq:csh_est} when $\kappa = 1$ (i.e., no
+competing risks \citep{lautier_IME})
+%% \begin{equation}
+%%   \widehat{\lambda}_{\tau,n}(x) =
+  %\frac{ \widehat{f}_{*, \tau, n}(x) }{ \widehat{U}_{\tau,n}(x)} =
+%%   \frac{ \sum_{i=1}^{n}
+%%     \mathbf{1}_{X_i \leq C_i} \mathbf{1}_{\min(X_i,C_i) = x} }
+%%        { \sum_{i=1}^{n} \mathbf{1}_{Y_i \leq x \leq \min(X_i,C_i)}},
+%%        \label{eq:est_haz}
+%% \end{equation}
+is indeed a parametric MLE for $h_{\ast}$.  
+%% Therefore, we can complete this
+%% task by generalizing \cite{lautier-WP6} for $\kappa > 1$ using
+%% \cite{lautier_2024} as a road map.  That is, we may write the likelihood for
+%% the now updated sample,
+We will generalize \cite{lautier-WP6} to $\kappa > 1$ with
+\cite{lautier_2024} as a road map,
+starting from the likelihood for
+the updated sample,
+$\mathcal{S}^{\kappa}_{\tau, n} =
+\{ (Y_j, \min(X_j, C_j), D_j, \zeta( \min(X_j, C_j))) \}_{1 \leq j \leq n}$,
+\begin{equation*}
+  \mathcal{L}(\mathcal{S}^{\kappa}_{\tau, n}) =
+  \prod_{j : D_j = 1}
+  \prod_{i = 1}^{\kappa}
+  \bigg(
+  \frac{ f^{i}_{\min(X_i, C_i)} g_{Y_i} }{ \alpha }
+  \bigg)
+  \prod_{j : D_j = 0}
+  \prod_{i = 1}^{\kappa}
+  \bigg(
+  \frac{ (\sum_{k \geq \min(X_i, C_i) + 1} f^i_k ) g_{Y_i} }{ \alpha }
+  %% \bigg),
+%% \end{equation*}
+%% and carefully update \citet{lautier_2024} as appropriate.
+%% This would close an outstanding gap in the
+%% statistical literature and improve estimation, hypothesis testing, and
+%% inference methods for lifetime ABS data subject to competing risks.
+  \bigg).
+\end{equation*}
+
+
 \subsubsection{Density Probability Inflation (Task 1d)}
 \label{subsec:dens-inflate}
 
-\jpl{This is a possible section to cut, though one reviewer liked it.}
-
-\citet{lautier_AOAS} start from \eqref{eq:h-star-base} but assume the
-lifetime density function, $f$, depends on a single or finite number
-of parameters (less than the limiting case, where $f_u = \Pr(X = u)$
-for all $\Delta + 1 \leq u \leq \xi$).  That is, \citet{lautier_AOAS}
-propose a modeling approach where $f$ follows a more traditional
-lifetime distribution, such as a {\it policy limit} (PL) geometric
-\citep{lautier_AOAS, klugman_2012}, binomial, or PL discrete
+\citet{lautier_AOAS} start from \eqref{eq:h-star-base} 
+%% but assume the
+%% lifetime density function, $f$, depends on a single or finite number
+%% of parameters (less than the limiting case, where $f_u = \Pr(X = u)$
+%% for all $\Delta + 1 \leq u \leq \xi$).  That is, \citet{lautier_AOAS}
+%% propose a modeling approach where $f$ follows a more traditional
+%% lifetime distribution, such as a {\it policy limit} (PL) geometric
+%% \citep{lautier_AOAS, klugman_2012}, binomial, or PL discrete
+but assume the
+lifetime density function $f$ follows a traditional lifetime distribution with a finite number of parameters,
+such as a {\it policy limit} (PL) geometric
+\citep{klugman_2012}, binomial, or PL discrete
 Weibull \citep{nakagawa_1975}. A noted open problem in \citet{lautier_AOAS},
 however, is the inflated probability density right at scheduled amortization.
 To elaborate, consider a sample of $n = 1{,}553$, 37-month consumer
-auto ABS loans from \citet{aart_2017}.  We use the methods of \citet{lautier_ES} to estimate the lifetime distribution of
-prepayments.  A visual of this distribution may be found in the blue bars of Figure~\ref{fig:DPI}.  It is immediate that the estimated
-probability density for month 39 is significantly inflated.
+auto ABS loans from \citet{aart_2017}.  
+%% We use the methods of \citet{lautier_ES} to estimate the lifetime distribution of
+%% prepayments.  A visual of this distribution may be found in the blue bars of Figure~\ref{fig:DPI}.  It is immediate that the estimated
+%% probability density for month 39 is significantly inflated.
+The blue bars of Figure~\ref{fig:DPI} display the lifetime distribution of prepayments estimated by the methods of \citet{lautier_ES},
+and the estimated probability for month 39 is inflated.
 
 \begin{wrapfigure}{r}{0.4\textwidth} 
   \centering
@@ -1394,9 +1471,12 @@ In this task, therefore, we propose a more flexible parametric
 distribution approach capable of fitting this inflated density.  When complete,
 the immediate applied value will be a more accurate risk assessment of ABS cash
 flows for lenders, regulators, researchers, and investors via improved
-lifetime modeling.  Beyond
-this, however, we can suggests various applications where a point of
-density inflation is likely known {\it a priori}, such as insurance
+lifetime modeling.  
+%% Beyond
+%% this, however, we can suggests various applications where a point of
+%% density inflation is likely known {\it a priori}, such as insurance
+Beyond this, we can suggest applications where a point of
+density inflation is known {\it a priori}, such as insurance
 settings with surrender charges \citep[e.g.,][]{kim_2005},
 flexible rate financing \citep[e.g.,][]{zorn_1989}, or temporary medical
 treatments \citep[e.g.,][]{suarez_2019}.
@@ -1455,15 +1535,19 @@ equation. For example, under the case of left-truncation only, we have
 \end{equation}
 This is a type of mixing distribution, of which similar likelihoods
 have been successfully optimized \citep{pawitan_2001}.
-The research team has a deep expertise in statistical computing, and
-the initial parameter values for the likelihood optimization can utilize
-related previous results \citep{lautier_AOAS, lautier_JBES}.  Furthermore,
-the preliminary results in Table~\ref{tab:sim-study-results} include a mixing
-term, $\pi(\cdot)$, which provides an encouraging road map to maximize
-\eqref{eq:likelihood}.  Finally, \citet{lautier_AOAS, lautier_JBES} and
-the preliminary results in Table~\ref{tab:sim-study-results} all handle
-right-censoring, which suggests that \eqref{eq:likelihood} can be suitably
-generalized to accommodate right-censoring.
+%% The research team has a deep expertise in statistical computing, and
+%% the initial parameter values for the likelihood optimization can utilize
+%% related previous results \citep{lautier_AOAS, lautier_JBES}.  Furthermore,
+%% the preliminary results in Table~\ref{tab:sim-study-results} include a mixing
+%% term, $\pi(\cdot)$, which provides an encouraging road map to maximize
+%% \eqref{eq:likelihood}.  Finally, \citet{lautier_AOAS, lautier_JBES} and
+%% the preliminary results in Table~\ref{tab:sim-study-results} all handle
+%% right-censoring, which suggests that \eqref{eq:likelihood} can be suitably
+%% generalized to accommodate right-censoring.
+Starting values can come from related previous results \citep{lautier_AOAS, lautier_JBES},
+and the mixing term $\pi(\cdot)$ in Table~\ref{tab:sim-study-results} provides a road map to maximize \eqref{eq:likelihood}.
+These results all handle right-censoring,
+which suggests that \eqref{eq:likelihood} can be generalized to right-censoring.
 
 \subsection{Objective 2: Testing Quasi-Independence Assumptions}
 
@@ -1471,29 +1555,18 @@ generalized to accommodate right-censoring.
 \subsubsection{Quasi-Independence Testing (Task 2a)}
 \label{subsec:quasi-indep}
 
-A working assumption of the estimation procedures of all previous
-results \citep[e.g.,][]{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024,
-lautier_AOAS} and the proposed work in Sections~\ref{sec:estimation} and
-\ref{sec:econometric} is that the lifetime and left-truncation random variable
-are independent.
-The assumption is used not only for identifying the joint distribution
-\eqref{eq:h-star-base} but also for ensuring consistent estimation and valid
-inference.
-When the assumption is violated, inference will be biased,
+The estimation procedures of all previous results \citep[e.g.,][]{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS} and the proposed work in Sections~\ref{sec:estimation} and \ref{sec:econometric} assume that the lifetime and left-truncation random variables are independent.
+The assumption identifies the joint distribution \eqref{eq:h-star-base} and ensures consistent estimation and valid inference.
+A violation biases inference,
 which in turn distorts pricing and policy conclusions.
-In the presence of left-truncation, a related but weaker assumption
-is {\it quasi-independence}, which requires independence between the lifetime
-and left-truncation time conditional on the subject being observed
-(that is, conditional on the lifetime exceeding the truncation time).
-In practice, even this weaker form of independence may not hold.
-For example, auto sales are often influenced by seasonal factors
-\citep{ramey_2006}, which may create a connection between auto prepayments
-(lifetimes) and new auto purchases (from which the left-truncation time is
-derived \citep{lautier_ES}).  Existing tests for quasi-independence
+Under left-truncation, a related but weaker assumption is {\it quasi-independence}, which requires independence between the lifetime and left-truncation time conditional on the subject being observed,
+that is, on the lifetime exceeding the truncation time.
+Even this weaker form may not hold in practice.
+For example, auto sales vary by season \citep{ramey_2006},
+which may connect the lifetimes defined by auto prepayments with the left-truncation times derived from new auto purchases \citep{lautier_ES}.  Existing tests for quasi-independence
 \citep[e.g.,][]{tsai_1987, martin2005testing, chiou2018permutation}
-were developed for continuous-time, truncated data and 
-do not apply to the discrete time setting of auto ABS data studied in this
-proposal.
+were developed for continuous-time, truncated data and
+do not apply to discrete-time auto ABS data.
 
 
 %% Existing tests for quasi-independence such as the permutation procedures
@@ -1521,40 +1594,31 @@ proposal.
 %% auto ABS loan data.
 
 
-To fill this methodological gap,
-we developed two complementary hypothesis tests tailored to discrete time. The first is a likelihood ratio test (LRT) that
-compares a fully unrestricted joint distribution for the lifetime and
-left-truncation random variables with the quasi-independent model implied by the
-conditional joint mass function $h_\ast(u, v)$ in~\eqref{eq:h-star-base}.
-Let $N_{uv} = \sum_{i = 1}^n\mathrm{I}(X_i = u, Y_i = v)$ be the observed
+To fill this gap,
+we developed two complementary tests for discrete time. The first is a likelihood ratio test (LRT) that compares an unrestricted joint distribution of the lifetime and left-truncation time with the quasi-independent model implied by $h_\ast(u, v)$ in~\eqref{eq:h-star-base}.
+Let $N_{uv} = \sum_{i = 1}^n\mathbf{1}(X_i = u, Y_i = v)$ be the observed
 counts of pairs $(X_i, Y_i)$ over the observable region
 $\{(u, v): v \le u\}$.
-Under quasi-independence, the restricted likelihood is
+The restricted likelihood under quasi-independence and the unrestricted likelihood are
 \begin{equation*}
   \mathcal{L}_1(f, g) = % \prod_{v \le u} \{h_\ast(u, v)\}^{N_{uv}} =
-  \prod_{v \le u} \left(\frac{f_ug_v}{\alpha}\right)^{N_{uv}}, 
+  \prod_{v \le u} \left(\frac{f_ug_v}{\alpha}\right)^{N_{uv}}
+  \quad \mbox{and} \quad
+  \mathcal{L}_2(p) = \prod_{v \le u} p_{uv}^{N_{uv}},
 \end{equation*}
-where the marginal probability mass functions, $f_u$ and $g_v$,
-can be consistently estimated using the method of \citet{lautier_ES}.
+where $f_u$ and $g_v$ are the marginal probability mass functions,
+and the unrestricted model treats $p_{uv} = h_\ast(u, v)$ as free parameters on
+the observable region, subject to $\sum_{v \le u} p_{uv} = 1$.
 %% We term $\mathcal{L}_1$ a restricted likelihood because, under
 %% quasi-independence, the joint probabilities are factorized into the product of
 %% marginals and yields a constrained version of the multinomial model. 
-In the unrestricted model, we no longer impose the quasi-independence
-factorization and instead treat $p_{uv} = h_\ast(u, v)$ as free parameters on
-the observable region, subject to $\sum_{v \le u} p_{uv} = 1$.
-The corresponding unrestricted likelihood is then
-\begin{equation*}
-  \mathcal{L}_2(p) = \prod_{v \le u} p_{uv}^{N_{uv}}.
-\end{equation*}
-We prove that, under quasi-independence, the likelihood ratio statistic
-\begin{equation*}
-  \Lambda_n = 2\log\frac{\mathcal{L}_2(\widehat p)}{\mathcal{L}_1(\widehat f, \widehat g)} \longrightarrow_{d} \chi^2_{\nu},
-\end{equation*}
-where the degrees of freedom $\nu$ corresponds to the number of independence constraints,
-$\widehat p_{uv} = N_{uv} / n$ is the natural estimator for
-$p_{uv}$, and $(\widehat f_u, \widehat g_v)$ are the MLEs of $(f_u, g_v)$ \citep{lautier_ES}.
-Large values of $\Lambda_n$ indicate that $h_{\ast}$ departs from
-the quasi-independence structure.
+We prove that the likelihood ratio statistic
+$\Lambda_n = 2\log\{\mathcal{L}_2(\widehat p) / \mathcal{L}_1(\widehat f, \widehat g)\}$
+converges in distribution to $\chi^2_{\nu}$ under quasi-independence,
+where $\widehat p_{uv} = N_{uv} / n$,
+$(\widehat f_u, \widehat g_v)$ are the MLEs of $(f_u, g_v)$ \citep{lautier_ES}
+and $\nu$ is the number of independence constraints.
+Large values of $\Lambda_n$ indicate a departure from quasi-independence.
 The proof and an extension of the test to right-censoring appear in \citet{lautier-WP6}.
 
 
@@ -1568,11 +1632,9 @@ To reduce the conservatism,
 we will study the replacement of $\nu$ with $\nu - n_0$ for $n_0$ empty cells against a parametric bootstrap.
 
 
-As a second approach, we develop a modified chi-square test that parallels
-classical contingency table methods but is adapted to the left-truncated
-support and discreteness of the event-time grid.
-Under quasi-independence, we can construct expected counts for the number of
-observations with $(X_i, Y_i) = (u, v)$ as $\widehat N_{uv} = n\widehat h_\ast(u, v)$,
+The second is a modified chi-square test that adapts classical contingency table methods to the left-truncated,
+discrete support.
+Under quasi-independence, the expected count of observations with $(X_i, Y_i) = (u, v)$ is $\widehat N_{uv} = n\widehat h_\ast(u, v)$,
 where $\widehat h_\ast(u, v)$ is the consistent estimator from
 \citet{lautier_ES}.
 We then define the Pearson-type statistic
@@ -1584,12 +1646,9 @@ Expected counts near zero at the boundary of the observable region can inflate $
 so we will pool boundary cells until every expected count exceeds a preset minimum and derive the limit of the pooled statistic.
 
 
-The proposed chi-square test complements the LRT,
-because $Q$ decomposes into cellwise residuals that
-indicate which combinations of left-truncation time and lifetime contribute
-the most to a rejection of the null hypothesis.
-When the sample size is large, however, as is
-often the case in auto ABS data, the LRT often achieves higher power.
+The chi-square test complements the LRT
+because $Q$ decomposes into cellwise residuals that indicate which combinations of left-truncation time and lifetime contribute most to a rejection.
+In large samples, however, which are common in auto ABS data, the LRT often achieves higher power.
 
 %\begin{wrapfigure}{c}{0.6\textwidth}
 %\includegraphics[width=0.9\linewidth]{abslife-fig-small}
@@ -1602,10 +1661,12 @@ often the case in auto ABS data, the LRT often achieves higher power.
 %\label{fig:abs-life-example}
 %\end{wrapfigure}
 
-The same framework can be generalized to accommodate competing risks by
-allowing the lifetime distribution to include multiple cause-specific components.
-In discrete-time competing risks, each observed event time is paired with a
-cause indicator, and the joint distribution of the left-truncation time, event
+%% Under this objective, we will also generalize both tests to competing risks by allowing the lifetime distribution to include multiple cause-specific components.
+%% Each observed event time is then paired with a
+%% cause indicator, and the joint distribution
+We will also generalize both tests to competing risks,
+where each observed event time is paired with a
+cause indicator and the joint distribution of the left-truncation time, event
 time, and event type remains finite and fully parameterizable.
 %% Specifically, extending the LRT involves replacing the single-event
 %% joint probability table with a set of cause-specific probability mass functions
@@ -1615,33 +1676,22 @@ time, and event type remains finite and fully parameterizable.
 %% constructing expected cell counts for each cause using the quasi-independent
 %% marginals and then comparing them to the observed left-truncated frequency
 %% table indexed by both time and cause.
-This generalization also falls under
-this objective.
+
 
 \subsubsection*{Preliminary Results (Task 2a)}
 
-We conduct a preliminary simulation study to compare the proposed LRT and
-modified chi-square tests of quasi-independence. Pairs $(X, Y)$ were generated
+A preliminary simulation study compared the proposed LRT and modified chi-square tests. Pairs $(X, Y)$ were generated
 from a normal copula model for discrete margins, with the dependence level
 determined by the pre-truncation Pearson correlation, $\rho$ \citep{barbiero2017r}.
 %% Kendall's tau \citep{barbiero2017r}.
-In this study, $Y$ followed a discrete uniform distribution on $\{0,\dots,5\}$
-and $X$ followed a discrete uniform distribution on $\{0,\dots,15\}$.
-To create a censoring scenario, we additionally imposed a right-censoring time
-$C = Y + 5$ and observed $\tilde X = \min(X, C)$ with the associated censoring indicator.
-To mimic left-truncated survival data, we retained only outcomes with $X \ge Y$
-and adjusted the simulation to preserve post-truncation sample sizes of
-$n = 400$, $800$, and $1{,}600$.
-Empirical rejection probabilities were estimated from 5{,}000 replications for
-each combination of sample size and dependence level, and are summarized in
-Figure~\ref{fig:tests}. Across values of $\rho$ from $-0.8$ to $0.8$, 
-both test statistics maintained
-empirical Type I error close to the nominal level under quasi-independence and
-exhibited increasing power as the dependence between $X$ and $Y$ strengthened.
+The margins were discrete uniform on $\{0,\dots,5\}$ for $Y$ and on $\{0,\dots,15\}$ for $X$.
+For the censoring scenario, we imposed a right-censoring time $C = Y + 5$ and observed $\tilde X = \min(X, C)$ with its censoring indicator.
+We retained only pairs with $X \ge Y$ and fixed the post-truncation sample sizes at $n = 400$, $800$, and $1{,}600$.
+Figure~\ref{fig:tests} summarizes the empirical rejection probabilities from 5{,}000 replications for each sample size and dependence level.
+Across $\rho$ from $-0.8$ to $0.8$,
+both tests kept the empirical Type I error close to the nominal level under quasi-independence and gained power as the dependence strengthened.
 The LRT generally achieved higher power, while the chi-square
-test showed slightly better control of Type I error in smaller samples. These
-results are consistent with the broader simulation evidence reported in
-\cite{lautier-WP6}.
+test showed slightly better control of Type I error in smaller samples. These results agree with the broader simulation evidence in \cite{lautier-WP6}.
 %% and they may be used to validate the critical assumption
 %% of independence between $X$ and $Y$ that underpins the objectives of this project.
 
@@ -1663,9 +1713,11 @@ quasi-independence across sample sizes and dependence levels ($\rho$).}
 \jpl{Do you have any references handy we can add to discussion?  Are the
 preliminary results too weak?}
 
-For a situation where the quasi-independence may not hold, it is desirable to
-produce a more flexible estimation framework that allows for potential
-dependence between $X$ and $Y$.  To do so, define
+%% For a situation where the quasi-independence may not hold, it is desirable to
+%% produce a more flexible estimation framework that allows for potential
+%% dependence between $X$ and $Y$.
+When quasi-independence does not hold,
+a more flexible estimation framework should allow for dependence between $X$ and $Y$.  To do so, define
 $p_u = \Pr(X = u \mid \bm{z})$, where $\bm{z}$ is a vector of covariates, and
 $q_{uv} = \Pr(X = u, Y = v \mid \bm{z})$.  Hence, without assuming
 $X \perp_q Y \mid \bm{z}$, we have $p_u = \sum_{v} q_{uv}$.  This is our
@@ -1696,9 +1748,11 @@ $u < \xi$, $a_u = \text{logit} F_0(u)$.  Hence,
 	F_u = \frac{ \exp( \bm{z}^{\top} \bm{\beta} ) F_0(u) }
 	{1 + (\exp( \bm{z}^{\top} \bm{\beta} ) - 1) F_0(u) }.
 \end{equation*}
-Therefore, $\bm{z}^{\top}\bm{\beta} > 0 \implies F_u \geq F_0(u)$.  That is,
-a positive linear predictor shifts the event-time distribution toward earlier
-events.
+%% Therefore, $\bm{z}^{\top}\bm{\beta} > 0 \implies F_u \geq F_0(u)$.  That is,
+%% a positive linear predictor shifts the event-time distribution toward earlier
+%% events.
+A positive linear predictor gives $F_u \geq F_0(u)$ and
+shifts the distribution toward earlier events.
 
 \subsubsection*{Preliminary Result (Task 2b)}
 
@@ -1707,9 +1761,12 @@ $\mathcal{S}_n$ such that $R_i$ may take only one event type,
 $\mathcal{S}_n^{\prime} = \{(Y_i, T_i, D_i; \bm{z}_i)\}_{1 \leq i \leq n}$.
 Hence, the model parameters are
 $\bm{\Theta}_c = (\bm{a}, \bm{\beta}, \bm{g}, \varphi)$, where
-$\bm{a} = (a_{\Delta + 1}, \ldots, a_{\xi - 1})^{\top}$.  If we define the
-normalization probability accordingly, $\alpha(\bm{z}_i; \bm{\Theta}_c)$,
-then the likelihood takes the form
+$\bm{a} = (a_{\Delta + 1}, \ldots, a_{\xi - 1})^{\top}$.  
+%% If we define the
+%% normalization probability accordingly, $\alpha(\bm{z}_i; \bm{\Theta}_c)$,
+%% then the likelihood takes the form
+With the normalization probability $\alpha(\bm{z}_i; \bm{\Theta}_c)$,
+the likelihood is
 \begin{equation}
 	\mathcal{L}( \mathcal{S}_n^{\prime} \mid \bm{\Theta}_c)
 	=
@@ -1723,31 +1780,40 @@ then the likelihood takes the form
 	\bigg)^{1 - D_i}.
 	\label{eq:like-copula}
 \end{equation}
-Encouragingly, we can observe similarities between \eqref{eq:like-copula} and
-\eqref{eq:like-comp-risk}.  This suggests potential paths for its optimization
+%% Encouragingly, we can observe similarities between \eqref{eq:like-copula} and
+%% \eqref{eq:like-comp-risk}.  This suggests potential paths for its optimization
+%% that maintain the restrictions on $\bm{g}$.
+The similarities between \eqref{eq:like-copula} and
+\eqref{eq:like-comp-risk} suggest paths for its optimization
 that maintain the restrictions on $\bm{g}$.  It remains to determine an
 optimization approach constrained by $a_{\Delta + 1} < \ldots < a_{\xi - 1}$,
 though the iterative approach of \citet{lautier_JBES} and that used within
-Table~\ref{tab:sim-study-results} provide promising starting points.  A
-significant advantage in the ABS application space is the robust sample size.
-We have begun testing with the Gaussian copula.
+Table~\ref{tab:sim-study-results} 
+%% provide promising starting points.  A
+%% significant advantage in the ABS application space is the robust sample size.
+%% We have begun testing with the Gaussian copula.
+provide starting points.
+The ABS application offers large samples,
+and we have begun testing with the Gaussian copula.
 
 
 
 \subsection{Objective 3: Applied Studies}
 \label{sec:econometric}
 
-The new statistical methods proposed in Sections~\ref{sec:estimation} and
-\ref{subsec:quasi-indep} allow for improved applied analysis in a variety
-of life science and economic applications.  In this objective, we propose
-two such studies.
+%% The new statistical methods proposed in Sections~\ref{sec:estimation} and
+%% \ref{subsec:quasi-indep} allow for improved applied analysis in a variety
+%% of life science and economic applications.  In this objective, we propose
+%% two such studies.
+We propose two applied studies that use the new methods of Sections~\ref{sec:estimation} and
+\ref{subsec:quasi-indep}.
 
 
 \subsubsection{Consumer Finance (Task 3a)}
 \label{subsec:cons-finance}
 
 
-Consumer auto loans have received significantly less attention that residential
+Consumer auto loans have received significantly less attention than residential
 mortgages within applied financial econometrics
 \citep{lautier_JRSSA, lautier_JBES}.  In a recent study, \citet{lautier_JBES}
 study prepayment behavior for consumer auto loans.  It is of interest
@@ -1771,94 +1837,98 @@ To demonstrate feasibility, we present a preliminary study of the Drive
 Auto Receivables Trust 2017-1 consumer auto loan ABS bond
 \citep{drive_2017}.  The average credit score is 565 with a median of 562.
 This corresponds to a {\it deep subprime} credit risk pool
-\citep{lautier_JRSSA}.  From the original 80{,}636 consumer auto loans, we
-prepare a preliminary economic study of borrower behavior for 19{,}993
-72-month auto loans to illustrate the potential of a thorough applied study
-using the robust auto ABS data \citep{reg_ab2}.  Of these 19{,}993 loans,
-approximately 47\% default, 35\% prepay, and 18\% are right-censored.  Hence,
-the methods of \citet{lautier_JBES} are not suitable because of the high
-default percentage, and this loan pool can be studied for the first time using
+\citep{lautier_JRSSA}.  
+%% From the original 80{,}636 consumer auto loans, we
+%% prepare a preliminary economic study of borrower behavior for 19{,}993
+%% 72-month auto loans to illustrate the potential of a thorough applied study
+%% using the robust auto ABS data \citep{reg_ab2}.  Of these 19{,}993 loans,
+%% approximately 47\% default, 35\% prepay, and 18\% are right-censored.  Hence,
+%% the methods of \citet{lautier_JBES} are not suitable because of the high
+%% default percentage, and this loan pool
+From the original 80{,}636 consumer auto loans \citep{reg_ab2}, we
+study the 19{,}993
+72-month auto loans.
+%% Approximately 47\% of them default, 35\% prepay, and 18\% are right-censored.
+About 47\% of them default, 35\% prepay, and 18\% are right-censored.
+The high default percentage makes the methods of \citet{lautier_JBES} unsuitable,
+and this loan pool can be studied for the first time using
 the new methods of Section~\ref{subsec:regress-comp-risk}.
 
 
-We analyze four continuous and categorial variable of the many available in
+%% We analyze four continuous and categorial variable of the many available in
+%% the auto ABS data \citep{cfr_229}.
+We analyze four continuous and one categorical variable of the many available in
 the auto ABS data \citep{cfr_229}.
 The continuous covariates include
 the borrower's credit score,
 the annual percentage rate,
 the payment-to-income, and
 the estimated vehicle value.
-These four continuous time variables are scaled
+%% These four continuous time variables are scaled
+%% and centered.
+These four continuous variables are scaled
 and centered.  For the indicator variable, we define whether
 a co-obligor or co-signer is present on the contract.
-For the statistical model employed, we identify $\Delta = 2$, $m = 7$,
+%% For the statistical model employed, we identify $\Delta = 2$, $m = 7$,
+%% and $\xi = 60$.
+For the statistical model, we identify $\Delta = 2$, $m = 7$,
 and $\xi = 60$.  That is, $\bm{g} \in \{3, \ldots, 9\}$, and the support
 of the lifetime random variable, $X$, is $\{3,\ldots, 60\}$.  Both
 cause-specific distributions are assumed to be binomial, with a logit link
 from the linear equation to its respective success probability.  The mixing
 probability is further assumed to be a logit link between the probability of
-default and the linear equation.  Hence, we can assess the explanatory power
+default and the linear equation.  
+%% Hence, we can assess the explanatory power
+%% of each economic variable on the overall chance a loan ends in default or
+%% prepayment, and, given the cause, what factors will either increase or
+%% decrease the time-to-event through the log-odds ratio, {\it ceteris paribus}.
+We can assess the explanatory power
 of each economic variable on the overall chance a loan ends in default or
 prepayment, and, given the cause, what factors will either increase or
 decrease the time-to-event through the log-odds ratio, {\it ceteris paribus}.
-In other words, a positive and significant coefficient can be associated with
-a higher default probability, $\pi(\cdot)$, or a longer lifetime conditioning
-on the cause and vice versa.
+%% In other words, a positive and significant coefficient can be associated with
+%% a higher default probability, $\pi(\cdot)$, or a longer lifetime conditioning
+%% on the cause and vice versa.
 
 
-\begin{wraptable}{r}{0.55\textwidth}
+\begin{table}[htb]
   \vspace{-2mm}
 \caption{
 {\small
 \textbf{DRIVE 2017-1 Regression Results}.
-A preliminary fitted competing risks model proposed in
-\eqref{eq:like-comp-risk} for a subset of 72-month consumer auto
-loans \citep{drive_2017}.
+Preliminary fit of the competing risks model in
+Equation~\eqref{eq:like-comp-risk} to 19{,}993 consumer auto loans
+with 72-month terms \citep{drive_2017}.
 }
 }
 \centering
 {\small
-\begin{tabular}{lcrrr}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}
 \toprule
-& & \multicolumn{3}{c}{72-Month Loans}\\
-\cmidrule(lr){3-5}  
-& Param.\ & Est.\ & S.E.\ & $p$-val.\ \\
-\cmidrule(lr){1-2} \cmidrule(lr){3-5}
-\multirow{6}{*}{$\bm{\beta}_1$} 
-& $\beta_0$ & -0.6233 & 0.0037 & <0.00001\\
-& \texttt{credit.score} & -0.0024 & 0.0035 & 0.49841\\
-& \texttt{interest.rate} & -0.1262 & 0.0039 & <0.00001\\
-& \texttt{pti} & 0.0163 & 0.0034 & <0.00001\\
-& \texttt{veh.value} & -0.0603 & 0.0034 & <0.00001\\
-& \texttt{co.sign} & 0.0960 & 0.0071 & <0.00001\\
-\cmidrule(lr){1-2} \cmidrule(lr){3-5}
-\multirow{6}{*}{$\bm{\beta}_2$} 
-& $\beta_0$ & 0.4631 & 0.0033 &<0.00001\\
-& \texttt{credit.score} & -0.1756 & 0.0030 & <0.00001\\
-& \texttt{interest.rate} & -0.1279 & 0.0033 & <0.00001\\
-& \texttt{pti} & 0.0488 & 0.0030 & <0.00001\\
-& \texttt{veh.value} & -0.1840 & 0.0029 & <0.00001\\
-& \texttt{co.sign} & 0.0996 & 0.0065 & <0.00001\\
-\cmidrule(lr){1-2} \cmidrule(lr){3-5}
-\multirow{6}{*}{$\bm{\beta}_{\pi}$} 
-& $\beta_0$ & -0.1521 & 0.0181 & <0.00001\\
-& \texttt{credit.score} & -0.1644 & 0.0170 & <0.00001\\
-& \texttt{interest.rate} & 0.5064 & 0.0199 & <0.00001\\
-& \texttt{pti} & 0.1174 & 0.0170 & <0.00001\\
-& \texttt{veh.value} & 0.1013 & 0.0166 & <0.00001\\
-& \texttt{co.sign} & 0.0074 & 0.0364 & 0.83777\\
+& \multicolumn{3}{c}{$\bm{\beta}_1$} & \multicolumn{3}{c}{$\bm{\beta}_2$} & \multicolumn{3}{c}{$\bm{\beta}_{\pi}$}\\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+& Est.\ & S.E.\ & $p$-val. & Est.\ & S.E.\ & $p$-val. & Est.\ & S.E.\ & $p$-val.\\
+\midrule
+$\beta_0$ & $-$0.6233 & 0.0037 & $<$0.00001 & 0.4631 & 0.0033 & $<$0.00001 & $-$0.1521 & 0.0181 & $<$0.00001\\
+\texttt{credit.score} & $-$0.0024 & 0.0035 & 0.49841 & $-$0.1756 & 0.0030 & $<$0.00001 & $-$0.1644 & 0.0170 & $<$0.00001\\
+\texttt{interest.rate} & $-$0.1262 & 0.0039 & $<$0.00001 & $-$0.1279 & 0.0033 & $<$0.00001 & 0.5064 & 0.0199 & $<$0.00001\\
+\texttt{pti} & 0.0163 & 0.0034 & $<$0.00001 & 0.0488 & 0.0030 & $<$0.00001 & 0.1174 & 0.0170 & $<$0.00001\\
+\texttt{veh.value} & $-$0.0603 & 0.0034 & $<$0.00001 & $-$0.1840 & 0.0029 & $<$0.00001 & 0.1013 & 0.0166 & $<$0.00001\\
+\texttt{co.sign} & 0.0960 & 0.0071 & $<$0.00001 & 0.0996 & 0.0065 & $<$0.00001 & 0.0074 & 0.0364 & 0.83777\\
 \bottomrule
-\multicolumn{5}{l}{ {\footnotesize PE: point estimate; SE: standard error;
-$n = 19{,}993$.}}
 \end{tabular}
 }
 \label{tab:drive-results}
-\end{wraptable}
+  \vspace{-2mm}
+\end{table}
 
 
-The fitted model is presented in Table~\ref{tab:drive-results}.
-The potential value of the preliminary model in Table~\ref{tab:drive-results}
-is the ability to draw new economic insights that can inform public policy,
+%% The fitted model is presented in Table~\ref{tab:drive-results}.
+%% The potential value of the preliminary model in Table~\ref{tab:drive-results}
+%% is the ability to draw new economic insights that can inform public policy,
+%% lending practices, and consumer behavior.
+The fitted model in Table~\ref{tab:drive-results} can yield new economic insights for public policy,
 lending practices, and consumer behavior.  For example, a borrower's credit
 score can be a barrier to obtain new financing \citep{einav_2012}, and such
 studies can help guide lending practices and policies for borrowers with
@@ -1868,9 +1938,13 @@ DRIVE 2017-1 contains a deep subprime risk pool, it is an especially valuable
 window into better serving these consumers.  This can be especially valuable
 for consumers in rural communities that require a vehicle (and hence
 financing) to obtain reliable transportation to and from employment
-opportunities.  This can be achieved by applying the novel statistical
+opportunities.  
+%% This can be achieved by applying the novel statistical
+%% methods in this proposal that allow for competing events
+%% ({\S}\ref{subsec:regress-comp-risk}) to the relevant ABS data \citep{reg_ab2}.
+This can be achieved by applying the
 methods in this proposal that allow for competing events
-({\S}\ref{subsec:regress-comp-risk}) to the relevant ABS data \citep{reg_ab2}.
+({\S}\ref{subsec:regress-comp-risk}) to the ABS data \citep{reg_ab2}.
 
 
 \subsubsection{Conception (Task 3b)}
@@ -1929,7 +2003,7 @@ which may offer new insights into human fertility and conception.
           \toprule
           Cycle & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
           \midrule
-          $\hat{\lambda}_n$ &
+          $\widehat{\lambda}_n$ &
            0.305 &
            0.324 &
            0.336 &
@@ -1959,60 +2033,22 @@ which may offer new insights into human fertility and conception.
 \subsection{Objective 4: Statistical Software Development}
 \label{sec:R-soft}
 
-To facilitate widespread use of the proposed research in this project, it
-is our objective to create statistical software that is publicly accessible
-through user-friendly open-source R packages \citep{R_cite}.  This software
-will ensure the derived methods in this project are widely disseminated,
-especially to targeted users outside of statistics, such as economists,
-finance, and health care professionals.  As examples of this commitment, PI
-Lautier has published public github repositories of all data and replication
-code needed to reproduce his related results
-\citep{lautier_JRSSA, lautier_AOAS, lautier_JBES} and is a co-author of the
-\texttt{abslife} R package \citep{abslife}.  Notably, because the ABS data is
-publicly available \citep{reg_ab2}, \texttt{abslife} provides three prepackaged
-and cleaned data sets ready for analysis.  Additionally, PI Lautier is the
-co-author of a developing manuscript to provide step-by-step instructions for
-using the \texttt{abslife} package (to undergo peer-review)
-\citep{lautier-WP9}.  In terms of this proposal, there will be two aspects
-of the methodological results developed into open-source R packages. First,
-a package to estimate the parameters of the lifetime and left-truncation
-distributions with regression coefficients
-(e.g, Table~\ref{tab:drive-results}, \cite{lautier_JBES}).
-This is a complex, algorithmic task, and its implementation will be done in a
-way that is both user-friendly and efficient (i.e., using C/C++ interfaced to
-R).  PI Chiou is an expert in the development of R software and will lead
-this project jointly with PI Lautier.
-Second, the proposed quasi-independence hypothesis tests in
-Section~\ref{subsec:quasi-indep} and \cite{lautier-WP6} will be developed
-into an open-source R package. Once complete, there will exist a set of
-\texttt{R} packages for this proposal that address each step of the applied
-statistical analysis life cycle: provide clean data, validate assumptions,
-and perform the estimation.
-
-
-\subsubsection*{Preliminary Results (Objective 4)}
-
-
-The R package \texttt{abslife} will provide the foundation for the two
-new proposed packages \citep{abslife}.  It provides a generalized tool to
-estimate the hazard rate plus asymptotic confidence intervals via the methods
-of \citet{lautier_JRSSA}.  It further includes several prepackaged data sets
-and tools for financial analysis.  Nonetheless, we demonstrate in
-Table~\ref{tab:oxford-study} that \texttt{abslife} is general enough to be
-applied to any discrete, left-truncated data that fits into the framework of
-Section~\ref{sec:math-prelim}.  Additionally, we note that \citet{lautier-WP6}
-also contains public data from the Fetal Death Data Files \citep{fetal_2024},
-which may be freely included with any future package.  In other words, the
-packages will be designed to be general, spanning beyond the ABS data
-application.  The \texttt{abslife} was developed using a Faculty Seed for
-Success Grant awarded by Bentley University to PI Lautier, which indicates
-he can deliver on funded research.  PI Lautier used these funds to support
-then postdoc and software development expert, Dr.\ da Cunha Godoy.
-Dr.\ da Cunha Godoy, now an Assistant Professor in the Department of
-Statistics, Pontificia Universidad Cat\'{o}lica de Chile, will also continue
-to collaborate on this project (see letters of collaboration in the
-supplementary material).
-\jpl{Should we avoid mentioning international affiliations?}
+We will create user-friendly open-source R packages \citep{R_cite} so that the methods of this project reach users outside of statistics,
+such as economists,
+finance, and health care professionals.
+The first package,
+written in C/C++ and interfaced to R,
+will estimate the parameters of the lifetime and left-truncation distributions with regression coefficients,
+as in Table~\ref{tab:drive-results} and \cite{lautier_JBES}.
+The second will implement the quasi-independence tests of Section~\ref{subsec:quasi-indep} and \cite{lautier-WP6}.
+PI Chiou is an expert in R software development and will lead this work jointly with PI Lautier.
+Both packages will build on the \texttt{abslife} R package \citep{abslife},
+which estimates the hazard rate with asymptotic confidence intervals \citep{lautier_JRSSA} and supplies three cleaned ABS data sets \citep{reg_ab2}.
+Table~\ref{tab:oxford-study} shows that \texttt{abslife} applies to any discrete,
+left-truncated data in the framework of Section~\ref{sec:math-prelim}.
+PI Lautier developed \texttt{abslife} under a Bentley University seed grant with software development expert Dr.\ da Cunha Godoy,
+who will continue to collaborate on this project (see letters of collaboration in the supplementary material).
+The three packages will cover an applied analysis from clean data and validated assumptions to estimation.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
@@ -2222,7 +2258,8 @@ software deployment).
 \end{table}
 
 
-\newpage
+%% \newpage
+\clearpage
 
 %%%%%%%%%%%% References Cited %%%%%%%%%%%%%%%%%%%%
 %
