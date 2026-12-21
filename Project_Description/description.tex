@@ -45,21 +45,20 @@
 
 Survival analysis for a continuous lifetime random variable is a classic
 field of statistics \citep{klein_2003}.  When the continuous lifetime
-of interest has a conditional survival bias, known as left-truncation,
+of interest has a conditional survival bias, known as {\it left-truncation},
 there is a similar history of venerable results
 \citep[e.g.,][]{woodroofe_1985, tsai_1987, wang_1989, huang_1995}.
-Despite this legacy, there remains limited study when the
-lifetime of interest follows discrete-time and is simultaneously
-subject to left-truncation \citep{lautier_ES}.  The purpose of this
-project, therefore, will be to achieve needed advancements in
-statistical methods suitable for discrete time-to-event data that is
-observed under a left-truncated survival bias.  Specifically, we will
-(1) develop a new regression-based framework suitable for competing
-risks, (2) generalize lifetime models to handle recurrent events,
-(3) generalize lifetime models to handle observed density inflation,
-(4) prove the classical nonparametric maximum likelihood estimator
-(MLE) under competing risks is equivalently a parametric MLE, (5)
-derive new hypothesis tests to assess the plausibility of the common
+Despite this legacy, there remains limited study when the left-truncated,
+lifetime of interest measures in {\it discrete-time} \citep{lautier_ES}.
+The purpose of this project, therefore, will be to achieve needed
+advancements in statistical methods suitable for discrete time-to-event
+data subject to left-truncation.
+Specifically, we will (1) develop a new regression-based framework suitable
+for {\it competing risks}, (2) generalize lifetime models to handle
+{\it recurrent events} and (3) observed density inflation,
+(4) prove the classical nonparametric maximum likelihood estimate (MLE) under
+competing risks is equivalently a parametric MLE in our setting,
+(5) derive new hypothesis tests to assess the plausibility of the common
 assumption of independence between the lifetime and left-truncation
 random variables, and (6) generalize regression-based lifetime models
 to allow for correlation between the lifetime and left-truncated random
@@ -75,14 +74,15 @@ agencies to understand fertility, infant mortality, heart disease,
 consumer behavior, and related financial risks.  To this end, this project
 will further utilize the above methods for two applied studies modeling:
 (1) consumer auto loans written on low credit score (i.e., {\it deep
-subprime}) borrowers known to default at a high-rate and
+subprime}) borrowers known to default at a high-rate
+\citep[e.g.,][]{lautier_JRSSA} and
 (2) time-to-conception data from the Oxford Conception Study
 \citep{pyper_2006}.
 
 
 Finally, we will produce new, open-source statistical software for
-these novel methods that is designed to be used by
-non-statistical experts.  Examples of relevant data are publicly
+these novel methods that is designed to be used by a wide audience.
+Examples of relevant data are publicly
 available across fields \citep[e.g.,][]{reg_ab2, fetal_2024}, and
 related research by the PI and CO-PI have routinely made such data and
 replication code freely available
@@ -96,11 +96,9 @@ time survival analysis necessary to accurately estimate the lifetime
 distribution of interest across disciplines.  The broader impact of
 this work has the potential to generate economic savings for 
 individual, American auto consumers, reduce financial risk for 
-investors, increase understanding of both conception and fetal health,
-increase understanding of heart disease \jpl{check with Steven}, provide
-new tools for both statistical and non-statistical experts, and provide
-student training through research supervision and curriculum 
-enhancement.  
+investors, increase understanding human fertility, fetal health,
+and coronary artery disease, create new tools for both statistical and
+non-statistical experts, and provide student training through research supervision and curriculum enhancement.  
 
 
 \subsection{Background: Discrete, Left-Truncated Lifetime Data}
@@ -113,21 +111,26 @@ enter only after trying to conceive for some period of time
 \citep[e.g.,][]{pyper_2006}.  The lifetime of interest can be tracked
 in menstrual cycles, which can be interpreted as discrete time units
 \citep{germaine_2011}.  Additionally, fetal death lifetimes are
-measured in a discrete time scale (e.g., weeks, months), and the
-record keeping process may result in a left-truncated sample
-\citep{fetal_2024}.  
-\jpl{Add Steven's example using heart disease.}
+measured in a discrete time scale (e.g., weeks, months), and the Centers for
+Disease Control and Prevention (CDC) reporting process may result in a
+left-truncated sample \citep{fetal_2024}.
+Further, coronary artery disease patient Medicare records
+are discrete, monthly time points subject to
+left-truncation because most beneficiaries do not enter Medicare until age 65
+[CITE].
+%Such lifetimes may also have recurrent events [CITE].
 
 
 On the financial side, a major source of discrete, left-truncated lifetime
 data is consumer auto loans contained within asset-backed securities (ABS)
-\citep{lautier_AOAS, lautier_JBES}.  Loan lifetimes are measured in monthly
+\citep{lautier_AOAS, lautier_JBES}, which are financial
+securities constructed from thousands of individual auto loans.
+Loan lifetimes are measured in monthly
 payments received, and the securitization process creates a survival bias,
 as investors will not observe loans that end before the start of the ABS.
 With American consumer automobile debt exceeding \$1,400 billion
-\citep{fed_stats} and outstanding consumer auto ABS (i.e., financial
-securities constructed from thousands of individual auto loans) surpassing
-\$200 billion in current, outstanding issuance \citep{sifma_2022}, the
+\citep{fed_stats} and outstanding consumer auto ABS surpassing
+\$200 billion \citep{sifma_2022}, the
 statistical advancements within this project extend beyond clinical settings
 to have a material economic importance.  Further,
 the Securities and Exchange Commission (SEC) now requires ABS issuers to
@@ -139,62 +142,59 @@ begun to attract the attention of researchers
 \citep[e.g.,][]{katcher_2024, lautier_ES, lautier_IME, lautier_JRSSA,
 lautier_2024, lautier_AOAS}.  Hence, the statistical and software projects
 we propose will unify vital United States government objectives in that
-public data provided by the SEC will have suitable methods and software for
-its analysis.
+public data provided by the SEC and CDC will have suitable methods and
+software for its analysis.
 
 
 \subsection{Intellectual Merit}
 
 
-This proposal will answer the following open yet critical questions in the
+This proposal will answer open yet critical questions in the
 statistical literature for discrete, left-truncated data.
 First ({\bf Objective~1}),
-current models must be generalized to handle more complex phenomena
-that regularly occur in financial and medical settings.  For example, it is
-common for lifetime data to end due to multiple causes.  Thus, we will produce
+current models must be generalized to handle more complex phenomena.
+For example, it is
+common for lifetime data to end due to multiple causes \citep{lautier_JRSSA}.
+Thus, we will produce
 a regression-based framework for competing events
-({\S}\ref{subsec:regress-comp-risk}) and new proofs to strengthen the
+({\S}\ref{subsec:regress-comp-risk}) and new proofs for the corresponding
 classical nonparametric MLE ({\S}\ref{subsec:mle-comp-risk}).  It is also
 common for lifetime data to change and return to different states prior to
-termination, and we will address such data with new recurrent event frameworks
+termination \jpl{[C]}, and we will address such data with new recurrent event frameworks
 ({\S}\ref{subsec:rep-event}).  Further, traditional parametric lifetimes
 cannot accommodate density functions with inflated point masses, which can
-occur in realistic, discrete data settings.  We therefore will provide a new,
+occur in realistic, discrete data settings \citep{lautier_AOAS}.
+We therefore will provide a new,
 density probability inflation model ({\S}\ref{subsec:dens-inflate}).
-Second ({\bf Objective 2}),
-it is valuable of models in a left-truncation setting can relax classical
-assumptions, such as independence between the lifetime and left-truncation
-random variables.  We thus provide new hypothesis tests suitable to test
-this assumption in discrete-time to assess model robustness
-({\S}\ref{subsec:quasi-indep}).  Additionally, if data arise that violate
-this assumption, we further provide a model that allows for dependence between
-the lifetime and left-truncation random variable
-({\S}\ref{subsec:corr-life}).
+Second ({\bf Objective 2}), left-truncation models will be more robust if
+they can relax the classical assumption of independence between the
+lifetime and left-truncation random variables \citep{lautier-WP6}.
+We thus first provide new hypothesis tests suitable to assess
+this assumption in discrete-time ({\S}\ref{subsec:quasi-indep}) and,
+secondly, if data arise that violate this assumption, we further propose a
+model that allows for dependence between the lifetime and left-truncation
+random variable ({\S}\ref{subsec:corr-life}).
 Third ({\bf Objective 3}), our new methods can be used to provide
-new applied analysis.  For example, the competing events regression model
-can model consumer auto loans within ABS that default at a high rate, as
-default and prepayment may be treated as competing events
-({\S}\ref{subsec:cons-finance}).  Similarly, the Oxford Conception Study data
-provides covariates and may be studied for the first time using our newly
-proposed methods to search for potential new insights into fertility
+new applied analysis.  For example, the new competing events regression model
+is ideal for consumer auto loans with potential default and prepayment
+termination events ({\S}\ref{subsec:cons-finance}), and the Oxford
+Conception Study data has not yet been analyzed using our methods 
 ({\S}\ref{subsec:pregnancy}).
 Finally ({\bf Objective 4}), we will prepare open-source statistical
 software to widely disseminate these results.
-We expect $\sim$8 manuscripts spanning the three years.
+We expect $\sim$8 total (6 methods, 2 applied) manuscripts spanning the
+three years.
 
 \subsection{Research Team}
 
-The research team possesses the combined expertise needed along
-with a demonstrated track
-record of publications to successfully complete the proposed research.
-The two PIs have collective experience in survival analysis, asymptotic
-statistics, probability theory, statistical computing, financial econometrics,
-and actuarial mathematics, all of which are necessary to complete the proposed
-research.
+The research team possesses the expertise and demonstrated publication
+record to successfully complete the proposed research.
+The two PIs have collective experience in the needed disciplines:
+survival analysis, asymptotic statistics, probability theory, statistical
+computing, financial econometrics, actuarial science, and public health data.
 {\sc PI LAUTIER} is an interdisciplinary mathematical statistician and Fellow
-of the Society of Actuaries
-with research interests in left-truncated, discrete-time survival analysis
-that is the main statistical topic comprising this research proposal.
+of the Society of Actuaries with a core research interest in left-truncated,
+discrete-time survival analysis.
 His related work has been published extensively 
 \citep[e.g.,][]{lautier_ES, lautier_IME,
 lautier_JRSSA, lautier_2024, lautier_AOAS, lautier_JBES}.
@@ -202,316 +202,22 @@ lautier_JRSSA, lautier_2024, lautier_AOAS, lautier_JBES}.
 %Actuaries, a Chartered Enterprise Risk Analyst, and a Member of the American
 %Academy of Actuaries.
 {\sc CO-PI CHIOU} is an expert in survival analysis and statistical computing,
-with a research focus on statistical methods for complex time-to-event data,
-including recurrent events with informative censoring and terminal events,
-mixture cure models, panel count data, and dynamic prediction.
-He has developed and maintains several open-source R packages,
-including \texttt{reReg} \citep{R:rereg} and \texttt{reda} \citep{R:reda}
-for regression modeling of recurrent events with informative terminal events,
-\texttt{aftgee} \citep{R:aftgee} for accelerated failure time models,
-and \texttt{spef} \citep{R:spef} for semiparametric estimating functions in panel count data.
-Additionally, the PIs will collaborate with Prof.\ Jun Yan, a computational statistician, Prof.\ Vladimir Pozdnyakov, a probabilist,
-and Dr.\ Lucas da Cunha Godoy, an expert in statistical software (letters of collaboration available in the supplementary documents).
+with a research focus on statistical methods for complex time-to-event data
+(e.g., recurrent events, mixture cure models, panel count data, and dynamic
+prediction). He has developed and maintains several open-source R packages in
+related topics (e.g., regression modeling of recurrent events,
+\texttt{reReg} \citep{R:rereg} and \texttt{reda} \citep{R:reda},
+accelerated failure time models \texttt{aftgee} \citep{R:aftgee}, and
+semiparametric estimating functions in panel count data, \texttt{spef} \citep{R:spef}).
+Additionally, the PIs will add depth to the research team by collaborating
+with Prof.\ Jun Yan, a computational statistician,
+Prof.\ Vladimir Pozdnyakov, a probabilist,
+Dr.\ Lucas da Cunha Godoy, a statistical software expert, and
+Dr.\ Rajeshwari Sundaram, a public health statistician
+(letters of collaboration available in the supplementary documents).
 
 
-%old
-%We now argue that from either the micro perspective of the individual consumer
-%or the macro perspective of the ABS investor, it is of vital importance to
-%produce statistical models capable of modeling the lifetime distribution of
-%individual consumer auto loans.  At the individual consumer loan level,
-%any improvements in the statistical modeling of consumer behavior within the
-%context of auto debt will lead to more precise loan pricing
-%\citep[e.g.,][]{lautier_JRSSA}.  This more precise pricing can bring down the
-%cost of borrowing for American consumers looking to finance the purchase of a
-%vehicle.  \citet{lautier_JRSSA} estimate \$1{,}153-\$2{,}327 (i.e., 12-14\%
-%of outstanding loan balances) in savings over the lifetime of a single 72-month
-%consumer auto loan, for example, which can
-%multiply to enormous potential economic gains for American consumers,
-%especially those in rural communities in most need of a personal vehicle.
-%The work we propose intends to build on these promising results.
-%
-%
-%At the other polar extreme, the ABS investor level, it may not be as immediate
-%as to why modeling the lifetime distribution of individual consumer auto loans
-%is of vital importance.  To make this argument, it is instructive to first
-%review how the investor level cash flow is produced.
-%Each auto ABS will contain $n$ consumer auto loans of various
-%ages, $x_i$, $1 \leq i \leq n$. Each loan at age $x_i$, $L_i(x_i)$,
-%$1 \leq i \leq n$, will
-%then produce a monthly cash flow, either a loan payment, a prepayment, a
-%zero in the event of a missed payment or scheduled termination, or
-%repossession proceeds in the event of default.  For any month $j$ the
-%securitization is active, $1 \leq j \leq s$, a sum of
-%these {\it loan-level} cash flows, $\text{CF}_{i(x_i + j)}$, $1 \leq i \leq n$,
-%supports the cash flow that is ultimately returned to
-%investors. This total investor cash flow, $\sum_i \text{CF}_{i (x_i + 1)}$,
-%then moves through a prescribed payment priority structure known colloquially
-%as a {\it waterfall}, denoted by $f_w$, to create its aforementioned tranches
-%\citep[e.g.,][]{aart_2017}.  We depict this process in
-%Table~\ref{tab:abs_primer}. Thus, to model ABS cash flows, it is necessary to
-%start with modeling the random time-to-termination distribution of each
-%individual auto loan \citep[e.g.,][]{lautier_IME, moody_2024}.  Indeed, this is
-%the preferred approach to modeling ABS credit risk
-%\citep[][Chapter 8]{bluhm_2010}.
-%
-%%better explanation of ABS via cash flow presentation
-%%\begin{table}[!t]
-%\begin{table}[htb]
-%  \caption{
-%    {\small
-%      \textbf{Visualizing Auto ABS Investor Cash Flows}.
-%      Monthly ABS investor cash flows (CF) are a function, $f_w$, of the column-wise
-%      sum of the monthly CF of all its individual loans.  Hence, ABS CFs can be
-%      stochastically modeled using an individual loan-level time-to-termination random variable.
-%      %The monthly investor level cash flow, ABS CF, is generated by a sum of the
-%      %loan-level cash flows, denoted $\text{CF}_{i(x_i + j)}$ for consumer auto loan $i$,
-%      %at initial age $x_i$, $L(x_i)$, $1 \leq i \leq n$, for month $j$, $1 \leq j \leq s$.
-%      %The column-wise sum total loan-level cash flow, $\sum_i \text{CF}_{i(x_i + j)}$ at
-%      %month $j$ is then fed into a payment waterfall, denoted $f_w$. Given this,
-%      %auto ABS investors often desire to model the time-to-termination random variable
-%      %of the individual loans.
-%    }
-%  }
-%  \centering
-%      {\small
-%        \begin{tabular}{cccccc}
-%          \toprule
-%          Loan (L) (Age) & & Month 1 & Month 2 & $\ldots$ & Month $s$\\
-%          \cmidrule(lr){1-2} \cmidrule(lr){3-6}
-%          $\text{L}_1(x_1)$ & & $\text{CF}_{1(x_1+1)}$ & $\text{CF}_{1(x_1+2)}$ 
-%          & $\ldots$ &  $\text{CF}_{1(x_1+s)}$\\
-%          $\text{L}_2(x_2)$ & & $\text{CF}_{2(x_2+1)}$ & $\text{CF}_{2(x_2+2)}$ 
-%          & $\ldots$ &  $\text{CF}_{2(x_2+s)}$\\
-%          $\vdots$ &  & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$\\
-%          $\text{L}_n(x_n)$ & & $\text{CF}_{n(x_n+1)}$ & $\text{CF}_{n(x_n+2)}$ 
-%          & $\ldots$ &  $\text{CF}_{n(x_n+s)}$\\
-%          \cmidrule(lr){1-2} \cmidrule(lr){3-6}
-%          ABS $\text{CF}$ & & $f_w \bigg( \displaystyle \sum_{i=1}^{n} \text{CF}_{i(x_i+1)} \bigg)$
-%          & $f_w \bigg( \displaystyle \sum_{i=1}^{n} \text{CF}_{i(x_i+2)} \bigg)$
-%          & $\ldots$ & $f_w \bigg( \displaystyle \sum_{i=1}^{n} \text{CF}_{i(x_i+s)} \bigg)$\\
-%          \cmidrule(lr){1-2} \cmidrule(lr){3-6}
-%          \bottomrule
-%        \end{tabular}
-%      }
-%      \label{tab:abs_primer}
-%\end{table}
-%
-%{\bf Data}.
-%Having established an economic need for the statistical modeling of individual
-%consumer auto loan lifetimes, it remains to identify a viable source of data.
-%One ideal source would be asset level ABS data from publicly issued ABS bonds
-%\citep[e.g.,][]{aart_2017, cmax_2017}.  Historically, such data access
-%has been limited for auto ABS investors (e.g., \citet{aart_2010} provides only
-%pool-level summary statistics). This lack of transparency in auto
-%ABS was deemed unacceptable after investors failed to anticipate higher than
-%expected defaults for residential subprime mortgages packaged into ABS,
-%triggering the 2007-2009 financial crisis \citep{mishkin_2011}. In response,
-%regulators implemented several measures to improve transparency within all
-%ABS. These include the Securities and Exchange Commission's (SEC's)
-%significant revisions to Regulation AB and new rules governing ABS disclosures
-%\citep{reg_ab2}. Notably, ABS issuers must now provide detailed loan-level
-%data, including payment performance, on a monthly basis via the Electronic Data
-%Gathering, Analysis, and Retrieval (EDGAR) system \citep{cfr_229}.
-%This new, unprecedented data access has only just recently begun to attract the
-%attention of researchers
-%\citep[e.g.,][]{katcher_2024, lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS}.
-%We will therefore scrape the EDGAR system to compile a robust
-%data set of individual consumer auto loans to analyze.  As an added benefit,
-%this SEC asset-level ABS data is a public repository, and so the data may be
-%freely shared to benefit further research \citep[e.g.,][]{lautier_IME, lautier_JRSSA, lautier_AOAS}.
-%
-%\subsection{Intellectual Merit}
-%
-%{\bf Intellectual Merit (Statistical Methods)}.
-%%[1] explain incomplete data challenges
-%%[2] overview what has been done
-%%[3] identify open gaps the project intends to fill
-%Using loan-level data from ABS is not without its complexity, however,
-%because of incomplete data, particularly in the form of left-truncation
-%\citep{lautier_ES, katcher_2024}. Beyond left-truncation, the financial nature
-%of such data also present challenges related to its discrete-time structure.
-%In other words, because loan payments are due monthly, and there is no benefit
-%to a borrower to making a loan payment a few days earlier, the loan lifetimes
-%are true discrete time and not panel data.
-%While left-truncation in continuous time has been extensively studied
-%\citep[e.g.,][]{woodroofe_1985, tsai_1987, wang_1989, huang_1995}, 
-%the combination of left-truncation, discrete-time, and a known, finite
-%support for the lifetime random variable remains relatively unexplored
-%\citep{lautier_ES}. Because this combination is necessary to accurately
-%estimate the loan-level time-to-termination random variable within this auto
-%ABS setting, it is important to contribute to this nascent line of work.
-%
-%
-%
-%Recent approaches leverage the finite, known support of the
-%loan lifetime random variable to estimate each recoverable probability
-%point mass in the distribution as a parameter \citep{lautier_ES}.
-%This allows direct proofs that the classical nonparametric estimators of
-%\citet{woodroofe_1985} and \citet{huang_1995} are simultaneously parametric
-%maximum likelihood estimates (MLEs) in this setting \citep{lautier_ES,
-%lautier_2024}. It also yields completely specified
-%asymptotic multivariate normal distributions with a
-%diagonal covariance structure for the vector of hazard rate estimators
-%\citep{lautier_ES, lautier_IME, lautier_JRSSA}.  \citet{lautier_AOAS} recently
-%expanded this novel line of discrete time lifetime estimation to consider
-%the lifetime distribution as a more traditional parametric distribution.
-%Additionally, \citet{lautier_ES, lautier_IME, lautier_2024, lautier_JRSSA,
-%lautier_AOAS} impose no assumptions about the shape of the
-%left-truncation random variable, making it less restrictive than
-%methods that require a uniformity assumption
-%(e.g, {\it length-biased sampling}
-%\citep{asgharian_2002, una_alvarez_2004}).
-%These results have led to successful applications in financial
-%econometrics \citep{lautier_JRSSA} and actuarial science \citep{lautier_IME}.
-%
-%
-%Despite these advances, there remains significant work to be done.  First,
-%it is desirable to allow for the influence of economic variables in modeling
-%the loan lifetimes with a regression analysis
-%(see {\S}\ref{subsec:regress-cens}). The ongoing working paper of
-%\citet{lautier_JBES} has proposed a successful framework under left-truncation,
-%but it cannot yet handle right-censoring.  Incorporating random
-%right-censoring will significantly expand potential applications, as there
-%are typically a large number of loans known to be actively paying but with an
-%unknown termination time.  Next, \citet{lautier-WP6} has generalized the MLE
-%proof of \citet{lautier_ES} to accommodate random right-censoring, but it has
-%not been generalized to handle competing risks \citep[e.g.,][]{lautier_2024,
-%  lautier_JRSSA}.  In an analysis of consumer loans, it is vital to distinguish
-%between a defaulted loan and a prepaid loan, as the profitability of each
-%outcome is substantially different for the lender
-%(see {\S}\ref{subsec:mle-comp-risk}).  Furthermore, it is common for borrowers
-%to enter into a state of delinquency prior to defaulting, which may happen
-%repeatedly over a loan's lifetime.  This suggests incorporating a recurrent
-%events framework, and we propose this project in {\S}\ref{subsec:rep-event}.
-%Finally, much of this analysis requires the common, yet vital assumption of
-%independence between the loan lifetime and left-truncation random variables.
-%This is not straightforward to test generally, and there are as of yet no
-%methods to handle discrete time data.  We thus propose two new hypothesis
-%tests for this {\it quasi-independence} (see {\S}\ref{subsec:quasi-indep}).
-%
-%
-%{\bf Intellectual Merit (Financial Econometrics)}.
-%Furthermore, all statistical methods must connect back to the application of
-%interest: modeling consumer loans and ABS.  For the former, previous studies
-%indicate that there remain gaps in understanding consumer behavior with
-%respect to auto loans \citep{lautier_JRSSA}.  One major gap is into
-%the prepayment behavior of consumers for auto loans \citep{lautier_JRSSA}.
-%Mortgages have attracted ample study
-%\citep[e.g.,][]{deng_2000, calhoun_2002, ambrose_2003, jones_2019}, and the
-%traditional loan-to-value (LTV) can be a predictor in borrower default
-%behavior \citep{deng_1996}.  What makes consumer auto loans of particular
-%interest, however, is that the automobile is widely known to be a rapidly
-%depreciating asset \citep{storchmann_2004}.  Therefore, a potentially new
-%economic model may be necessary to explain borrower prepayment behavior when it
-%is connected to auto loans.  As a starting point, \citet{lautier_JRSSA} present
-%a comparative visual analysis of borrower auto loan prepayment behavior using
-%\eqref{eq:csh_est} projected against the timing of Economic Impact Payments and
-%Childcare Tax Credit expansion \citep{gao_2022} and estimates of current market
-%prices of used automobiles \citep{manheim_2023}.  While a valuable initial
-%starting point, it does not attempt to use explanatory variables in a standard
-%regression analysis.  Thus, using the earlier regression results we propose
-%in Section~\ref{subsec:regress-cens}, we can offer a detailed economic analysis
-%of borrower prepayment behavior for auto loans.  For details, see
-%Section~\ref{subsec:prepay}.
-%
-%
-%For the latter, \citet{lautier_IME} proposes an initial ABS cash flow pricing
-%model for auto lease ABS, and it is capable of outperforming the static cash
-%flow pricing methods available in prospectuses \citep{lautier_IME}.  One
-%challenge with the approach of \citet{lautier_IME} is that the lifetime
-%distribution is assumed to be a parametric distribution where each month of
-%its support is allowed to be a probability point mass parameter.
-%This flexibility offers an attractive fit for an individual ABS
-%but can be subject to instability between samples or zero estimates
-%\citep{lautier_AOAS}.  Thus, from a comparative risk analysis between asset
-%classes (i.e., ABS versus treasury or corporate bonds), it can be more
-%desirable to use a more traditional parametric distribution for the consumer
-%loan lifetimes \citep{lautier_AOAS}.  \citet{lautier_AOAS} successfully propose
-%such an approach.
-%A problem left open by \citet{lautier_AOAS}, however, is that high credit
-%quality borrowers, such as those in \citet{aart_2017}, will closely adhere to
-%the original amortization schedule.  In other words, the estimated probability
-%density of the scheduled loan termination time will be significantly inflated.
-%Because of this inflation, it will be difficult to find a parametric
-%distribution suitable to model this lifetime distribution.  Hence, we propose
-%to solve this open problem with a mixture distribution approach that separately
-%models the inflated probability density point and the remaining lifetime
-%distribution.  For details, see Section~\ref{subsec:dens-inflate}.
-%
-%\subsection{Research Team}
-%
-%The research team possesses the combined expertise with a demonstrated track
-%record of publications to successfully complete the proposed research.
-%The two PIs have collective experience in survival analysis, asymptotic
-%statistics, probability theory, statistical computing, financial econometrics,
-%and actuarial mathematics, all of which are necessary to complete the proposed
-%research.
-%{\sc PI LAUTIER} is an interdisciplinary mathematical statistician and
-%credentialed actuary with research interests in discrete-time survival analysis
-%subject to random left-truncation that is the main statistical topic
-%comprising this research proposal.  His work, which also considers the
-%financial econometric application to securitizations and consumer finance, has
-%been published extensively \citep[e.g.,][]{lautier_ES, lautier_IME,
-%lautier_JRSSA, lautier_2024, lautier_AOAS}.  He is a Fellow of the Society of
-%Actuaries, a Chartered Enterprise Risk Analyst, and a Member of the American
-%Academy of Actuaries.
-%{\sc CO-PI CHIOU} is an expert in survival analysis and statistical computing,
-%with a research focus on statistical methods for complex time-to-event data,
-%including recurrent events with informative censoring and terminal events,
-%mixture cure models, panel count data, and dynamic prediction.  He has
-%developed and currently maintains more than ten open-source R packages that
-%implement modern methods for survival and recurrent event data [CITATION].
-%Additionally, the PIs will collaborate with Prof.\ Jun Yan, a computational statistician, Prof.\ Vladimir Pozdnyakov, a probabilist, and Dr.\ Lucas da
-%Cunha Godoy, an expert in statistical software (letters of collaboration
-%available in the supplementary documents).
 
-%
-%
-%{\sc PI LAUTIER} is an interdisciplinary mathematical statistician and
-%credentialed actuary with interests in discrete time survival analysis subject
-%to incomplete data as applied to securitizations and consumer finance.  He has
-%developed a discrete time survival model adjusted for left-truncation, as it
-%manifests for consumer auto loans contained within asset-backed securities.
-%This line of work has been published extensively; e.g.,
-%\citet[e.g.,][]{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024,
-%lautier_AOAS} and has appeared on the invited program of top conferences in
-%statistics ({\it 2025 Joint Statistical Meetings})
-%economics ({\it Fifth Biennial Auto Lending Conference, Federal Reserve Bank
-%of Philadelphia}),
-%econometrics ({\it 2024 North American Summer Meeting of the Econometric
-%Society}),
-%finance ({\it 2023 Boulder Summer Conference on Consumer Financial Decision
-%Making}), and
-%actuarial science ({\it 27th Insurance: Mathematics and Economics
-%International Congress}).
-%Most of his work is motivated by his nearly 10 years working at
-%Prudential Financial, Inc.\ as an actuary in various roles, including risk
-%management, investment strategy, and quantitative finance. He is a Fellow
-%of the Society of Actuaries, a Chartered Enterprise Risk Analyst, and a Member
-%of the American Academy of Actuaries.  The proposed research builds upon the
-%work completed during his 2020-2023 NSF Graduate Research Fellowship (Grant
-%No.\ DHE 1747453 at the University of Connecticut).
-%PI Lautier was awarded \$14{,}000 in pursuit of this research by Bentley
-%University, which was used to fund [Lucas, AOAS results, preliminary
-%consumer experiments, package development, etc.]
-%
-%
-%{\sc PI CHIOU} is a ...
-%
-%
-%The two PIs have been collaborating for the last 18 months on the first
-%known test for quasi-independence between the left-truncation and lifetime
-%random variable of interest in discrete time \citep{lautier-WP6}.  The
-%fruitful weekly discussions have generated the ideas behind this proposal.
-%Additionally, the PIs will collaborate with Prof.\ Jun Yan, a computational statistician, Prof.\ Vladimir Pozdnyakov, a probabilist, and Dr.\ Lucas da
-%Cunha Godoy, an expert in statistical software (letters of collaboration
-%available in the supplementary documents).
-
-%existing knowledge (previous results)
-
-%open gaps that the project intends to fill
-
-%how these results will generate 'foundational knowledge'
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
@@ -532,82 +238,36 @@ and Dr.\ Lucas da Cunha Godoy, an expert in statistical software (letters of col
 \label{sec:math-prelim}
 
 
-%To see how left-truncation results from
-%the data-generating process of an ABS, it is beneficial to review how an ABS
-%is formed.  It begins with a lender moving individual consumer auto
-%loans into a special purpose vehicle that creates a legal barrier and services
-%these loans.  Next, the ABS is formed by establishing a trust
-%\citep[e.g.,][]{aart_2017} with a collection of a specific set of auto loans.
-%This trust removes any financial dependence of prospective investors
-%on the lender's financial health, which typically allows a lender to obtain a
-%lower borrowing cost than a traditional corporate bond.  The ABS also creates
-%various payment priorities (i.e., {\it tranches}) to offer prospective
-%investors various risk-return options.  Critically, the ABS now generates
-%a large, long duration monthly cash flow that may be traded freely on the open
-%market as an investment security (hence the name, {\it securitization}).
-%%For a summary, see Figure~\ref{fig:abs-flow-chart}.
-%
-%
-%\begin{figure}[htb]
-%    \includegraphics[width=\textwidth]{abs-flow-chart}
-%\caption{
-%{\small
-%\textbf{Securitization Lifecycle}.
-%An overview of the economic motivation of the securitization process.
-%%Consumers need financing to purchase autos.  For each loan, the lender turns
-%%cash today into a long series of monthly payments.  Eventually, the lender
-%%needs access to funds to write more loans.  To solve this problem, the
-%%lender trades long-dated, written loans to investors by creating an
-%%asset-backed security (ABS).  The individual consumer auto loans support the
-%%cash flows from the ABS (see Table~\ref{tab:abs_primer}).
-%}
-%}
-%\label{fig:abs-flow-chart}
-%\end{figure}
-
-
 We first present core notation that forms the basis of each stated objective.
-The primary statistical problem is to estimate the loan-level
-time-to-termination random variable, denoted $X$, via observational auto ABS
-data.  Because the lifetime of interest is a loan with monthly
-payments, $X$ is a discrete random variable over $\mathbb{N}$. Further, the
-amortization schedule is known at contract signing, so $X$ has a known, finite
-upper bound, denoted by the nonrandom $\omega \in \mathbb{N}$ (e.g., for a
-72-month loan, $\omega = 72$).
-Left-truncation manifests in the data generating process of auto ABS loan
-lifetimes through the lengthy legal machinations of its formation
-\citep{lautier_ES}.  This length of time, which can take several
-months to years, is known colloquially as a {\it warehousing period}.
-It is thus possible loans will terminate during the warehousing period and
-never be observed by investors.
-Hence, loan-level time-to-event data present in an auto ABS is conditional on
-survival beyond a second time-to-event random variable, denoted $Y$.
-The random variable $Y$ represents the random number of months from loan
-origination to the first month an ABS trust begins paying investors.
-In other words, we observe $X$ if and only if $X \geq Y$, and so $Y$ is
-a left-truncation random variable acting upon $X$.
-
-
-%The sampling procedure of consumer loans from an ABS warrants brief comments.
-%An auto ABS bond consists of a fixed size $n$ random sample of consumer auto
-%loans taken from a left-truncated population.  For example, \citet{aart_2017}
-%consists of 67{,}797 loans sampled from an outstanding retail contract
-%population of over 2.2 million. We thus assume the population is already
-%subject to left-truncation to more closely reflect the data generation process
-%of loan-level data within an auto ABS pool.  This differs from classical
-%treatments \citep[e.g.,][]{woodroofe_1985}, which first assume a bivariate
-%sample of size $N$, after which a left-truncated random sample of random
-%size $n \leq N$ is drawn.  This would
-%erroneously imply ABS investors have access to all lender balance sheet loans.
+The primary statistical problem is to estimate the time-to-termination random
+variable, denoted $X$, via observational lifetime data.  Because the lifetime
+of interest will be measured in discrete time, $X$ is a discrete random
+variable over $\mathbb{N} \cup \{0\}$. Further, $X$ has a finite upper bound
+that may be inferred from the application (e.g., a 72-month loan or $\sim$9
+months for a fetal lifetime), denoted by the nonrandom
+$\omega \in \mathbb{N}$.  Left-truncation manifests through the data generating
+process of the lifetime data.  For example, it can take several months to
+years for an ABS to form because of legal complexities \citep{lautier_ES},
+known colloquially as a {\it warehousing period}
+\citep{lautier_AOAS, katcher_2024}.  Loans may therefore
+terminate during the warehousing period and never be observed by investors,
+creating a survival bias. In clinical settings, left-truncation may occur
+because of experimental design \citep{pyper_2006}, calendar year reporting \citep{fetal_2024}, or Medicare age restrictions \jpl{[C]}.
+Hence, the time-to-event data of interest is conditional on survival beyond a
+second time-to-event random variable, denoted $Y$. The random variable $Y$
+represents the random time until the observational lifetime reporting becomes
+available. In other words, we observe $X$ if and only if $X \geq Y$, and so
+$Y$ is a left-truncation random variable acting upon $X$.
 
 
 Next, we formalize the support of $X$ and $Y$. As with $X$, $Y$ is a discrete
-random variable with a known, finite support. Loans that will eventually be
-included in the auto ABS will be originated for an observable total of
-nonrandom $m \in \mathbb{N}$ months \citep{lautier_ES}. Once the trust closes
-to new loans, there will be a second observable period of nonrandom
-$\Delta \in \mathbb{N} \cup \{0\}$ months that the ABS is marketed to
-investors. Formally, then, the left-truncation random variable, $Y$, is finite, discrete with support
+random variable with a known, finite support.  That is, the data generation
+process takes nonrandom $m \in \mathbb{N}$ time units to complete (e.g.,
+months \citep{lautier_ES} or menstrual cycles \citep{lautier-WP6}). Once the
+process completes, there may be a second delay period of nonrandom
+$\Delta \in \mathbb{N} \cup \{0\}$ before the lifetime data becomes observable
+\citep{lautier_ES}.  Formally, then, the left-truncation random variable, $Y$,
+is finite, discrete with support
 $v \in \mathcal{V} \equiv \{\Delta + 1, \ldots, \Delta + m\}$.
 Because we observe $X$ if and only if $X \geq Y$, $X$ is a finite, discrete
 random variable with support
@@ -616,13 +276,16 @@ $\omega \geq \Delta + m$).  As a minor technical point, $X$ may not be
 completely {\it recoverable } \citep{woodroofe_1985, lautier_ES} (i.e., if
 $\Delta \geq 1$). We allow $Y$ to take any shape over its support, which is
 more flexible than the uniformity assumption of {\it length-biased sampling}
-\citep[e.g.,][]{asgharian_2002, una_alvarez_2004}.  This flexibility of $Y$
-better matches the cyclical pattern of auto loan originations
-\citep{lautier_ES} and so better suits this application to auto ABS.
-Finally, we further assume $X$ and $Y$ are independent, which is justifiable
-within an application to auto ABS data \citep{lautier_IME} (though should be
-formally tested, see Section~\ref{subsec:quasi-indep}).  The result is that
-ABS loan data is a sample taken from the conditional bivariate distribution,
+\citep[e.g.,][]{asgharian_2002, una_alvarez_2004} and necessary for common
+applied settings \citep[e.g.,][]{lautier_JBES}.  Finally, a classical
+assumption is that the joint probability mass function, $(X,Y \mid X \geq Y)$
+may be factored into $\varrho \Pr(X = x) \Pr(Y = y)$, where $\varrho$ is
+some constant \citep{tsai_1990, vakulenko_2019}.  This is known as
+{\it quasi-independence} \citep{goodman_1968, tsai_1990}, denoted
+$X \perp_q Y$, and it is justifiable
+in a variety of applied settings \citep{lautier_IME, lautier-WP6}.  Hence, the
+lifetime data of interest generates from the conditional bivariate
+distribution,
 \begin{equation}
   h_{\ast}(u,v)
   = \Pr(X = u, Y = v \mid Y \leq X)
@@ -635,25 +298,21 @@ observe a sample from $h_{\ast}$, say
 $\mathcal{S}_n = \{(X_i, Y_i)\}_{1 \leq i \leq n}$, can we accurately
 estimate the lifetime of interest, $X$?  As we proceed through the research
 plan, we will slowly add complexity to $h_{\ast}$ and propose solutions to
-still accurately recover $X$ and draw statistical inference. We
-begin by considering the critical yet likely overlooked assumption that $X$
-and $Y$ are independent.
-
-\jpl{Censoring information}
-
-Denote
+still accurately recover $X$ and draw statistical inference.  For completeness,
+we may also incorporate the type of administrative right-censoring that is
+common in observational data.  Denote
 $\varepsilon \in \mathbb{N}$, $m + \Delta \leq \varepsilon \leq m + \omega$
-to be the present time of the data generation process of an active ABS.
-If $\varepsilon < m + \omega$, then random right-censoring is
+to be the present time of the data generation process.
+If $\varepsilon < m + \omega$, then right-censoring is
 present and $\Delta + 1 \leq X \leq \xi \equiv \min(\omega, \varepsilon - 1)$
 \citep{lautier_IME}.  Specifically, the exact termination
 time is observed if and only if $X \leq Y + \varepsilon - (m + \Delta + 1)$.
 In other words, if we define the random variable 
-$C = Y + \varepsilon - (m + \Delta + 1) \equiv Y + \tau$, then the random
+$C = Y + \varepsilon - (m + \Delta + 1) \equiv Y + \tau$, then the
 right-censoring time is a linear shift of $Y$. This is convenient because
-$C$ is a linear function of $Y$ and $C \geq Y$ almost surely
-\citep{lautier_IME}. Thus, $C$ is trivially independent of $X$, and the vital
-assumption of Section~\ref{subsec:quasi-indep} is satisfied.
+$X \perp_q Y$ trivially implies $C \perp_q Y$ \citep{lautier_IME}.
+
+
 
 \subsection{Objective 1: New Estimation Methods}
 \label{sec:estimation}
