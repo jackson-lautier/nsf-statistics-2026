@@ -739,7 +739,7 @@ which does not condition on earlier events.
 The MCF through month $d$ is $M(d)=\mathrm{E}\{N_i(d)\}=\sum_{t=1}^d r_t$.
 To distinguish when events occur from how many accumulate,
 %% let $\mu=M(\omega)>0$ be the expected total count and $a_t=r_t/\mu$ the fraction of that total attributable to month $t$.
-let $\mu=M(\omega)>0$ be the expected total count and $a_t=r_t/\mu$ the timing weight of month $t$,
+let $\mu=M(\xi)>0$ be the expected total count and $a_t=r_t/\mu$ the timing weight of month $t$,
 its share of that total.
 Then $\sum_{t=1}^\omega a_t=1$ and $M(d)=\mu F(d)$,
 where $F(d)=\sum_{t=1}^d a_t$.
@@ -749,19 +749,19 @@ For nonparametric estimation,
 the identity $\mathrm{E}(D_{it})=a_t\mathrm{E}(K_i)$ gives a separate estimating equation $\sum_i(D_{it}-a_tK_i)=0$ for each month.
 When at least one event is observed in the cohort,
 solving these equations and matching the mean subject total to $\mu$ gives
-$\widehat a_t=\sum_i D_{it}/\sum_i K_i, \widehat F(d)=\sum_{t=1}^d\widehat a_t,$, and $\widehat\mu = n^{-1}\sum_i K_i$,
+$\widehat a_t=\sum_i D_{it}/\sum_i K_i, \widehat F(d)=\sum_{t=1}^d\widehat a_t$,
+and $\widehat\mu = n^{-1}\sum_i K_i$,
 where the product $\widehat\mu\widehat F(d)=n^{-1}\sum_i N_i(d)$ 
 is the empirical MCF.
 For a frailty $\gamma_i$ of any distribution with $\mathrm{E}(\gamma_i)=1$ and $\mathrm{E}(D_{it}\mid\gamma_i)=\gamma_i r_t$,
-the marginal monthly probability is still $r_t$,
-so the empirical MCF requires neither individual frailties nor independent monthly indicators.
+the marginal monthly probability is still $r_t$.  Hence,
+the empirical MCF requires neither individual frailties nor independent monthly indicators.
 
 
 A proportional mean model \citep{lin2000semiparametric} lets
 covariates change the expected count but not its timing.
 The mean $\mu$ in $r_t = \mu a_t$ becomes
-$\mu_i = \exp(\bm{x}_i^\top\bm{\beta})$ with $\bm{x}_i = (1, \bm{z}_i^\top)^\top$.
-With subject frailty $\gamma_i$, the model is
+$\mu_i = \exp(\bm{x}_i^\top\bm{\beta})$ with $\bm{x}_i = (1, \bm{z}_i^\top)^\top$. Thus, with subject frailty $\gamma_i$,
 \begin{equation}
  \mathrm{E}(D_{it}\mid\gamma_i,\bm{x}_i)=\Pr(D_{it}=1\mid\gamma_i,\bm{x}_i)
        =\gamma_i\mu_i a_t, \label{eq:aim2c-mean}
@@ -794,19 +794,20 @@ so the score and MCF estimate are
 where a zero-event subject adds $-\bm{x}_i\mu_i$ to the score and the variance of $K_i$ may differ from $\mu_i$.
 For inference,
 the estimating equations specify only the marginal monthly means,
-so we will use a sandwich covariance estimator,
-which requires no model for the correlation among the monthly indicators of a subject.
+so we will use a sandwich covariance estimator.  This
+requires no model for the correlation among the monthly indicators of a subject.
 We will derive the estimator by stacking the timing and
 regression equations of each subject,
-expanding them to first order and applying a central limit theorem.
+expanding them to first order and applying the Central Limit Theorem.
 %% The two sets of equations share no parameters but share the data of each subject,
 %% so the delta method for $\widehat M(d\mid\bm{x})$ uses the joint covariance of $\widehat F(d)$ and $\widehat{\bm\beta}$.
 %% For fixed $\omega$,
 %% the estimators are consistent and jointly asymptotically normal under independent sampling,
 %% identifiable parameters,
 %% finite score variances and a nonsingular expected derivative of the stacked equations.
-For fixed $\omega$,
-the estimators are consistent and jointly asymptotically normal under regularity conditions.
+For fixed $\xi$,
+the estimators are consistent and jointly asymptotically normal under
+suitable regularity conditions.
 
 
 %% \noindent\textbf{Accelerated mean model}\enspace
@@ -862,22 +863,22 @@ we will establish joint asymptotic normality with sandwich SEs that account for 
 
 \subsubsection*{Preliminary Results (Task 1b)}
 
-The gap-time study simulated 500 cohorts at each $n=200,400,800$,
-observed from month~0 with $\omega=30$,
+For gap-time, we simulate 500 cohorts ($n=200,400,800$),
+observed from month~0 with $\xi=30$,
 independent $z_{i1}\sim\mathrm{Bernoulli}(0.5)$ and $z_{i2}\sim\mathrm{Uniform}(0,1)$
-with coefficients $\phi_1=\log 1.25$ and $\phi_2=\log 0.80$,
+with coefficients $\phi_1=\log 1.25$, $\phi_2=\log 0.80$,
 and $\theta=0.5$.
 The baseline intensity for event order $k$
 is ${-\log\{1-\lambda_k(u)\}}=0.075\times 1.5^{\mathbf{1}(k\geq 2)}\exp\{0.025(u-1)\}$.
 % We applied the proposed procedure to each cohort.
-The upper panel of Table~\ref{tab:aim2c-sim} reports the bias,
+Table~\ref{tab:aim2c-sim} (upper panel) reports the bias,
 empirical SE (ESE),
 mean SE (ASE) and coverage percentage (CP) of nominal 95\% confidence intervals for $\widehat{\bm\phi}$.
 The biases of $\widehat{\bm\phi}$ and $\widehat\theta$ are small relative to the ESEs,
 the ASEs are close to the ESEs,
 and the CPs are near the nominal level.
 Without the frailty,
-selection of the later risk sets \citep{shi2025new} attenuates both coefficients at every $n$.
+selection of the later risk sets \citep{shi2025new} attenuates both coefficients at every $n$. \jpl{$\theta$ is not in Table~2, will condense to 1 paragraph.}
 
 \begin{table}[htb]
 \caption{
@@ -938,13 +939,14 @@ An MLE is consistent,
 %% Likelihood ratio tests,
 %% such as the test of quasi-independence \citep{lautier-WP6},
 %% are also computed from the maximized likelihood.
-asymptotically normal and efficient under regularity conditions \citep{vaart_1998},
-and likelihood ratio tests such as the test of quasi-independence \citep{lautier-WP6} use the maximized likelihood.
+asymptotically normal and efficient under suitable regularity conditions \citep{vaart_1998},
+and likelihood ratio tests, such as the test of quasi-independence \citep{lautier-WP6}, use the maximized likelihood.
 
 
-A problem that remains left open is to complete this same proof for the
+An open problem is to complete this same proof for the
 classical nonparametric MLE under left-truncation, right-censoring, and
-competing risks \citep{huang_1995}.  \citet{lautier_JRSSA} study the
+competing risks \citep{huang_1995}, generalizing \cite{lautier_2024} for
+right-censoring.  \citet{lautier_JRSSA} study the
 estimator of \citet{huang_1995} and derive its asymptotic normality and
 covariance structure in the present discrete-time setting but do
 not provide an MLE proof.  
@@ -995,24 +997,22 @@ where $\alpha = \Pr(Y \leq X) = \sum_{v \leq u} \sum_{i} f_u^i g_v$.
 By the normalization of $\alpha$,
 it follows that
 $\sum_{u,v \in \mathcal{A}} \sum_{i=1}^{\kappa} h_*^{i}(u,v) = 1$.
-Since the total number of possible outcomes of $h_*^{i}$ is finite,
+Because the total number of possible outcomes of $h_*^{i}$ is finite,
 the probabilities $f_u^{i}$, $\Delta + 1 \leq u \leq \omega$,
 $1 \leq i \leq \kappa$, and $g_v$, $\Delta + 1 \leq v \leq \Delta + m$,
-completely specify the distribution $h_*$ and the requirements
-$\sum_{u} \sum_{i} f_u^{i} = \sum_{v} g_v = 1$ imply there are
-$m + \kappa( \omega - \Delta) - 2$ free parameters.  
-The result would generalize
-\cite{lautier_2024} to administrative right-censoring
-and expand its relevance to lifetime data. 
-% which would significantly expand its relevance to the related lifetime data.
+are parameters that completely specify the distribution $h_*$.
+(Because we require $\sum_{u} \sum_{i} f_u^{i} = \sum_{v} g_v = 1$,
+there are $m + \kappa( \omega - \Delta) - 2$ free parameters.)
+%The result would provide a needed generalization of
+%\cite{lautier_2024} for administrative right-censoring.
 
 
 Our proof strategy is to combine two related results.  First, under the
 setting without right-censoring, i.e., the sample takes the form,
 $\mathcal{S}^{\kappa}_n = \{ (Y_j, X_j, \zeta(X_j)) \}_{1 \leq j \leq n}$,
-\citet{lautier_2024} prove \eqref{eq:csh_est} is a MLE for the parameters of
+\cite{lautier_2024} prove \eqref{eq:csh_est} is a MLE for the parameters of
 the bivariate competing risks distribution, $h_{\ast}^i$.
-Second, \citet{lautier-WP6} prove that
+Second, \cite{lautier-WP6} prove that
 the equivalent estimator for \eqref{eq:csh_est} when $\kappa = 1$ (i.e., no
 competing risks \citep{lautier_IME})
 %% \begin{equation}
@@ -1028,7 +1028,7 @@ is indeed a parametric MLE for $h_{\ast}$.
 %% task by generalizing \cite{lautier-WP6} for $\kappa > 1$ using
 %% \cite{lautier_2024} as a road map.  That is, we may write the likelihood for
 %% the now updated sample,
-We will generalize \cite{lautier-WP6} to $\kappa > 1$ with
+We will thus generalize \cite{lautier-WP6} to $\kappa > 1$ with
 \cite{lautier_2024} as a road map,
 starting from the likelihood for
 the updated sample,
@@ -1064,14 +1064,14 @@ but assume the
 lifetime density function $f$ follows a traditional lifetime distribution with a finite number of parameters,
 such as a {\it policy limit} (PL) geometric
 \citep{klugman_2012}, binomial, or PL discrete
-Weibull \citep{nakagawa_1975}. A noted open problem in \citet{lautier_AOAS}
+Weibull \citep{nakagawa_1975}. A noted open problem in \cite{lautier_AOAS}
 is the inflated probability density right at scheduled amortization.
 For a sample of $n = 1{,}553$, 37-month consumer auto ABS loans from \citet{aart_2017}
 %% We use the methods of \citet{lautier_ES} to estimate the lifetime distribution of
 %% prepayments.  A visual of this distribution may be found in the blue bars of Figure~\ref{fig:DPI}.  It is immediate that the estimated
 %% probability density for month 39 is significantly inflated.
-the blue bars of Figure~\ref{fig:DPI} display the lifetime distribution of prepayments estimated by the methods of \citet{lautier_ES},
-and the estimated probability for month 39 is inflated.
+the blue bars of Figure~\ref{fig:DPI} display the lifetime distribution of prepayments estimated by \cite{lautier_ES}.  It is clear the estimated
+probability for month 39 is inflated.
 
 \begin{wrapfigure}{r}{0.4\textwidth} 
   \centering
@@ -1165,10 +1165,10 @@ have been successfully optimized \citep{pawitan_2001}.
 %% the preliminary results in Table~\ref{tab:sim-study-results} all handle
 %% right-censoring, which suggests that \eqref{eq:likelihood} can be suitably
 %% generalized to accommodate right-censoring.
-Starting values can come from related previous results \citep{lautier_AOAS, lautier_JBES},
-and the mixing term $\pi(\cdot)$ in Table~\ref{tab:sim-study-results} provides a road map to maximize \eqref{eq:likelihood}.
-These results all handle right-censoring,
-which suggests that \eqref{eq:likelihood} can be generalized to right-censoring.
+With natural starting values \citep{lautier_AOAS, lautier_JBES},
+and the mixing term $\pi(\cdot)$ in Table~\ref{tab:sim-study-results}
+providing a road map to maximize \eqref{eq:likelihood}, it suggests \eqref{eq:likelihood} can be successfully optimized and generalized for
+right-censoring.
 
 \subsection{Objective 2: Testing Quasi-Independence Assumptions}
 
