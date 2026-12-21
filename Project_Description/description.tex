@@ -295,7 +295,7 @@ distribution,
 for $\Delta + 1 \leq u \leq \omega$ and $\Delta + 1 \leq v \leq \Delta + m$.
 Essentially, then, the statistical problem of interest is that, given we
 observe a sample from $h_{\ast}$, say
-$\mathcal{S}_n = \{(X_i, Y_i)\}_{1 \leq i \leq n}$, can we accurately
+$\{(X_i, Y_i)\}_{1 \leq i \leq n}$, can we accurately
 estimate the lifetime of interest, $X$?  As we proceed through the research
 plan, we will slowly add complexity to $h_{\ast}$ and propose solutions to
 still accurately recover $X$ and draw statistical inference.  For completeness,
@@ -317,7 +317,7 @@ $X \perp_q Y$ trivially implies $C \perp_q Y$ \citep{lautier_IME}.
 \subsection{Objective 1: New Estimation Methods}
 \label{sec:estimation}
 
-The next major objective relates to fundamental properties of estimating the
+The first major objective relates to fundamental properties of estimating the
 lifetime distribution, $X$, from more complex forms of $h_{\ast}$
 in \eqref{eq:h-star-base} not yet derived in the existing literature.
 
@@ -329,45 +329,28 @@ in \eqref{eq:h-star-base} not yet derived in the existing literature.
 Taking advantage of the covariate information available with lifetime data is desirable in practice,
 and regression models do so by relating lifetimes to subject characteristics.
 For discrete lifetimes subject to left-truncation,
-\citet{lautier_JBES} developed a regression model whose parameters are estimated by a block-coordinate descent algorithm that
-iterates between the left-truncation and lifetime parameters,
-with large-sample inference for the resulting estimator.
-A
-problem left open is accounting for
-multiple possible lifetime termination causes or {\it competing risks}.
-A consumer auto loan may end by prepayment,
-the cause studied by \citet{lautier_JBES},
-or by default,
-and the two causes have very different profitability outcomes.
-Single-cause models cannot distinguish the two,
-which limits their use for loan pools with frequent defaults.
-Further, a competing risks model would
-be valuable for medical studies with multiple event types [citations?].
+\citet{lautier_JBES} developed a regression model whose parameters are estimated by a block-coordinate descent algorithm that iterates between the
+left-truncation and lifetime parameters and allows for large-sample inference.
+A problem left open in \cite{lautier_JBES}, however, is to account for
+multiple possible lifetime termination causes or competing risks.  This is
+valuable in consumer finance because loans may terminate due to prepayment or
+default, where each has a material profitability difference.  For loan pools
+with few defaults, prepayment only studies are both possible and valuable
+\citep{lautier_JBES}.  But
+for pools with high default probabilities \citep[e.g.][]{lautier_JRSSA},
+competing events are necessary.  This naturally extends to medical studies
+with multiple event types \citep[e.g.,][]{fetal_2024, devries_2019}.
 
 
-In Task 1a, we will generalize \citet{lautier_JBES} to allow for
-two competing events,
-as in the auto ABS data,
-and the general case with more event types follows similarly.
-%% To do so, define $Y_i$ as the observed left-truncation
-%% time and $T_i = \min(X_i, C_i)$, where $X_i$ is the observed lifetime and
-%% $C_i$ is the right-censoring time.
-%% Let $D_i = \mathbf{1}(X_i \leq C_i)$ be the
-%% usual complete lifetime indicator,
-%% where $\mathbf{1}(\cdot)$ is the indicator function,
-%% and let $R_i$ be the conditional cause random
-%% variable given $D_i = 1$.
-Let $Y_i$ be the left-truncation time and $T_i = \min(X_i, C_i)$,
-where $X_i$ is the lifetime and $C_i$ is the right-censoring time.
-The event indicator is $D_i = \mathbf{1}(X_i \leq C_i)$,
+In Task 1a, therefore, we will generalize \cite{lautier_JBES} to allow for
+two competing events.
+Let $Y_i$ be the observed left-truncation time and $T_i = \min(X_i, C_i)$,
+where $X_i$ is the observed lifetime and $C_i$ is the observed
+right-censoring time. The event indicator is $D_i = \mathbf{1}(X_i \leq C_i)$,
 where $\mathbf{1}(\cdot)$ is the indicator function,
-and $R_i$ is the cause given $D_i = 1$.
+and $R_i$ is the observed cause given $D_i = 1$.
 With covariates $\bm{z}_i$, the observed sample takes the form
 $\mathcal{S}_n = \{(Y_i, T_i, D_i, R_i; \bm{z}_i) \}_{1 \leq i \leq n}$.
-%% Hence, if we define the sets $\mathcal{D} = \{ \mathcal{S}_n : D_i = 0 \}$ and
-%% $\mathcal{R}_j = \{ \mathcal{S}_n : D_i = 1, R_i = j \}$, $j = 1, 2$, then
-%% $\mathcal{D} \cap \mathcal{R}_1 \cap \mathcal{R}_2 = \emptyset$.  Further,
-%% using this partition, the likelihood may be written as
 With the disjoint sets $\mathcal{D} = \{ \mathcal{S}_n : D_i = 0 \}$ and
 $\mathcal{R}_j = \{ \mathcal{S}_n : D_i = 1, R_i = j \}$, $j = 1, 2$,
 the likelihood is
@@ -388,19 +371,10 @@ $\bm{\Theta} = \big( \bm{\beta}_1, \bm{\beta}_2, \bm{\beta}_{\pi},
 $\bar{h}(\cdot; \bm{\Theta})$, $h_1(\cdot; \bm{\Theta})$, and
 $h_2(\cdot; \bm{\Theta})$ represent the conditional probability of a
 censored, cause 1, and cause 2 event, respectively.
-%% To incorporate covariates,
-%% we assume the cause $j$ lifetime random variable with density $f_j$, $j = 1,2$,
-%% follows a parametric density function with a parameter linked to a linear
-%% equation, $\bm{z}_i^{\top} \bm{\beta}_j$, $j = 1, 2$, via a linking function
-%% under the usual {\it generalized linear model} framework.  Similarly, we also
-%% allow the mixing probability, $\pi$, to link a linear equation,
-%% $\bm{z}_i^{\top} \bm{\beta}_{\pi}$.  Finally, denote the parameter
-%% $g_v = \Pr(Y = v)$, and use the quasi-independence assumption
-%% $X \perp_q Y$ to write
 To incorporate covariates,
 each cause-specific lifetime has a parametric density $f_j$ whose parameter is linked to $\bm{z}_i^{\top} \bm{\beta}_j$ as in a {\it generalized linear model},
-and the mixing probability $\pi$ is linked to $\bm{z}_i^{\top} \bm{\beta}_{\pi}$.
-With $g_v = \Pr(Y = v)$,
+and the mixing probability $\pi$ is linked to
+$\bm{z}_i^{\top} \bm{\beta}_{\pi}$. With $g_v = \Pr(Y = v)$,
 the quasi-independence assumption $X \perp_q Y$ gives
 \begin{equation*}
 	h_1(u,v ; \cdot) =
@@ -419,12 +393,14 @@ the quasi-independence assumption $X \perp_q Y$ gives
 and $\bar{h}(u, v; \cdot) = S(u + 1; \bm{z}_i, \bm{\beta}_1, \bm{\beta}_2,
 \bm{\beta}_{\pi}) g_v / \alpha(\bm{z}_i; \bm{\Theta})$, where $S(\cdot)$ is
 the {\it all-cause} survival function and
-$\alpha(\bm{z}_i; \bm{\Theta}) = \Pr(Y \leq X; \bm{z}_i, \bm{\Theta})$. To
+$\alpha(\bm{z}_i; \bm{\Theta}) = \Pr(Y \leq X; \bm{z}_i, \bm{\Theta})$ is
+the normalization constant. To
 estimate the parameters in Equation~\eqref{eq:like-comp-risk}, we propose to generalize the
 block-coordinate descent algorithm of \cite{lautier_JBES} to
 the additional parameter vectors.
-A simultaneous update of all parameters is of high dimension and must keep the probabilities $\bm{g}$ summing to one.
-We instead split
+A simultaneous update of all parameters is of high dimension and must keep
+$\sum_v g_v = 1$ to maintain a valid density for $Y$.
+We thus split
 $\bm{\Theta}$ into two blocks, $(\bm{\beta}, \bm{g})^{\top}$, where
 $\bm{\beta} = (\bm{\beta}_1, \bm{\beta}_2, \bm{\beta}_{\pi})^{\top}$ is then
 further split into three blocks.
@@ -449,15 +425,10 @@ $\mathbf{Z} = (\mathbf{1}_n, \mathcal{N}_k(0, 0.1)_n)$, where $\mathcal{N}_k$
 represent $n$ draws from a normal distribution, $1 \leq k \leq 4$.  We next
 set $f_j$ to be a binomial random variable with parameter $p_{ij}$, where
 $\text{logit}\, p_{ij} = \bm{z}_i^{\top} \bm{\beta}_j$, $j = 1, 2$, and
-set $\text{logit}\, \pi_{i} = \bm{z}_i^{\top} \bm{\beta}_{\pi}$.  Finally, we set
-$n = 1{,}000$ and run 1{,}000 replicates.  
-%% The results for
-%% $(\bm{\beta}_1, \bm{\beta}_2, \bm{\beta}_{\pi})^{\top}$ are in
-%% Table~\ref{tab:sim-study-results} ($\bm{g}$ results similar but omitted
-%% for space).
+set $\text{logit}\, \pi_{i} = \bm{z}_i^{\top} \bm{\beta}_{\pi}$.  Finally, we set $n = 1{,}000$ and run 1{,}000 replicates.  
 Table~\ref{tab:sim-study-results} shows small biases and coverage near the nominal level for
 $(\bm{\beta}_1, \bm{\beta}_2, \bm{\beta}_{\pi})^{\top}$,
-with similar results for $\bm{g}$.
+with similar results for $\bm{g}$ omitted for brevity.
 
 \begin{table}[htb]
   \vspace{-2mm}
@@ -557,37 +528,40 @@ with similar results for $\bm{g}$.
 %% Figure~\ref{fig:aim2c-histories} illustrates both time scales for three hypothetical subjects.
 
 
-Related work in this ABS setting
-\citep{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS} has
-not considered delinquency,
-which occurs when a borrower misses a scheduled payment.
-Delinquency differs from default or prepayment and is more informative
-than a current status, as a delinquent loan is more likely to default.
-Repeated delinquency is common for {\it deep subprime} borrowers \citep{lautier_JRSSA},
-whose default rates can exceed 50\%,
-and we treat each episode as a recurrent event.
-Discrete recurrent events with delayed entry also arise in biomedical studies.
-For example,
-Medicare records coverage by month,
-so each covered month either contains a readmission for coronary artery disease or does not.
-Most beneficiaries enter Medicare years after diagnosis,
-so the monthly histories are left-truncated like those of ABS loans.
-For $n$ independent subjects observed from month~0 through month~$\omega$ with at most one event per subject per month,
-let $T_{ik}$ be the month of the $k$th event of subject $i$ and $X_{ik}=T_{ik}-T_{i,k-1}$ the $k$th gap time,
-with $T_{i0}=0$.
+Discrete recurrent events with delayed entry commonly arise in applied
+settings. For example, in consumer finance, a delinquency occurs when a
+borrower misses a scheduled payment.  Delinquency differs from default or
+prepayment in that recovery is possible.  It is also more informative than a
+current status (i.e., a delinquent loan is more likely to default).  Despite
+this, related work has not yet considered delinquency
+\citep{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS},
+which is especially common for {\it deep subprime} borrowers
+\citep{lautier_JRSSA}.  We thus propose to treat delinquency as a possible
+recurrent event.  In a biomedical setting, readmission for coronary artery
+disease is common \citep{zhang_2024}.  If such data derives from
+discrete-monthly Medicare records, then it falls into the discrete time,
+left-truncated setting of this project proposal.
+
+
+Formally, for $n$ independent subjects observed from months~0 through
+$\xi$, with at most one event per subject per month, let $T_{ik}$ be
+the month of the $k$th event of subject $i$, and $X_{ik}=T_{ik}-T_{i,k-1}$ be
+the $k$th gap time, with $T_{i0}=0$.
 The Prentice--Williams--Peterson (PWP) gap-time model describes
-the probability of the next event given its order and gap time \citep{prentice1981regression}.
+the probability of the next event, given its order and gap time 
+\citep{prentice1981regression}.
 The running-time model uses the monthly event indicators $D_{it}$,
-the counting process ${N_i(d)=\sum_{t=1}^d D_{it}}$ and the total count $K_i=N_i(\omega)$,
-and its mean cumulative function (MCF) gives the expected number of events since month~0 \citep{lin2000semiparametric,wen2023discrete}.
+the counting process ${N_i(d)=\sum_{t=1}^d D_{it}}$, and the total count
+$K_i=N_i(\xi)$.  Its mean cumulative function (MCF) gives the expected number
+of events since month~0 \citep{lin2000semiparametric,wen2023discrete}.
 We will develop nonparametric and regression estimators on both time scales,
-with and without left-truncation and right-censoring (LTRC).
-Under LTRC,
+with and without left-truncation and right-censoring (LTRC). Under LTRC,
 subject $i$ is recorded only in months $W_i=\{Y_i,\ldots,C_i\}$,
 with recorded count $K_i^{\rm obs}=\sum_{t\in W_i}D_{it}$.
-Figure~\ref{fig:aim2c-histories} illustrates both time scales for three hypothetical subjects.
-The main challenge is delayed entry,
-under which the running-time model is primary because it uses every recorded event without its order or a frailty distribution.
+Figure~\ref{fig:aim2c-histories} illustrates the challenge of delayed entry
+using both time scales for three hypothetical subjects (i.e.,
+the running-time model is primary because it uses every recorded event without
+its order or a frailty distribution).
 
 \begin{figure}[htb]
 \centering
@@ -674,27 +648,28 @@ under which the running-time model is primary because it uses every recorded eve
 \caption{
 {\small
 \textbf{Event Histories}.
-Running time and gap time, in months, for subjects with $\omega=30$.}
+Running time and gap time, in months, for subjects with $\xi=30$.}
 }
 \label{fig:aim2c-histories}
 \end{figure}
 
-\subsubsection*{Gap-Time Model (Task 1b1)}
+\subsubsection*{Gap-Time Model (Task 1b-1)}
 
 % \noindent\textbf{Nonparametric estimation of the gap-time intensities}\enspace
 We first estimate the PWP gap-time intensity for the $k$th event,
 $\lambda_k(u)=\Pr(X_{ik}=u\mid X_{ik}\geq u)$,
-without covariates using observations that begin at month 0.
+without covariates using observations that begin at month 0 (for narrative
+convenience, we assume months).
 %% The identity $\Pr(X_{ik}=u)=\lambda_k(u)\Pr(X_{ik}\geq u)$ gives a separate estimating equation for each event order and gap time.
 %% With independent gaps,
 %% the solution is
 With independent gaps,
 the identity $\Pr(X_{ik}=u)=\lambda_k(u)\Pr(X_{ik}\geq u)$ gives the estimator
 \begin{equation*}
-  \widehat\lambda_k(u)=\frac{\sum_i \mathbf{1}(X_{ik}=u,\,T_{i,k-1}+u\leq\omega)}{\sum_i \mathbf{1}(X_{ik}\geq u,\,T_{i,k-1}+u\leq\omega)},
+  \widehat\lambda_k(u)=\frac{\sum_i \mathbf{1}(X_{ik}=u,\,T_{i,k-1}+u\leq\xi)}{\sum_i \mathbf{1}(X_{ik}\geq u,\,T_{i,k-1}+u\leq\xi)},
 \end{equation*}
 where $T_{i,k-1}+u$ is the month of gap time $u$ in the $k$th gap.
-The $k$th gap is censored at $\omega-T_{i,k-1}$,
+The $k$th gap is censored at $\xi-T_{i,k-1}$,
 so censoring is associated with gap length % when successive gaps are associated
 \citep{lin1999gap}
 %% Persistent differences among subjects create this association and bias $\widehat\lambda_k(u)$ for $k\geq 2$.
@@ -712,7 +687,7 @@ we extend the PWP model to a proportional intensity model with a subject frailty
 Let $\bm{z}_i$ be a vector of baseline covariates and $\gamma_i$ a gamma frailty with mean one and variance $\theta$,
 independent of $\bm{z}_i$.
 Let $\lambda_{ik}(u)$ be the probability of the $k$th event at gap time $u$ given $(\gamma_i,\bm{z}_i)$,
-the preceding events and no event on the first $u-1$ months of the gap.
+the preceding events, and no event on the first $u-1$ months of the gap.
 %% The PWP model with frailty is
 The model is
 $\lambda_{ik}(u)=1-\{1-\lambda_k(u)\}^{\gamma_i\exp(\bm{z}_i^\top\bm\phi)},$
@@ -725,7 +700,7 @@ the cumulative intensity of the $k$th gap is $\gamma_i\exp(\bm{z}_i^\top\bm\phi)
 so a one-unit increase in $z_{ij}$ multiplies it by $\exp(\phi_j)$ at a given frailty.
 Each month at risk contributes a Bernoulli outcome with a complementary log-log link \citep{allison1982discrete},
 and integration over the frailty gives a closed-form likelihood.
-For fixed $\omega$ and finitely many event orders,
+For fixed $\xi$ and finitely many event orders,
 %% we will establish consistency and asymptotic normality by verifying identifiability and nonsingular information,
 %% with standard errors (SEs) from the observed information.
 we will establish consistency and asymptotic normality,
@@ -736,26 +711,26 @@ with standard errors (SEs) from the observed information.
 %% whose risk sets are small.
 
 %% \noindent\textbf{Left-truncation and right-censoring}\enspace
-Under LTRC,
-the order of a recorded event depends on the number of events before month $Y_i$.
-We assume this number is known,
-as it is to the servicer of an ABS trust \citep{drive_2017}.
+Under LTRC, the order of a recorded event depends on the number of events
+before month $Y_i$. We assume this number is known (which legally must be
+so for consumer loans still active and included in an ABS \citep{drive_2017}).
 When sampling requires $X_{i1}\geq Y_i$,
 that number is zero and the first gap is left-truncated at $Y_i$,
-so the condition $T_{i,k-1}+u\leq\omega$ in $\widehat\lambda_k(u)$ becomes $T_{i,k-1}+u\in W_i$.
+so the condition $T_{i,k-1}+u\leq\xi$ in $\widehat\lambda_k(u)$ becomes $T_{i,k-1}+u\in W_i$.
 For $k=1$,
 $\widehat\lambda_1(u)$ is then the hazard estimator of \citet{lautier_IME} with $X_{i1}$ in place of $X_i$.
 The sampling favors small frailties \citep{vandenberg2016inference},
-and the frailty among sampled subjects is again gamma with the same shape and mean $\{1+\theta\exp(\bm{z}_i^\top\bm\phi)\Lambda_1(Y_i-1)\}^{-1}$,
-so the likelihood given sampling keeps its closed form.
+and the frailty among sampled subjects is again gamma with the same shape and mean $\{1+\theta\exp(\bm{z}_i^\top\bm\phi)\Lambda_1(Y_i-1)\}^{-1}$. Hence,
+the likelihood given sampling maintains its closed form.
 The intensities before the earliest entry month $\Delta+1$ enter only through $\Lambda_1(\Delta)$,
 which the data cannot separate from the baseline scale without covariates or from $\bm\phi$ with a binary covariate.
 We will define the gamma frailty among subjects event-free through month $\Delta$ and establish when the association between successive gaps identifies $\theta$.
 For a subject with earlier events,
 such as subject~2 in Figure~\ref{fig:aim2c-histories}b,
 the gap time at entry is unknown. % without the month of the last one.
+\jpl{Can we say this is ``not a problem''?}
 
-\subsubsection*{Running-Time Model for the Cumulative Event Count (Task 1b2)}
+\subsubsection*{Running-Time Model for the Cumulative Event Count (Task 1b-2)}
 
 %%\noindent\textbf{Nonparametric estimation of the MCF}\enspace
 The running-time model builds the MCF from the monthly event probability
