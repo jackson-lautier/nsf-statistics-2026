@@ -1838,8 +1838,8 @@ Co-PI Chiou: No prior NSF support.
 
 The two PIs will work closely to carry out all of the proposed research.
 Table~\ref{tab:timeline} summarizes an approximate timeline in half-year
-blocks for each specific task, where H1 and H2 denote the
-first and second halves of each project year, respectively.  Solid black
+blocks for each specific task, where H$i$ denotes the $i$th half of each
+project year, respectively.  Solid black
 indicates the most intense work (e.g., methods derivations, simulation study
 design, software coding), whereas gray blocks indicate later stage tasks
 (e.g., manuscript and conference presentation preparation, 
@@ -1848,34 +1848,53 @@ software deployment).
 \begin{table}[htb]
   \vspace{-2mm}
   \centering
-    \caption{Timeline of project objectives by half-year period.}
-    \begin{tabular}{l p{0.5cm} p{0.5cm}  p{0.5cm}  p{0.5cm}  p{0.5cm}  p{0.5cm}}
-      %\begin{tabular}{lcccccp{1cm}}
-      \toprule
-      & \multicolumn{2}{c}{2026-27} & \multicolumn{2}{c}{2027-28} & \multicolumn{2}{c}{2028-29} \\
-      \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}  
-      Objective & H1 & H2 & H1 & H2 & H1 & H2 \\
-      \midrule
-      % \multicolumn{2}{l}{Objective 1: Methodological development}\\
-      1: Independence testing &
-      \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} \\[0.5ex]
-      %  1: Independence testing &
-      %  M & M & MS \\[0.5ex]
-      %  Objective 2: Estimation  & \cellcolor{black} & \cellcolor{black} & \cellcolor{black} \\
-      2a: Regression analysis & \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} \\
-      2b: MLE & & \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} \\
-      2c: Recurrent events & & & \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} \\
-      % \multicolumn{2}{l}{Objective 2: Econometric applications}\\
-      3a: Prepayment behavior & & & \cellcolor{black} & \cellcolor{black} & \cellcolor{black} \\
-      3b: Density prob.\ inflation & & & & \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} \\
-      %Objective 3: Independence testing
-      %& & & & \cellcolor{black} & \cellcolor{black} & \cellcolor{black} \\[0.5ex]
-      4: Software development
-      & \cellcolor{black} & \cellcolor{gray} & \cellcolor{gray} & \cellcolor{gray} & \cellcolor{black} & \cellcolor{black} \\
-      \bottomrule
-    \end{tabular}
+  \caption{Timeline of project objectives by half-year period.}
+  \begin{tabular}{l p{0.3cm} p{0.3cm}  p{0.3cm}  p{0.3cm}  p{0.3cm}  p{0.3cm} p{0.3cm} p{0.3cm}  p{0.3cm}  p{0.3cm}  p{0.3cm}  p{0.3cm} p{0.3cm} p{0.3cm}  p{0.3cm}  p{0.3cm}  p{0.3cm}  p{0.3cm}}
+  \toprule
+  Obj.\ (Task) & \multicolumn{2}{c}{1A} & \multicolumn{2}{c}{1B} &
+  \multicolumn{2}{c}{1C} & \multicolumn{2}{c}{1D} & \multicolumn{2}{c}{2A} & \multicolumn{2}{c}{2B} & \multicolumn{2}{c}{3A} & \multicolumn{2}{c}{3B}
+  & \multicolumn{2}{c}{4}\\
+  \midrule
+  H1 | H2 & \cellcolor{black} & \cellcolor{black} & & & \cellcolor{black} & \cellcolor{gray} & & & \cellcolor{gray} & \cellcolor{black} & \cellcolor{gray} & \cellcolor{black} & \cellcolor{gray} & \cellcolor{black} & & & \cellcolor{gray} & \cellcolor{gray}\\
+  H3 | H4 & \cellcolor{gray} & & \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} & & \cellcolor{black} & \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} & \cellcolor{black} & \cellcolor{gray} & \cellcolor{black} & \cellcolor{gray} & \cellcolor{black} & \cellcolor{gray} & \cellcolor{black} & \cellcolor{black}\\
+  H5 | H6 & & & \cellcolor{black} & \cellcolor{gray} & & & \cellcolor{gray} & \cellcolor{gray} & \cellcolor{gray} & & \cellcolor{gray} & & \cellcolor{gray} &
+  & \cellcolor{gray} & & \cellcolor{black} & \cellcolor{gray}\\
+  \bottomrule
+      \end{tabular}
     \label{tab:timeline}
 \end{table}
+
+%\begin{table}[htb]
+%  \vspace{-2mm}
+%  \centering
+%    \caption{Timeline of project objectives by half-year period.}
+%    \begin{tabular}{l p{0.5cm} p{0.5cm}  p{0.5cm}  p{0.5cm}  p{0.5cm}  p{0.5cm}}
+%      %\begin{tabular}{lcccccp{1cm}}
+%      \toprule
+%      & \multicolumn{2}{c}{2026-27} & \multicolumn{2}{c}{2027-28} & \multicolumn{2}{c}{2028-29} \\
+%      \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}  
+%      Objective & H1 & H2 & H1 & H2 & H1 & H2 \\
+%      \midrule
+%      % \multicolumn{2}{l}{Objective 1: Methodological development}\\
+%      1: Independence testing &
+%      \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} \\[0.5ex]
+%      %  1: Independence testing &
+%      %  M & M & MS \\[0.5ex]
+%      %  Objective 2: Estimation  & \cellcolor{black} & \cellcolor{black} & \cellcolor{black} \\
+%      2a: Regression analysis & \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} \\
+%      2b: MLE & & \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} \\
+%      2c: Recurrent events & & & \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} \\
+%      % \multicolumn{2}{l}{Objective 2: Econometric applications}\\
+%      3a: Prepayment behavior & & & \cellcolor{black} & \cellcolor{black} & \cellcolor{black} \\
+%      3b: Density prob.\ inflation & & & & \cellcolor{black} & \cellcolor{black} & \cellcolor{gray} \\
+%      %Objective 3: Independence testing
+%      %& & & & \cellcolor{black} & \cellcolor{black} & \cellcolor{black} \\[0.5ex]
+%      4: Software development
+%      & \cellcolor{black} & \cellcolor{gray} & \cellcolor{gray} & \cellcolor{gray} & \cellcolor{black} & \cellcolor{black} \\
+%      \bottomrule
+%    \end{tabular}
+%    \label{tab:timeline}
+%\end{table}
 
 
 %% \newpage
