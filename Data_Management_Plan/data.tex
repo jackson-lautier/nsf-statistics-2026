@@ -8,13 +8,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 This Data Management Plan establishes guidelines for disseminating and sharing 
 research results in support of the NSF Project entitled ``Unifying a statistical framework
-for discrete time-to-event data subject to left-truncation with applications to financial
-econometrics''. 
+for discrete time-to-event data subject to left-truncation''. 
 \vpn\rule{\textwidth}{0.4pt}
 
 \subsection{Types of Data and Research Outputs}
 
-Our project will make extensive use of publicly available loan-level demographic
+
+Our project will utilize three data sources.
+The first is publicly available loan-level demographic
 and performance data from publicly issued consumer auto loan and auto lease
 asset-backed securities (ABS).  This data includes detailed loan information (e.g.,
 credit score, vehicle value, annual percentage rate, loan amount, vehicle make
@@ -27,15 +28,29 @@ several ABS bonds over the years 2017-2022.  Henceforth, we will refer to this d
 ``ABS data'' for the purposes of this Data Management Plan.
 
 
+The second is the Fetal Death Data Files, which are publicly available
+on a calendar year basis.  These files include state level information
+regarding recorded fetal deaths, including medical information, demographic
+information, cause, prenatal care, pregnancy history, delivery type, age,
+risk factors, etc.\  We will utilize this data for the 2024 calendar year.
+Henceforth, we will refer to this data as ``Fetal data'' for the purposes
+of this Data Management Plan.
+
+
+The third source is a subset of the Oxford Conception Study data, which
+has been provided by a collaborator at the National Institute of Health.
+
+
 Our proposed statistical methods will be designed to improve the understanding and
-modeling of the ABS data.  Hence, we will produce peer-reviewed publications and
+modeling of the types of discrete, left-truncated lifetime data found in the above
+data files.  Hence, we will produce peer-reviewed publications and
 conference proceedings material with sections dedicated to applying our novel
 methods to this data.  The output will be figures, charts, tables, and narrative content
 that describes and interprets all results.  Additionally, it is the objective of this NSF
 project to produce statistical software for the open-source \texttt{R} language and
 environment for statistical computing, known as a ``package'', that 
-utilizes the ABS data and our statistical methods in a manner that is accessible
-to non-statistical-expert end-users.
+utilizes the public source data (e.g., ABS, Fetal data), and our statistical methods
+in a manner that is accessible to non-statistical-expert end-users.
 
 
 \subsection{Data Standards and Metadata}
@@ -48,9 +63,22 @@ retrieve and process the ABS data into \texttt{csv} (Comma Separated Value)
 files to facilitate statistical analysis.
 
 
-Each component of the aggregate NSF project will retain a private \texttt{git}
-repository to allow key personal to access the ABS data, while simultaneously
-maintaining version control and history.  Any processing of the ABS data will
+The Fetal data is publicly available from the U.S.\ National Center for Health
+Statistics (NCHS).  The NCHS publishes this data as massive
+\texttt{flatfiles}, and we have written \texttt{R} code to extract the needed
+information.  Presently, it is stored in a \texttt{csv} file.
+
+
+The Oxford Conception Study data has been obtained through
+a collaborator at the National Institute of Health.  It may be shared subject
+to prior permission.  We will not release such data before obtaining
+prior, written consent as determined by our collaborator.
+
+
+Each component of the aggregate NSF project that utilizes these data sources
+will retain a private \texttt{git}
+repository to allow key personal to access the data, while simultaneously
+maintaining version control and history.  Any processing of the data will
 occur in either the statistical software \texttt{R} or \texttt{Python} programming
 language.  These coding text files will also be stored and maintained in the
 \texttt{git} repositories.  Similarly, manuscript text, figures, and model output
@@ -60,6 +88,7 @@ by two-factor authentication.  The PI and Co-PI will require all key personnel
 to work using the \texttt{git} repositories.  Manuscript and presentations will
 be generated as \texttt{pdf} (Portable Document Format) files using
 \texttt{LaTeX} typesetting software.
+
 
 \subsection{Access, Sharing, and Re-Distribution Policies}
 
@@ -76,7 +105,10 @@ at the annual Joint Statistical Meetings (JSM), which is the largest gathering o
 statisticians in North America.  The budget for this NSF project includes
 conference travel to share our results at JSM for all three project years.
 Furthermore, the PI and co-PI will provide downloadable \texttt{pdf} files of
-resulting manuscripts and conference presentations on personal and university-affiliated web pages.
+resulting manuscripts and conference presentations on personal and university-affiliated
+web pages.  For applied studies, materials may also be submitted to
+conferences within the relevant domains, such as the ``North American
+(Winter/Summary) Meeting of the Econometric Society''.
 
 
 In addition to publishing our results in traditional academic outlets, such
@@ -84,10 +116,11 @@ as peer-reviewed journals or conference proceedings, this NSF project will
 produce a statistical software package in the open-source statistical computing
 environment and language \texttt{R}.  The resulting \texttt{R} package may
 be freely downloaded to facilitate widespread sharing and replication of the
-results we produce.  Furthermore, because the ABS data is obtained from
-the publicly available EDGAR repository, the ABS data may be included in the
-\texttt{R} package.  This will allow both data and replication to be widely
-shared among the academic, industry, and government research communities.
+results we produce.  Furthermore, because the ABS and Fetal data is obtained from
+publicly available EDGAR and NCHS repositories, respectively,
+it will be included in the resulting \texttt{R} package(s).  This will allow both data
+and replication code to be widely shared among the academic, industry, and
+government research communities.
 
 
 \subsection{Archiving and Dissemination}
@@ -110,7 +143,8 @@ of code and documentation for R''.
 The raw ABS data resides in the EDGAR system, which is maintained and
 operated by the SEC and must be made available to the public per the
 federal laws of the United States of America governing the sale of
-publicly-issued investment securities.
+publicly-issued investment securities.  The raw Fetal data resides in the
+NCHS system, which may be accessed via the Vital Statistics Online Data Portal.
 
 
 \end{document}
