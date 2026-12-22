@@ -1172,23 +1172,29 @@ right-censoring.
 
 \subsection{Objective 2: Testing Quasi-Independence Assumptions}
 
+Our second major objective will develop model robustness to the classical
+$X \perp_q Y$ assumption.
 
 \subsubsection{Quasi-Independence Testing (Task 2a)}
 \label{subsec:quasi-indep}
 
-The estimation procedures of all previous results \citep[e.g.,][]{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS} and the proposed work in Sections~\ref{sec:estimation} and \ref{sec:econometric} assume that the lifetime and left-truncation random variables are independent.
-The assumption identifies the joint distribution \eqref{eq:h-star-base} and ensures consistent estimation and valid inference.
-A violation biases inference,
-which in turn distorts pricing and policy conclusions.
-Under left-truncation, a related but weaker assumption is {\it quasi-independence},
-which requires independence between the lifetime and left-truncation time
-conditional on the lifetime exceeding the truncation time.
-Even this weaker form may not hold in practice.
-For example, auto sales vary by season \citep{ramey_2006},
-which may connect the lifetimes defined by auto prepayments with the left-truncation times derived from new auto purchases \citep{lautier_ES}.  Existing tests for quasi-independence
-\citep[e.g.,][]{tsai_1987, martin2005testing, chiou2018permutation}
-were developed for continuous-time, truncated data and
-do not apply to discrete-time auto ABS data.
+
+Related results and proposed work in this proposal thus far rely on the
+classical assumption $X \perp_q Y$
+\citep[e.g.,][]{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS}, (e.g., {\S}\ref{sec:econometric}, \ref{sec:estimation}).
+This is known as {\it quasi-independence}, and it has a long history in the
+literature \citep[e.g.,][]{goodman_1968, tsai_1990, vakulenko_2019}.
+Encouragingly, the $X \perp_q X$ assumption is reasonable in many applied
+settings
+\citep{lautier_IME, lautier-WP6}.  Nonetheless, it is possible that discrete,
+left-truncated may also exist that violate this assumption \citep{lautier-WP6}.
+Because the $X \perp_q Y$ assumption identifies the joint distribution
+\eqref{eq:h-star-base} and ensures consistent estimation and valid inference,
+it is desirable to know when it is potentially invalid.  Existing tests for
+quasi-independence
+\citep[e.g.,][]{tsai_1990, martin2005testing, chiou2018permutation}
+were developed for continuous-time data, however, and
+do not apply to the discrete-time, left-truncated data within this proposal.
 
 
 %% Existing tests for quasi-independence such as the permutation procedures
@@ -1216,8 +1222,7 @@ do not apply to discrete-time auto ABS data.
 %% auto ABS loan data.
 
 
-To fill this gap,
-we developed two complementary tests for discrete time. The first is a likelihood ratio test (LRT) that compares an unrestricted joint distribution of the lifetime and left-truncation time with the quasi-independent model implied by $h_\ast(u, v)$ in~\eqref{eq:h-star-base}.
+To fill this gap, we propose two complementary tests for discrete time. The first is a likelihood ratio test (LRT) that compares an unrestricted joint distribution of the lifetime and left-truncation time with the quasi-independent model implied by $h_\ast(u, v)$ in~\eqref{eq:h-star-base}.
 Let $N_{uv} = \sum_{i = 1}^n\mathbf{1}(X_i = u, Y_i = v)$ be the observed
 counts of pairs $(X_i, Y_i)$ over the observable region
 $\{(u, v): v \le u\}$.
@@ -1233,51 +1238,52 @@ and the unrestricted model treats $p_{uv} = h_\ast(u, v)$ as free parameters on
 the observable region, subject to $\sum_{v \le u} p_{uv} = 1$.
 %% We term $\mathcal{L}_1$ a restricted likelihood because, under
 %% quasi-independence, the joint probabilities are factorized into the product of
-%% marginals and yields a constrained version of the multinomial model. 
-We prove that the likelihood ratio statistic
+%% marginals and yields a constrained version of the multinomial model.
+Under suitable sampling conditions, we prove that
 $\Lambda_n = 2\log\{\mathcal{L}_2(\widehat p) / \mathcal{L}_1(\widehat f, \widehat g)\}$
 converges in distribution to $\chi^2_{\nu}$ under quasi-independence,
 where $\widehat p_{uv} = N_{uv} / n$,
 $(\widehat f_u, \widehat g_v)$ are the MLEs of $(f_u, g_v)$ \citep{lautier_ES}
 and $\nu$ is the number of independence constraints.
 Large values of $\Lambda_n$ indicate a departure from quasi-independence.
-The proof and an extension of the test to right-censoring appear in \citet{lautier-WP6}.
+The proof and an extension to right-censoring appear in a working paper
+\citep{lautier-WP6}.
 
 
 
 Small samples call for an adjustment of $\Lambda_n$,
-because left-truncation leaves few subjects at risk near the boundary of the observable region
-and cells with $N_{uv} = 0$ inflate the Type I error.
+because left-truncation leaves few subjects at risk near the boundary of the observable region,
+and cells with $N_{uv} = 0$ can inflate the Type I error.
 Adding one pseudo-observation to each empty cell controls the Type I error,
 but the adjusted test is conservative when $n$ is small relative to the number of cells.
 To reduce the conservatism,
 we will study the replacement of $\nu$ with $\nu - n_0$ for $n_0$ empty cells against a parametric bootstrap.
 
 
-The second is a modified chi-square test that adapts classical contingency table methods to the left-truncated,
-discrete support.
+The second proposed test is a modified chi-square test that adapts classical
+contingency table methods to the left-truncated, discrete support.
 Under quasi-independence, the expected count of observations with $(X_i, Y_i) = (u, v)$ is $\widehat N_{uv} = n\widehat h_\ast(u, v)$,
 where $\widehat h_\ast(u, v)$ is the consistent estimator from
-\citet{lautier_ES}.
+\cite{lautier_ES}.
 We then define the Pearson-type statistic
-$Q = \sum_{v \le u} \frac{(N_{uv} - \widehat N_{uv})^2}{\widehat N_{uv}}$
-and show that $Q$ has the same $\chi^2_{\nu}$ limit as $\Lambda_n$
-and extends to right-censoring through inverse probability weights,
-which remove the residual inflation that censored pairs cause in the cells at the censoring time.
-Expected counts near zero at the boundary of the observable region can inflate $Q$,
-so we will pool boundary cells until every expected count exceeds a preset minimum and derive the limit of the pooled statistic.
-
-
-The chi-square test complements the LRT
-because $Q$ decomposes into cellwise residuals that indicate which combinations of left-truncation time and lifetime contribute most to a rejection.
-In large samples, however, which are common in auto ABS data, the LRT often achieves higher power.
+$Q = \sum_{v \le u} \{ (N_{uv} - \widehat N_{uv})^2 / \widehat N_{uv} \}$,
+and show it has the same $\chi^2_{\nu}$ limit as $\Lambda_n$.  We can
+extend this for right-censoring through inverse probability weights,
+which remove the residual inflation that censored pairs cause in censoring
+time cells.  Because expected counts near zero at the boundary of the
+observable region can inflate $Q$, we will pool boundary cells until every
+expected count exceeds a preset minimum before any limiting derivations.
+Attractively, this test complements the LRT
+because $Q$ decomposes into cellwise residuals that indicate which combinations of $(u,v)$ contribute most to a rejection.
+In large samples \citep[e.g.,][]{lautier_JBES, lautier-WP6}, however, the LRT
+often achieves higher power.
 %% Under this objective, we will also generalize both tests to competing risks by allowing the lifetime distribution to include multiple cause-specific components.
 %% Each observed event time is then paired with a
 %% cause indicator, and the joint distribution
-We will also generalize both tests to competing risks,
-where each observed event time is paired with a
-cause indicator and the joint distribution of the left-truncation time, event
-time, and event type remains finite and fully parameterizable.
+Finally, we will generalize both tests to competing risks by pairing
+each observed event time with a cause indicator.  This leaves the joint
+distribution of the left-truncation time, event
+time, and event type finite and fully parameterizable.
 %% Specifically, extending the LRT involves replacing the single-event
 %% joint probability table with a set of cause-specific probability mass functions
 %% and evaluating whether the joint distribution factors into the product of the
@@ -1290,17 +1296,17 @@ time, and event type remains finite and fully parameterizable.
 
 \subsubsection*{Preliminary Results (Task 2a)}
 
-A preliminary simulation study compared the proposed LRT and modified chi-square tests. Pairs $(X, Y)$ were generated
+A preliminary simulation study compares the proposed LRT and modified chi-square tests. Pairs $(X, Y)$ were generated
 from a normal copula model for discrete margins, with the dependence level
 determined by the pre-truncation Pearson correlation, $\rho$ \citep{barbiero2017r}.
 %% Kendall's tau \citep{barbiero2017r}.
 The margins were discrete uniform on $\{0,\dots,5\}$ for $Y$ and on $\{0,\dots,15\}$ for $X$.
-For the censoring scenario, we imposed a right-censoring time $C = Y + 5$ and observed $\tilde X = \min(X, C)$ with its censoring indicator.
-We retained only pairs with $X \ge Y$ and fixed the post-truncation sample sizes at $n = 400$, $800$, and $1{,}600$.
+For the censoring scenario, we impose a right-censoring time $C = Y + 5$ and observed $\tilde X = \min(X, C)$ with its censoring indicator.
+We retain only pairs with $X \ge Y$ and fixed the post-truncation sample sizes at $n = 400$, $800$, and $1{,}600$.
 Figure~\ref{fig:tests} summarizes the empirical rejection probabilities from 5{,}000 replications for each sample size and dependence level.
 Across $\rho$ from $-0.8$ to $0.8$,
-both tests kept the empirical Type I error close to the nominal level under quasi-independence and gained power as the dependence strengthened.
-The LRT generally achieved higher power, while the chi-square
+both tests keep the empirical Type I error close to the nominal level under quasi-independence and gain power as the dependence strengthens.
+The LRT generally achieves higher power, while the chi-square
 test showed slightly better control of Type I error in smaller samples. These results agree with the broader simulation evidence in \cite{lautier-WP6}.
 %% and they may be used to validate the critical assumption
 %% of independence between $X$ and $Y$ that underpins the objectives of this project.
@@ -1310,7 +1316,8 @@ test showed slightly better control of Type I error in smaller samples. These re
 \caption{
 {\small
 {\bf Empirical Power, Simulation Studies}.
-Empirical power of the likelihood ratio and modified chi-square tests for
+Empirical power of the likelihood ratio and modified chi-square tests of
+{\S}\ref{subsec:quasi-indep} for
 quasi-independence across sample sizes and dependence levels ($\rho$).}
 }
 \label{fig:tests}
@@ -1320,14 +1327,10 @@ quasi-independence across sample sizes and dependence levels ($\rho$).}
 \subsubsection{Correlated Lifetimes (Task 2b)}
 \label{subsec:corr-life}
 
-\jpl{Do you have any references handy we can add to discussion?  Are the
-preliminary results too weak?}
-
-%% For a situation where the quasi-independence may not hold, it is desirable to
-%% produce a more flexible estimation framework that allows for potential
-%% dependence between $X$ and $Y$.
-When quasi-independence does not hold,
-a more flexible estimation framework should allow for dependence between $X$ and $Y$.  To do so, define
+Copulas can be an effective tool to allow for dependence between $X$ and $Y$
+when quasi-independence does not hold in continuous time
+\citep[e.g.,][]{chaieb_2006, emura_2012, emura_2022}.  We propose a similar
+approach for discrete time.  To do so, define
 $p_u = \Pr(X = u \mid \bm{z})$, where $\bm{z}$ is a vector of covariates, and
 $q_{uv} = \Pr(X = u, Y = v \mid \bm{z})$.  Hence, without assuming
 $X \perp_q Y \mid \bm{z}$, we have $p_u = \sum_{v} q_{uv}$.  This is our
@@ -1341,16 +1344,15 @@ does not depend on $\bm{z}$, which retains the parameterization $\bm{g}$.
 This assumption does not imply $X \perp_q Y$.  To model dependence, let
 $C_{\varphi}$ be a parametric copula.  If we let $G$ denote the cdf of $Y$,
 then the joint cdf is
-$\Pr(X \leq u, Y \leq v \mid \bm{z}) = C_{\varphi}(F_u, G_v)$.  The advantage
-of this approach is that
+$\Pr(X \leq u, Y \leq v \mid \bm{z}) = C_{\varphi}(F_u, G_v)$.  Hence,
 \begin{equation*}
 	q_{uv} = C_{\varphi}(F_u, G_v) - C_{\varphi}(F_{u-1}, G_v)
 	- C_{\varphi}(F_u, G_{v-1}) + C_{\varphi}(F_{u-1}, G_{v-1}).
 \end{equation*}
-Attractively, the independence copula, $C(a, b) = ab$ reduces the above
-framework back into the setting where $X \perp_q Y$.  By interpretation, if
+Attractively, the independence copula, $C(a, b) = ab$ reduces the above to
+$X \perp_q Y$.  By interpretation, if
 we define a baseline distribution at $\bm{z} = 0$ by $F_0(u)$, then, for
-$u < \xi$, $a_u = \text{logit} F_0(u)$.  Hence,
+$u < \xi$, $a_u = \text{logit} F_0(u)$.  Thus,
 \begin{equation*}
 	\frac{ F_u }{ 1 - F_u } = \exp( \bm{z}^{\top} \bm{\beta} )
 	\frac{ F_0(u) }{1 - F_0(u) }
@@ -1361,7 +1363,7 @@ $u < \xi$, $a_u = \text{logit} F_0(u)$.  Hence,
 %% Therefore, $\bm{z}^{\top}\bm{\beta} > 0 \implies F_u \geq F_0(u)$.  That is,
 %% a positive linear predictor shifts the event-time distribution toward earlier
 %% events.
-A positive linear predictor gives $F_u \geq F_0(u)$ and
+That is, a positive linear predictor gives $F_u \geq F_0(u)$ and
 shifts the distribution toward earlier events.
 
 \subsubsection*{Preliminary Result (Task 2b)}
@@ -1403,8 +1405,8 @@ Table~\ref{tab:sim-study-results}
 %% significant advantage in the ABS application space is the robust sample size.
 %% We have begun testing with the Gaussian copula.
 provide starting points.
-The ABS application offers large samples,
-and we have begun testing with the Gaussian copula.
+The ABS application offers large samples, and so the dimension of
+$\bm{\Theta}_c$ need not be a concern.
 
 
 
@@ -1415,7 +1417,7 @@ and we have begun testing with the Gaussian copula.
 %% \ref{subsec:quasi-indep} allow for improved applied analysis in a variety
 %% of life science and economic applications.  In this objective, we propose
 %% two such studies.
-We propose two applied studies that use the new methods of Sections~\ref{sec:estimation} and
+We propose two applied studies that will use the new methods of Sections~\ref{sec:estimation} and
 \ref{subsec:quasi-indep}.
 
 
@@ -1456,8 +1458,7 @@ This corresponds to a {\it deep subprime} credit risk pool
 %% the methods of \citet{lautier_JBES} are not suitable because of the high
 %% default percentage, and this loan pool
 From the original 80{,}636 consumer auto loans \citep{reg_ab2}, we
-study the 19{,}993
-72-month auto loans.
+study 19{,}993 72-month auto loans.
 %% Approximately 47\% of them default, 35\% prepay, and 18\% are right-censored.
 About 47\% of them default, 35\% prepay, and 18\% are right-censored.
 The high default percentage makes the methods of \citet{lautier_JBES} unsuitable,
@@ -1516,7 +1517,7 @@ with 72-month terms \citep{drive_2017}.
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrrrrrrr}
 \toprule
-& \multicolumn{3}{c}{$\bm{\beta}_1$} & \multicolumn{3}{c}{$\bm{\beta}_2$} & \multicolumn{3}{c}{$\bm{\beta}_{\pi}$}\\
+& \multicolumn{3}{c}{$\bm{\beta}_1$ (Default)} & \multicolumn{3}{c}{$\bm{\beta}_2$ (Prepayment)} & \multicolumn{3}{c}{$\bm{\beta}_{\pi}$ (Mixing, Default$=$1)}\\
 \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
 & Est.\ & S.E.\ & $p$-val. & Est.\ & S.E.\ & $p$-val. & Est.\ & S.E.\ & $p$-val.\\
 \midrule
@@ -1573,20 +1574,22 @@ study, as women who conceive quickly will not be observed.
 Finally, we may infer an upper bound on the time-to-conception
 random variable given administrative and biological limitations.
 This data therefore fits into the theoretical setting of
-Section~\ref{sec:math-prelim}, and our novel methods allow for additional
-study.
+Section~\ref{sec:math-prelim}, and our novel methods allow for new, 
+additional study.
 
 \subsubsection*{Preliminary Results (Task 3b)}
 
 We have obtained a cohort of subjects from the Oxford Conception
-Study previously analyzed \citep[e.g.,][]{germaine_2011, chason_2012}.  We
+Study previously analyzed \citep[e.g.,][]{germaine_2011, chason_2012} via
+Dr.\ Sundaram (see letters of collaboration).  We
 provide two preliminary steps to validate that this data may be analyzed
 using methods suitable for discrete-time, left-truncated data
 \citep[e.g.,][]{saha2023variable, lautier_AOAS, lautier_ES}.  First, we
-perform the QIDD test that we propose in Section~\ref{subsec:quasi-indep},
+perform the LRT test that we propose in Section~\ref{subsec:quasi-indep},
 and we fail to reject the null hypothesis of $X \perp_q Y$.  (This represents
 the first known independent validation of the assumptions in
-\citet{saha2023variable}.)  Second, we use \citet{abslife} to estimate the
+\cite{saha2023variable}.)  Second, we use the \texttt{abslife} R package
+\citep{abslife} to estimate the
 lifetime distribution.  The estimated hazard rates and asymptotic confidence
 intervals may be found in Table~\ref{tab:oxford-study}.
 This demonstrates that the core methods
@@ -1594,7 +1597,7 @@ built from Section~\ref{sec:math-prelim} apply to data outside of consumer
 ABS bonds.  Further, the cohort of subjects from the Oxford Conception
 Study that we have obtained include several potential regression coefficients.
 Hence, we may expand on Table~\ref{tab:oxford-study} using the methods of
-\citet{lautier_JBES},
+\cite{lautier_JBES},
 which may offer new insights into human fertility and conception.
 
 \begin{table}[htb]
@@ -1653,7 +1656,8 @@ as in Table~\ref{tab:drive-results} and \cite{lautier_JBES}.
 The second will implement the quasi-independence tests of Section~\ref{subsec:quasi-indep} and \cite{lautier-WP6}.
 PI Chiou is an expert in R software development and will lead this work jointly with PI Lautier.
 Both packages will build on the \texttt{abslife} R package \citep{abslife},
-which estimates the hazard rate with asymptotic confidence intervals \citep{lautier_JRSSA} and supplies three cleaned ABS data sets \citep{reg_ab2}.
+which estimates the discrete-time hazard rate with asymptotic confidence
+intervals \citep{lautier_JRSSA} and supplies three cleaned ABS data sets \citep{reg_ab2}.
 Table~\ref{tab:oxford-study} shows that \texttt{abslife} applies to any discrete,
 left-truncated data in the framework of Section~\ref{sec:math-prelim}.
 PI Lautier developed \texttt{abslife} under a Bentley University seed grant with software development expert Dr.\ da Cunha Godoy,
@@ -1667,52 +1671,58 @@ The three packages will cover an applied analysis from clean data and validated 
 %
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\jpl{Increase fertility}
-From background:
-In the United States, the automobile is an essential economic asset, especially
-for Americans living in rural and non-urban communities with limited options
-for public transportation.  Autos are expensive (i.e., an average new car cost above
-\$50{,}000 \citep{new_car_price}) and so American consumer automobile debt is
-ubiquitous, exceeding \$1,400 billion \citep{fed_stats}.
-
-
 {\bf Enhancing Economic Competitiveness}.
 As of this writing, the average price of a new car in the U.S. exceeds
 \$50{,}000 \citep{new_car_price}.  This is prohibitively costly to the
 American consumer, especially when the median personal income in the United
-States is currently \$45{,}140 \citep{med_income}.  It is therefore vital to
-pursue methods to reduce financing costs of purchasing an automobile in the
-U.S.  A direct method to do so is to more accurately model consumer auto loan
+States is \$45{,}140 \citep{med_income}.  It is therefore vital to
+pursue methods to reduce financing costs of purchasing an automobile
+in the U.S.
+A direct method to do so is to more accurately model consumer auto loan
 behavior, and it is the major research objective of this proposal to derive
-improved estimation methods ({\S}\ref{subsec:quasi-indep},
-{\S}\ref{sec:estimation}) and targeted financial econometric analysis
-({\S}\ref{sec:econometric}).  These advances make loan pricing more precise,
+improved estimation methods (Objective~1) and targeted financial econometric
+analysis for deep subprime borrowers, which are generally low-income
+(Objective~3). These advances make loan pricing more precise,
 promote a more competitive financing market,
 and improve both financing terms and access to auto financing for Americans.
 This is especially true for Americans living in rural communities, of which
 the automobile is an essential economic asset.  With consumer automobile debt
 generally exceeding \$1,400 billion \citep{fed_stats}, the potential savings
 to Americans can be substantial.
-For specific examples, the projects of Objective 2
-develop regression models for loan-level lifetimes so that prepayment
-and default risk are estimated by borrower, vehicle,
-and contract features rather than coarse portfolio averages.
-We also propose quasi-independence tests for the conditional independence
-between discrete loan lifetimes and left-truncation times,
-so that violations of this key assumption can be detected on real data.
-Thus, if violated, future modeling can be recalibrated (Objective 1).
-
-
+%For specific examples, the projects of Objective 2
+%develop regression models for loan-level lifetimes so that prepayment
+%and default risk are estimated by borrower, vehicle,
+%and contract features rather than coarse portfolio averages.
+%We also propose quasi-independence tests for the conditional independence
+%between discrete loan lifetimes and left-truncation times,
+%so that violations of this key assumption can be detected on real data.
+%Thus, if violated, future modeling can be recalibrated (Objective 1).
 On the macro side, ABS are an essential economic asset
 in modern functioning economies.  Total issuance of all forms of ABS in the
 U.S. currently stands just below \$300 billion \citep{lautier_2024}.
 Thus, prudent financial risk management requires improving methods to model
-ABS cash flows.  A better understanding of macro level financial risk protects
+ABS cash flows, which begins with developing survival analysis techniques
+suitable for loans contained within ABS (Objectives~1 and 2).
+A better understanding of macro level financial risk protects
 the integrity of the economic system, and this stability trickles down to
 consumers in the form of reduced unemployment, predictable borrowing costs,
-and stable prices.  A direct example is Objective 3, whereby the tail behavior
-of borrowers at scheduled maturity will be stabilized so
-that pricing systems do not overstate late stage risk.
+and stable prices.
+
+\noindent{\bf Fertility and Health}.
+Examples of discrete, left-truncated survival data occur frequently in health
+care applications.  Two major instances are the Oxford Conception Study
+\citep{pyper_2006} and the Fetal Death Data Files \citep{fetal_2024}.  Each of
+these target fertility, the former for improving conception and the latter for
+understanding fetal mortality.  Declining birth rates are a recent, known
+phenomenon in the United States \citep{kearney_2022}, and it is therefore
+urgent to pursue methods to stabilize an aging population to ensure the U.S.\
+maintains its current economic standing globally.  The methods of Objectives~1
+and 2 are directly related to this goal, and Task~3b is a planned, applied
+study using the Oxford Conception Study data \citep{pyper_2006}.  Further,
+the recurrent event projects (Task~1b) have health care motivations in
+coronary artery disease, a leading cause of death in the United States
+\citep{ahmad_2021}.  Hence, any insights derived from these necessary, new
+methods can improve health care outcomes for American citizens.
 
 
 
@@ -1728,22 +1738,22 @@ the federal government by supporting research into the now available auto ABS
 data.  Furthermore, this funding will allow examples of such data to be shared
 within the proposed R packages and manuscripts, encouraging its further use
 and sharing among both academic and industry.  This can help bridge the
-persistent gap between academics and industry professionals.  Concisely,
-the auto ABS data is a rich,
-publicly available data source that is public because of the federal
-initiative of \cite{reg_ab2}.  Thus, funding this proposal will contribute to
-increasing the awareness of this data and our methods, thereby promoting its
-further study.
+persistent gap between academics and industry professionals.
+Similarly, this proposal will utilize the
+Fetal Death Data Files \citep{fetal_2024} of the CDC, and it plans
+further collaboration with Dr.\ Sundaram, a Senior Investigator at the
+National Institutes of Health.  Thus, funding this proposal enhances several
+major initiatives of the United States Federal Government.
 
 
 \noindent{\bf Broadening Participation}.
 Both PIs will supervise student research assistants over the proposed grant
 period. These students will gain extensive experience in survival analysis,
-applications to financial econometrics,
+applications to finance and health care,
 and the development of statistical software in R \citep{R_cite}, all of which
 are critical and transferable skills needed to join the workforce.
 These projects will naturally provide strong dissertation topics rooted
-in modern methodological challenges motivated by real economic data.
+in modern methodological challenges motivated by real data.
 In addition, the PIs will recruit undergraduate students
 for summer research projects that offer early exposure to statistical computing,
 data analysis, and methodological development.
