@@ -742,7 +742,7 @@ To distinguish when events occur from how many accumulate,
 %% let $\mu=M(\omega)>0$ be the expected total count and $a_t=r_t/\mu$ the fraction of that total attributable to month $t$.
 let $\mu=M(\xi)>0$ be the expected total count and $a_t=r_t/\mu$ the timing weight of month $t$,
 its share of that total.
-Then $\sum_{t=1}^\omega a_t=1$ and $M(d)=\mu F(d)$,
+Then $\sum_{t=1}^\xi a_t=1$ and $M(d)=\mu F(d)$,
 where $F(d)=\sum_{t=1}^d a_t$.
 The same decomposition applies under delayed entry,
 because $M(\cdot), \mu$, and $F(\cdot)$ do not depend on the observation window.
@@ -999,11 +999,11 @@ By the normalization of $\alpha$,
 it follows that
 $\sum_{u,v \in \mathcal{A}} \sum_{i=1}^{\kappa} h_*^{i}(u,v) = 1$.
 Because the total number of possible outcomes of $h_*^{i}$ is finite,
-the probabilities $f_u^{i}$, $\Delta + 1 \leq u \leq \omega$,
+the probabilities $f_u^{i}$, $\Delta + 1 \leq u \leq \xi$,
 $1 \leq i \leq \kappa$, and $g_v$, $\Delta + 1 \leq v \leq \Delta + m$,
 are parameters that completely specify the distribution $h_*$.
 (Because we require $\sum_{u} \sum_{i} f_u^{i} = \sum_{v} g_v = 1$,
-there are $m + \kappa( \omega - \Delta) - 2$ free parameters.)
+there are $m + \kappa( \xi - \Delta) - 2$ free parameters.)
 %The result would provide a needed generalization of
 %\cite{lautier_2024} for administrative right-censoring.
 
@@ -1399,16 +1399,14 @@ the likelihood is
 %% that maintain the restrictions on $\bm{g}$.
 The similarities between \eqref{eq:like-copula} and
 \eqref{eq:like-comp-risk} suggest paths for its optimization
-that maintain the restrictions on $\bm{g}$.  It remains to determine an
-optimization approach constrained by $a_{\Delta + 1} < \ldots < a_{\xi - 1}$,
-though the iterative approach of \citet{lautier_JBES} and that used within
-Table~\ref{tab:sim-study-results} 
-%% provide promising starting points.  A
-%% significant advantage in the ABS application space is the robust sample size.
-%% We have begun testing with the Gaussian copula.
-provide starting points.
-The ABS application offers large samples, and so the dimension of
-$\bm{\Theta}_c$ need not be a concern.
+that maintain the restrictions on $\bm{g}$.  Under preliminary testing with
+a Gaussian copula,
+initial parameters may be found using \cite{lautier_ES, abslife}, which feed
+a similar block-based algorithm into an objective function.  Our approach
+maintains the constraint $a_{\Delta + 1} < \ldots < a_{\xi - 1}$, and
+we are preparing simulation studies for asymptotic behavior.
+%The ABS application offers large samples, and so the dimension of
+%$\bm{\Theta}_c$ need not be a concern.
 
 
 
