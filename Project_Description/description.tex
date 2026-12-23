@@ -42,14 +42,16 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Project Overview}
-\jpl{the word ``tie'' does not appear anywhere...}
+
+
 Survival analysis for a continuous lifetime random variable is a classic
 field of statistics \citep{klein_2003}.  When the continuous lifetime
 of interest has a conditional survival bias, known as {\it left-truncation},
 there is a similar history of venerable results
 \citep[e.g.,][]{woodroofe_1985, tsai_1987, wang_1989, huang_1995}.
 Despite this legacy, there remains limited study when the left-truncated,
-lifetime of interest measures in {\it discrete-time} \citep{lautier_ES}.
+lifetime of interest measures in {\it discrete-time} with possible ties
+\citep{lautier_ES}.
 The purpose of this project, therefore, will be to achieve needed
 advancements in statistical methods suitable for discrete time-to-event
 data subject to left-truncation.
@@ -96,7 +98,7 @@ time survival analysis necessary to accurately estimate the lifetime
 distribution of interest across disciplines.  The broader impact of
 this work has the potential to generate economic savings for 
 individual, American auto consumers, reduce financial risk for 
-investors, increase understanding human fertility, fetal health,
+investors, increase understanding of human fertility, fetal health,
 and coronary artery disease, create new tools for both statistical and
 non-statistical experts, and provide student training through research supervision and curriculum enhancement.  
 
@@ -116,8 +118,7 @@ Disease Control and Prevention (CDC) reporting process may result in a
 left-truncated sample \citep{fetal_2024}.
 Further, coronary artery disease patient Medicare records
 are discrete, monthly time points subject to
-left-truncation because most beneficiaries do not enter Medicare until age 65
-[CITE].
+left-truncation, as is common for such databases \citep{chan_2010}.
 %Such lifetimes may also have recurrent events [CITE].
 
 
@@ -160,7 +161,8 @@ a regression-based framework for competing events
 ({\S}\ref{subsec:regress-comp-risk}) and new proofs for the corresponding
 classical nonparametric MLE ({\S}\ref{subsec:mle-comp-risk}).  It is also
 common for lifetime data to change and return to different states prior to
-termination \jpl{[C]}, and we will address such data with new recurrent event frameworks
+termination \citep{R:rereg},
+and we will address such data with new recurrent event frameworks
 ({\S}\ref{subsec:rep-event}).  Further, traditional parametric lifetimes
 cannot accommodate density functions with inflated point masses, which can
 occur in realistic, discrete data settings \citep{lautier_AOAS}.
@@ -252,7 +254,7 @@ known colloquially as a {\it warehousing period}
 \citep{lautier_AOAS, katcher_2024}.  Loans may therefore
 terminate during the warehousing period and never be observed by investors,
 creating a survival bias. In clinical settings, left-truncation may occur
-because of experimental design \citep{pyper_2006}, calendar year reporting \citep{fetal_2024}, or Medicare age restrictions \jpl{[C]}.
+because of experimental design \citep{pyper_2006}, calendar year reporting \citep{fetal_2024}, or study-based restrictions \citep{chan_2010}.
 Hence, the time-to-event data of interest is conditional on survival beyond a
 second time-to-event random variable, denoted $Y$. The random variable $Y$
 represents the random time until the observational lifetime reporting becomes
@@ -329,7 +331,7 @@ in \eqref{eq:h-star-base} not yet derived in the existing literature.
 Taking advantage of the covariate information available with lifetime data is desirable in practice,
 and regression models do so by relating lifetimes to subject characteristics.
 For discrete lifetimes subject to left-truncation,
-\citet{lautier_JBES} developed a regression model whose parameters are estimated by a block-coordinate descent algorithm that iterates between the
+\citet{lautier_JBES} develop a regression model whose parameters are estimated by a block-coordinate descent algorithm that iterates between the
 left-truncation and lifetime parameters and allows for large-sample inference.
 A problem left open in \cite{lautier_JBES}, however, is to account for
 multiple possible lifetime termination causes or competing risks.  This is
@@ -727,8 +729,7 @@ which the data cannot separate from the baseline scale without covariates or fro
 We will define the gamma frailty among subjects event-free through month $\Delta$ and establish when the association between successive gaps identifies $\theta$.
 For a subject with earlier events,
 such as subject~2 in Figure~\ref{fig:aim2c-histories}b,
-the gap time at entry is unknown. % without the month of the last one.
-\jpl{Can we say this is ``not a problem''?}
+the gap time at entry is unknown, but estimation remains feasible.
 
 \subsubsection*{Running-Time Model for the Cumulative Event Count (Task 1b-2)}
 
@@ -744,7 +745,7 @@ its share of that total.
 Then $\sum_{t=1}^\omega a_t=1$ and $M(d)=\mu F(d)$,
 where $F(d)=\sum_{t=1}^d a_t$.
 The same decomposition applies under delayed entry,
-since $M(\cdot), \mu$, and $F(\cdot)$ do not depend on the observation window.
+because $M(\cdot), \mu$, and $F(\cdot)$ do not depend on the observation window.
 For nonparametric estimation,
 the identity $\mathrm{E}(D_{it})=a_t\mathrm{E}(K_i)$ gives a separate estimating equation $\sum_i(D_{it}-a_tK_i)=0$ for each month.
 When at least one event is observed in the cohort,
@@ -782,9 +783,8 @@ with $\mathrm{E}(K_i\mid \bm{x}_i)=\mu_i$ and $M(d\mid \bm{x}_i)=\mu_i F(d)$.
 A one-unit increase in $z_{ij}$ multiplies the expected cumulative count by $\exp(\beta_j)$ in every month.
 
 The proportional mean model also
-uses the pooled $\widehat a_t$ for the timing weights,
-since $\mathrm{E}(D_{it}-a_tK_i\mid \bm{x}_i)=0$.
-For regression,
+uses the pooled $\widehat a_t$ for the timing weights, as
+$\mathrm{E}(D_{it}-a_tK_i\mid \bm{x}_i)=0$. For regression,
 $K_i-\mu_i$ has mean zero at each $\bm{x}_i$,
 so the score and MCF estimate are
 \begin{equation*}
@@ -878,7 +878,8 @@ The biases of $\widehat{\bm\phi}$ and $\widehat\theta$ are small relative to the
 the ASEs are close to the ESEs,
 and the CPs are near the nominal level.
 Without the frailty,
-selection of the later risk sets \citep{shi2025new} attenuates both coefficients at every $n$. \jpl{$\theta$ is not in Table~2, will condense to 1 paragraph.}
+selection of the later risk sets \citep{shi2025new} attenuates both coefficients at every $n$.
+(For $\widehat\theta$, the absolute bias is at most 0.002 and the CP is between 93.4 and 95.0.)
 
 \begin{table}[htb]
 \caption{
@@ -1181,20 +1182,21 @@ $X \perp_q Y$ assumption.
 
 Related results and proposed work in this proposal thus far rely on the
 classical assumption $X \perp_q Y$
-\citep[e.g.,][]{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS}, (e.g., {\S}\ref{sec:econometric}, \ref{sec:estimation}).
+\citep[e.g.,][]{lautier_ES, lautier_IME, lautier_JRSSA, lautier_2024, lautier_AOAS}, (e.g., {\S}\ref{sec:estimation}, \ref{sec:econometric}).
 This is known as {\it quasi-independence}, and it has a long history in the
 literature \citep[e.g.,][]{goodman_1968, tsai_1990, vakulenko_2019}.
 Encouragingly, the $X \perp_q X$ assumption is reasonable in many applied
 settings
 \citep{lautier_IME, lautier-WP6}.  Nonetheless, it is possible that discrete,
 left-truncated may also exist that violate this assumption \citep{lautier-WP6}.
-Because the $X \perp_q Y$ assumption identifies the joint distribution
+Because the $X \perp_q Y$ assumption identifies
 \eqref{eq:h-star-base} and ensures consistent estimation and valid inference,
 it is desirable to know when it is potentially invalid.  Existing tests for
 quasi-independence
 \citep[e.g.,][]{tsai_1990, martin2005testing, chiou2018permutation}
 were developed for continuous-time data, however, and
-do not apply to the discrete-time, left-truncated data within this proposal.
+do not apply to the discrete-time, left-truncated data with possible ties
+underpinning this proposal.
 
 
 %% Existing tests for quasi-independence such as the permutation procedures
@@ -1417,7 +1419,7 @@ $\bm{\Theta}_c$ need not be a concern.
 %% \ref{subsec:quasi-indep} allow for improved applied analysis in a variety
 %% of life science and economic applications.  In this objective, we propose
 %% two such studies.
-We propose two applied studies that will use the new methods of Sections~\ref{sec:estimation} and
+We propose two applied studies that will use the new methods proposed in Sections~\ref{sec:estimation} and
 \ref{subsec:quasi-indep}.
 
 
@@ -1430,8 +1432,8 @@ mortgages within applied financial econometrics
 \citep{lautier_JRSSA, lautier_JBES}.  In a recent study, \citet{lautier_JBES}
 study prepayment behavior for consumer auto loans.  It is of interest
 because the automobile is known to be a rapidly depreciating asset
-\citep{storchmann_2004}, whereas a more traditional equity-based analysis is
-is the classical approach for mortgages \citep[e.g.,][]{deng_1996}.
+\citep{storchmann_2004}, whereas a more traditional equity-based analysis
+is the standard approach for mortgages \citep[e.g.,][]{deng_1996}.
 \citet{lautier_JBES} find that borrowers with pick-up trucks prepay more
 slowly, all else equal, among other consumer finance insights.  A shortcoming
 of \citet{lautier_JBES}, however, is that the statistical model cannot
@@ -1771,9 +1773,9 @@ the PIs will present and participate in local American Statistical Association c
 %% With each PI's home institution located near a major financial district,
 %% these local meetings tend to attract statisticians, data scientists, and business professionals from a range of financial institutions.
 %% These interactions provide two way exchange, expose students to real world
-Both home institutions are near major financial districts,
-so these meetings expose students to analytics problems in the financial sector
-and carry the proposed methods beyond academia.
+Both home institutions are near major financial and health care districts,
+so these meetings expose students to applied problems in these domains,
+carrying the proposed methods beyond just academic settings.
 
 
 
@@ -1843,7 +1845,8 @@ project year, respectively.  Solid black
 indicates the most intense work (e.g., methods derivations, simulation study
 design, software coding), whereas gray blocks indicate later stage tasks
 (e.g., manuscript and conference presentation preparation, 
-software deployment).
+software deployment).  We remark that Year 3 is strategically left to be
+flexible to ensure the successful completion of the propose projects.
 
 \begin{table}[htb]
   \vspace{-2mm}
